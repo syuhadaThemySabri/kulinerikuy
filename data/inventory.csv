@@ -1,0 +1,73 @@
+﻿id,nameOriginal,sourceSection,sourceIndex,sourceLine,locationNoteRaw,proposedCategory,classificationStatus,classificationConfidence,classificationQuestion,flags,regionCheck,visited,locationStatus,contentStatus
+mie-baso-bintang-avon,Mie Baso Bintang Avon,Soal Mie dan Baso,1,4,"Jl. A. Yani, deket simpang lima",mie-miean,proposed,medium,Nama memuat mie dan baso. Mana yang jadi identitas utama?,,,unconfirmed,unverified,needs_review
+mie-baso-akung,Mie Baso Akung,Soal Mie dan Baso,2,5,Jl. Lodaya,mie-miean,proposed,medium,Nama memuat mie dan baso. Mana yang jadi identitas utama?,,,unconfirmed,unverified,needs_review
+mie-123,Mie 123,Soal Mie dan Baso,3,6,Jl. Emong,mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+mie-soobek,Mie Soobek,Soal Mie dan Baso,4,7,Jl. Sarimadu,mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+mie-ayam-bang-bob,Mie Ayam Bang Bob,Soal Mie dan Baso,5,8,Jl. Tubagus Ismail,mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+ojiisan-ramen,Ojiisan Ramen,Soal Mie dan Baso,6,9,"Jl. Gelap Nyawang, deket masjid Salman ITB",mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+mie-ayam-pakde,Mie Ayam Pakde,Soal Mie dan Baso,7,10,"Jl. Pahlawan, jalur kiri, samping SMP Istiqomah",mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+cwie-mie-lombok,Cwie Mie Lombok,Soal Mie dan Baso,8,11,Jl. Lombok,mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+bakmi-pelita,Bakmi Pelita,Soal Mie dan Baso,9,12,"Jl. Khp Hasan Mustopa Gg. Pelita II, rada masuk ke gang",mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+cuanki-ohang,Cuanki Ohang,Soal Mie dan Baso,10,13,"Jl. Saninten, depan masjid Al-Lathiif",mie-miean,proposed,low,"Disebut di rencana sebagai ambigu: Mie-Miean atau Bakso, Baso Tahu & Kawan-Kawan?",,,unconfirmed,unverified,needs_review
+lomie-imam-bonjol,Lomie Imam Bonjol,Soal Mie dan Baso,11,14,"Jl. Imam Bonjol, di pujasera gitu tempatnya",mie-miean,proposed,high,,berada di pujasera,,unconfirmed,unverified,needs_review
+lomie-ciliwung,Lomie Ciliwung,Soal Mie dan Baso,12,15,"Jl. Ciliwung, deket perempatan yang ada wings o wings dan kimia farma",mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+lomie-telkom,Lomie Telkom,Soal Mie dan Baso,13,16,"ini gatau nama benernya apa, cuma dia ada di belakang gedung Telkom Gasibu pokoknya",mie-miean,proposed,high,,nama belum pasti (sumber: 'gatau nama benernya apa'),,unconfirmed,unverified,needs_review
+tsukamie-noodle-bar,Tsukamie Noodle Bar,Soal Mie dan Baso,14,17,"Jl. H. Wasid, dari DU agak masuk-masuk dikit",mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+bakmie-ayam-58,Bakmie Ayam 58,Soal Mie dan Baso,15,18,Jl. DIpatiukur,mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+baso-kang-mus,Baso Kang Mus,Soal Mie dan Baso,16,19,Jl. Naripan,bakso-baso-tahu,proposed,medium,"Berada di bagian Mie dan Baso di sumber. Pindah ke Bakso, Baso Tahu & Kawan-Kawan disetujui?",,,unconfirmed,unverified,needs_review
+bakmi-pandu,Bakmi Pandu,Soal Mie dan Baso,17,20,"Jl. Pandu, depan gereja",mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+mie-ayam-imami,Mie Ayam Imami,Soal Mie dan Baso,18,21,Jl. Turangga,mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+mie-ayam-tulus,Mie Ayam Tulus,Soal Mie dan Baso,19,22,"Kopo Permai; rada jauh, tapi kalo ke Kopo, sekalian hunting ke tempat di Kopo juga biar ga bolak-balik",mie-miean,proposed,high,,"lokasi hanya 'Kopo Permai', tanpa nama jalan",Kopo Permai: cek kota/kabupaten,unconfirmed,unverified,needs_review
+mie-boing,Mie Boing,Soal Mie dan Baso,20,23,"Jl. Jati, masuknya dari jalan Lengkong Besar",mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+mie-baso-urat-oboy,Mie Baso Urat Oboy,Soal Mie dan Baso,21,24,Jl. Sawahkurung; deket peetigaan Jl. Ciateul,mie-miean,proposed,medium,Nama memuat mie dan baso. Mana yang jadi identitas utama?,,,unconfirmed,unverified,needs_review
+mie-ayam-mi-ku,Mie Ayam Mi-ku,Soal Mie dan Baso,22,25,Jl. Kibagus Rangin; belakang PGII 1,mie-miean,proposed,high,,,,unconfirmed,unverified,needs_review
+baso-tahu-pak-ade,Baso Tahu Pak Ade,Baso tahu dan Batagor,1,28,"Jl. Ternate, deket saparua",bakso-baso-tahu,proposed,high,,,,unconfirmed,unverified,needs_review
+batagor-h-isan,Batagor H. Isan,Baso tahu dan Batagor,2,29,"Jl. Tubagus Ismail, cuma dia banyak cabangnya, cek aja",bakso-baso-tahu,proposed,high,,banyak cabang (sumber: 'cek aja'),,unconfirmed,unverified,needs_review
+batagor-pak-ano,Batagor Pak Ano,Baso tahu dan Batagor,3,30,Jl. Ciateul,bakso-baso-tahu,proposed,high,,,,unconfirmed,unverified,needs_review
+batagor-kahuripan,Batagor Kahuripan,Baso tahu dan Batagor,4,31,"Jl. Riau; ada beberapa cabang, cek aja di google",bakso-baso-tahu,proposed,high,,beberapa cabang (sumber: 'cek aja di google'),,unconfirmed,unverified,needs_review
+batagor-abrag-stone,Batagor Abrag Stone,Baso tahu dan Batagor,5,32,Jl. Cihanjuang,bakso-baso-tahu,proposed,high,,,Jl. Cihanjuang: cek kota/kabupaten,unconfirmed,unverified,needs_review
+batagor-sanjaya-rasa,Batagor Sanjaya Rasa,Baso tahu dan Batagor,6,33,di persimpangan Jl. Cibadak-Jl. Pajagalan; sebrang CBA stationery,bakso-baso-tahu,proposed,high,,"lokasi berupa persimpangan, bukan satu nama jalan",,unconfirmed,unverified,needs_review
+sate-gandapura,Sate Gandapura,Sate-Satean,1,36,Jl. Gandapura,sate-satean,proposed,high,,,,unconfirmed,unverified,needs_review
+sate-pak-gito,Sate Pak Gito,Sate-Satean,2,37,"Jl. Taman Cibeunying Utara, deket Cihapit",sate-satean,proposed,high,,,,unconfirmed,unverified,needs_review
+sate-padang-takana-juo,Sate Padang Takana Juo,Sate-Satean,3,38,"Jl. PHH. Mustofa, deket jalan masuk komplek Sukaluyu",sate-satean,proposed,high,,,,unconfirmed,unverified,needs_review
+soto-bandung-pak-simon,Soto Bandung Pak Simon,Soto dan Sop,1,41,Jl. Cibadak,soto-sop,proposed,high,,,,unconfirmed,unverified,needs_review
+soto-karapitan,Soto Karapitan,Soto dan Sop,2,42,"Jl. Karapitan, tendaan begitu dia",soto-sop,proposed,high,,,,unconfirmed,unverified,needs_review
+sop-konro-marannu,Sop Konro Marannu,Soto dan Sop,3,43,Jl. Riau,soto-sop,proposed,high,,,,unconfirmed,unverified,needs_review
+soto-ahri,Soto Ahri,Soto dan Sop,4,44,"Jl. Kayuagung II, Buah Batu",soto-sop,proposed,high,,,"Kayuagung II, Buah Batu: cek kota/kabupaten",unconfirmed,unverified,needs_review
+bebeke-om-aris,Bebeke Om Aris,"Ayam, Bebek, Pecel, dan kawan-kawan",1,47,Jl. Dipatiukur,nasi-teman,proposed,high,,,,unconfirmed,unverified,needs_review
+bebek-ali-borme,Bebek Ali Borme,"Ayam, Bebek, Pecel, dan kawan-kawan",2,48,"Jl. Teuku Umar, deket DU",nasi-teman,proposed,high,,,,unconfirmed,unverified,needs_review
+sambal-mangga-cak-kohar,Sambal Mangga Cak Kohar,"Ayam, Bebek, Pecel, dan kawan-kawan",3,49,Jl. Dipatiukur,nasi-teman,proposed,low,Rencana meminta konteks tempat dan menu yang dicoba. Menu belum diketahui.,,,unconfirmed,unverified,needs_review
+d-okeh,D'Okeh,"Ayam, Bebek, Pecel, dan kawan-kawan",4,50,semacam fried chicken like KFC; Jl. Sariwangi & Jl. Cihanjuang; rekomen ke 2 cabang itu soalnya selalu dapet ayam yang anget bahkan masih panas,nasi-teman,proposed,medium,Sumber menyebut 'semacam fried chicken like KFC'. Nasi dan Temen-temennya atau Western & Mancanegara?,dua cabang disebut: Jl. Sariwangi dan Jl. Cihanjuang,Jl. Sariwangi dan Jl. Cihanjuang: cek kota/kabupaten,unconfirmed,unverified,needs_review
+warung-perkedel-ibu-kokom,Warung Perkedel Ibu Kokom,"Ayam, Bebek, Pecel, dan kawan-kawan",5,51,"Jl. Sekejolang; Tahura ke atas lagi, malah lebih deket ke Tebing Keraton",nasi-teman,proposed,low,"Rencana: Nasi dan Temen-temennya atau Jajanan & Camilan, tergantung konteks makan.","lokasi dekat Tahura dan Tebing Keraton menurut sumber, wilayah administratif perlu dicek","Jl. Sekejolang, dekat Tahura dan Tebing Keraton: cek kota/kabupaten",unconfirmed,unverified,needs_review
+bbq-mountain-boys-burger,BBQ Mountain Boys Burger,Western,1,54,Di komplek ruko paskal hypersquare,western-mancanegara,proposed,high,,,Paskal Hypersquare: cek kota/kabupaten bila perlu,unconfirmed,unverified,needs_review
+emperano-pizza,Emperano Pizza,Western,2,55,Jl. Lengkong Kecil,western-mancanegara,proposed,high,,,,unconfirmed,unverified,needs_review
+waroeng-snoepen,Waroeng Snoepen,"Bakery, Pastry, and Dessert",1,58,Komp. Pondok Hijau Indah,roti-kue-pastry,proposed,high,,lokasi hanya nama kompleks,,unconfirmed,unverified,needs_review
+madalangu-bakehouse,Madalangu Bakehouse,"Bakery, Pastry, and Dessert",2,59,"Jl. Pager Gunung, deket DU",roti-kue-pastry,proposed,high,,,,unconfirmed,unverified,needs_review
+roti-sidodadi,Roti Sidodadi,"Bakery, Pastry, and Dessert",3,60,"Jl. Otista, pasar baru ke sana dikit",roti-kue-pastry,proposed,high,,,,unconfirmed,unverified,needs_review
+cizz-cheesecake,Cizz Cheesecake,"Bakery, Pastry, and Dessert",4,61,Jl. Laswi,roti-kue-pastry,proposed,high,,,,unconfirmed,unverified,needs_review
+drunk-baker,Drunk Baker,"Bakery, Pastry, and Dessert",5,62,Jl. Cihapit,roti-kue-pastry,proposed,high,,,,unconfirmed,unverified,needs_review
+roti-bumbu-bakar-cari-rasa,Roti Bumbu Bakar Cari Rasa,"Bakery, Pastry, and Dessert",6,63,"Jl. A. Yani, deket pasar kosambi",roti-kue-pastry,proposed,medium,"Dari nama tampak seperti roti bakar. Tetap di Roti, Kue, dan Pastry?",,,unconfirmed,unverified,needs_review
+bolen-lilit-yogya,Bolen Lilit Yogya,"Bakery, Pastry, and Dessert",7,64,,roti-kue-pastry,proposed,high,,tidak ada catatan lokasi di sumber,,unconfirmed,unverified,needs_review
+bolen-kartika-sari,Bolen Kartika Sari,"Bakery, Pastry, and Dessert",8,65,,roti-kue-pastry,proposed,high,,tidak ada catatan lokasi di sumber,,unconfirmed,unverified,needs_review
+taiyaki-bungeoppang,Taiyaki/Bungeoppang,"Bakery, Pastry, and Dessert",9,66,Jl. Lengkong Kecil,roti-kue-pastry,proposed,low,"Roti, Kue, dan Pastry atau Jajanan & Camilan? Penulisan nama dengan garis miring juga perlu dipastikan.",,,unconfirmed,unverified,needs_review
+makmur-jaya-coffee,Makmur Jaya Coffee,Kopi dan Teh,1,69,Jl. Sawunggaling,kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+blue-doors,Blue Doors,Kopi dan Teh,2,70,Jl. Alkateri,kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+kopi-toko-djawa,Kopi Toko Djawa,Kopi dan Teh,3,71,"Jl. Braga, cuma ada cabangnya di tempat lain",kopi-teh,proposed,high,,sumber: cuma ada cabangnya di tempat lain,,unconfirmed,unverified,needs_review
+fugol-coffee-roasters,Fugol Coffee Roasters,Kopi dan Teh,4,72,"Jl. Pasir Salam, Buah Batu",kopi-teh,proposed,high,,,"Jl. Pasir Salam, Buah Batu: cek kota/kabupaten",unconfirmed,unverified,needs_review
+two-hands-full,Two Hands Full,Kopi dan Teh,5,73,Jl. Dago,kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+dreezel-coffee,Dreezel Coffee,Kopi dan Teh,6,74,Jl. Arjuna,kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+teapotto,Teapotto,Kopi dan Teh,7,75,Jl. Bengawan,kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+kozi-coffee,Kozi Coffee,Kopi dan Teh,8,76,Jl. Bukit Dago Selatan; ada beberapa cabang lain,kopi-teh,proposed,high,,sumber: ada beberapa cabang lain,,unconfirmed,unverified,needs_review
+warung-kopi-purnama,Warung Kopi Purnama,Kopi dan Teh,9,77,Jl. Alkateri,kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+kopi-saring-sinar-pagi,Kopi Saring Sinar Pagi,Kopi dan Teh,10,78,"Jl. Lombok, cuma buka pagi sampe agak siang buat sarapan",kopi-teh,proposed,high,,"sumber: buka pagi sampai agak siang, belum diverifikasi",,unconfirmed,unverified,needs_review
+kopi-aroma,Kopi Aroma,Kopi dan Teh,11,79,Jl. Banceuy,kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+kineruku,Kineruku,Kopi dan Teh,12,80,Jl. Hegarmanah,kopi-teh,proposed,medium,Berada di bagian Kopi dan Teh di sumber. Fokusnya memang kopi?,,,unconfirmed,unverified,needs_review
+pabrik-kopi-dartoyo,Pabrik Kopi Dartoyo,Kopi dan Teh,13,81,"Jl. Ahmad Yani, deket simpang lima, sebelahan sama baso avon",kopi-teh,proposed,high,,bersebelahan dengan Mie Baso Bintang Avon menurut sumber,,unconfirmed,unverified,needs_review
+wheels-coffee-roastery,Wheels Coffee Roastery,Kopi dan Teh,14,82,"Jl. Riau, di The Heritage Riau yang ada Uniqlo, lantai 2",kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+kinterra-space,Kinterra Space,Kopi dan Teh,15,83,Jl. Talaga Bodas,kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+toko-kopi-lajeng,Toko Kopi Lajeng,Kopi dan Teh,16,84,Jl. Bukit Dago Selatan,kopi-teh,proposed,high,,,,unconfirmed,unverified,needs_review
+nasi-goreng-bistik-aa,Nasi Goreng Bistik AA,Honorable Mention (nyampur-nyampur),1,87,Jl. Astana Anyar,nasi-teman,proposed,high,,,,unconfirmed,unverified,needs_review
+pempek-sekeloa,Pempek Sekeloa,Honorable Mention (nyampur-nyampur),2,88,"Jl. Sekeloa, deket DU",jajanan-cemilan,proposed,high,,,,unconfirmed,unverified,needs_review
+terve-chocolate,Terve Chocolate,Honorable Mention (nyampur-nyampur),3,89,Jl. Bengawan,,needs_decision,none,"Rencana: Roti, Kue, dan Pastry atau Jajanan & Camilan. Butuh keputusan pemilik.",,,unconfirmed,unverified,needs_review
+reds-dipo-seafood,Reds Dipo Seafood,Honorable Mention (nyampur-nyampur),4,90,Jl. Dipatiukur,,needs_decision,none,Tidak ada kategori seafood. Butuh konteks dari pemilik proyek.,"kemungkinan perlu kategori seafood, tapi taksonomi tidak boleh ditambah tanpa persetujuan",,unconfirmed,unverified,needs_review
+sekoteng-bangkok,Sekoteng Bangkok,Honorable Mention (nyampur-nyampur),5,91,Jl. Gatot Subroto,jajanan-cemilan,proposed,medium,"Sekoteng cenderung Jajanan & Camilan, kecuali minuman tradisional ingin dikelompokkan lain.",,,unconfirmed,unverified,needs_review
