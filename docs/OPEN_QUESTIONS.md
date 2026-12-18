@@ -1,46 +1,34 @@
 # Pertanyaan Terbuka
 
-Tanggal: 2026-12-18. Pertanyaan ini tidak menghalangi pekerjaan yang tidak bergantung padanya.
+Diperbarui: 2026-12-18, setelah putaran kedua jawaban pemilik proyek. Keputusan yang sudah diambil dicatat di `.opencode/context/DECISIONS.md`.
 
-## A. Keputusan produk (dari rencana, bagian 12)
+## Sudah dijawab
 
-1. Apakah Sumedang masuk cakupan publik? Tidak ada entri yang menyebut Sumedang di sumber, jadi ini belum memblokir apa pun.
-2. Apa nama publik proyek? Sampai diputuskan, situs memakai nama sementara `Bandung Food Guide` dari satu berkas konfigurasi.
-3. Apa lima tempat yang punya ulasan panjang, dan di mana teks lengkapnya? Tidak ada yang akan ditulis tanpa teks dari pemilik proyek.
-4. Apakah semua 72 entri memang sudah pernah dicoba langsung? Jika ada pengecualian, sebutkan namanya. Sampai dijawab, semua berstatus `visited: unconfirmed`.
-5. Bagaimana klasifikasi final untuk entri ambigu? Rinciannya di bagian B.
-6. Apakah tanggal kunjungan ingin ditampilkan jika diketahui?
-7. Apakah catatan personal singkat ditulis untuk semua listing atau hanya sebagian?
-8. Apakah area populer cukup untuk navigasi awal, atau perlu filter kecamatan setelah data diverifikasi?
-
-## B. Klasifikasi per entri
-
-Usulan saat ini ada di `data/inventory.csv`. Mohon pilih untuk yang berikut.
-
-| Entri | Pilihan |
+| Topik | Jawaban |
 |---|---|
-| Cuanki Ohang | Mie-Miean atau Bakso, Baso Tahu & Kawan-Kawan |
-| Terve Chocolate | Roti, Kue, dan Pastry atau Jajanan & Camilan |
-| Reds Dipo Seafood | Kategori mana yang paling cocok? Taksonomi tidak ditambah tanpa persetujuan Anda. |
-| Sambal Mangga Cak Kohar | Menu apa yang dicoba, agar bisa dikategorikan? |
-| Warung Perkedel Ibu Kokom | Nasi dan Temen-temennya atau Jajanan & Camilan |
-| Taiyaki/Bungeoppang | Roti, Kue, dan Pastry atau Jajanan & Camilan. Apakah ini satu tempat dengan dua penulisan nama? |
-| D'Okeh | Nasi dan Temen-temennya atau Western & Mancanegara |
-| Mie Baso Bintang Avon, Mie Baso Akung, Mie Baso Urat Oboy | Tetap di Mie-Miean? |
-| Baso Kang Mus | Boleh dipindah dari bagian Mie dan Baso ke Bakso, Baso Tahu & Kawan-Kawan? |
-| Roti Bumbu Bakar Cari Rasa | Tetap di Roti, Kue, dan Pastry? |
-| Kineruku | Tetap di Kopi dan Teh? |
-| Sekoteng Bangkok | Tetap di Jajanan & Camilan? |
+| Kunjungan | Semua entri sudah dicoba (`visited: true` untuk seluruh 74 entri). |
+| Tambahan 2 tempat ulasan panjang | Bakmi Aseu dan Mie Baso Pangsit Miskam ditambahkan ke inventaris (total 74 entri; file sumber `KULINERIKUY.txt` tetap utuh). |
+| Klasifikasi ambigu | Cuanki Ohang: Mie-Miean. Terve Chocolate: Jajanan & Camilan. Reds Dipo Seafood: Nasi dan Temen-temennya. Sambal Mangga Cak Kohar: Nasi dan Temen-temennya (menu: pecel ayam sambal mangga). Warung Perkedel Ibu Kokom: Nasi dan Temen-temennya. Taiyaki/Bungeoppang: Jajanan & Camilan. D'Okeh: Nasi dan Temen-temennya. |
+| Usulan sedang | Tiga Mie Baso (Bintang Avon, Akung, Urat Oboy) tetap Mie-Miean. Baso Kang Mus tidak dipindah, tetap Mie-Miean. Roti Bumbu Bakar Cari Rasa, Kineruku, dan Sekoteng Bangkok tetap di kategori usulan. |
+| Tautan Google Maps | Wajib per listing, akan diisi sendiri oleh pemilik proyek (kolom `mapsUrl` disiapkan kosong di inventaris). |
+| Usulan area populer | Diizinkan diusulkan dari teks sumber untuk dikoreksi pemilik. Sudah diisi untuk 70 entri di `data/inventory.csv`. |
+| Bolen Lilit Yogya & Bolen Kartika Sari | Banyak cabang; pemilik akan mencantumkan beberapa cabang melalui tautan Google Maps nanti. Skema Sprint 2 perlu mendukung banyak cabang/tautan peta. |
+| Taiyaki/Bungeoppang | Tidak punya nama dagang, memakai nama produk, berjualan di Jl. Lengkong Kecil. |
+| Wilayah | Diverifikasi satu per satu oleh pemilik proyek. |
+| Kopi Saring Sinar Pagi | Catatan buka pagi boleh tampil sebagai catatan personal dengan penanda belum diverifikasi. |
+| Tanggal kunjungan | Tidak ditampilkan untuk sekarang. |
+| Catatan personal | Niatnya untuk semua listing, ditulis setelah kunjungan ulang oleh pemilik. |
+| Navigasi | Area populer saja, tanpa filter kecamatan. |
+| Sumedang | Ditunda. |
+| Nama publik | Belum diputuskan. Tetap `Bandung Food Guide` sementara. |
+| Lomie Telkom | Nama asli belum diketahui, akan dicari pemilik proyek. |
+| Commit & push Sprint 0 | Disetujui pemilik proyek. |
 
-## C. Data entri
+## Masih terbuka (tidak memblokir Sprint 1)
 
-9. Lomie Telkom: apakah nama sebenarnya diketahui sekarang? Sumber hanya menyebut lokasinya di belakang gedung Telkom Gasibu.
-10. Bolen Lilit Yogya dan Bolen Kartika Sari: lokasi atau cabang mana yang dimaksud? Sumber tidak mencatat lokasi.
-11. Entri multi-cabang (Batagor H. Isan, Batagor Kahuripan, D'Okeh, Kopi Toko Djawa, Kozi Coffee): cabang mana yang dicoba? Satu listing dengan beberapa cabang, atau satu cabang saja per listing?
-12. Wilayah (kota atau kabupaten): maukah Anda menyebutkan atau mengonfirmasi untuk entri yang ditandai `regionCheck` di inventaris, atau kita verifikasi satu per satu nanti?
-13. Kopi Saring Sinar Pagi: catatan "buka pagi sampai agak siang" boleh tampil sebagai catatan personal, dengan penanda bahwa jam belum diverifikasi?
-
-## D. Proses
-
-14. Apakah desain visual dan tiga dial (ENERGY, RHYTHM, MOTION) dibahas bersama sebelum Sprint 3? Arah desain disimpan di `docs/DESIGN.md`.
-15. Apakah hasil Sprint 0 ini boleh di-commit ke repositori lokal? Push tidak dilakukan tanpa izin.
+1. **Detail 2 entri tambahan (Bakmi Aseu & Mie Baso Pangsit Miskam):** ejaan resmi nama, catatan lokasi/area, dan konfirmasi kategori `mie-miean`.
+2. **Teks lima ulasan panjang:** untuk Mie 123, Bakmi Aseu, Tsukamie Noodle Bar, Mie Baso Pangsit Miskam, dan Mie Baso Bintang Avon (semua berstatus `longReview: text_pending`).
+3. **Koreksi usulan `area` populer:** tinjau kolom `proposedArea` dan `areaNote` di `data/inventory.csv`, terutama singkatan DU -> Dipatiukur dan pengelompokan Dago.
+4. **Pengisian `mapsUrl` dan multi-cabang:** pemilik proyek akan mengisi tautan Google Maps untuk setiap listing, termasuk daftar cabang untuk entri multi-cabang (Batagor H. Isan, Batagor Kahuripan, D'Okeh, Kopi Toko Djawa, Kozi Coffee, Bolen Lilit Yogya, Bolen Kartika Sari).
+5. **Arah desain (`docs/DESIGN.md`):** dibahas bersama sebelum Sprint 3, termasuk penetapan tiga dial (`ENERGY`, `RHYTHM`, `MOTION`).
+6. **Nama publik & Sumedang:** belum mendesak; diselesaikan sebelum peluncuran (Sprint 8).

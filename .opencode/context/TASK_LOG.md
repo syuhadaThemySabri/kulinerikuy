@@ -10,3 +10,21 @@ Aksi selesai:
 File dibuat: lihat `PROJECT_STATE.md` bagian Struktur.
 Belum dilakukan: commit, push, apa pun dari Sprint 1.
 Sisa pekerjaan: menunggu persetujuan Sprint 0 dan jawaban pertanyaan terbuka.
+
+## 2026-12-18 (lanjutan): Jawaban pemilik atas pertanyaan Sprint 0
+Aksi selesai:
+- Mencatat jawaban pemilik di `DECISIONS.md` (D-007 sampai D-012).
+- Memperbarui `scripts/sprint0_build_inventory.py` dan `scripts/sprint0_verify_inventory.py`: 14 kategori `owner_confirmed`, `visited: true` untuk 72 entri, `foodTypes` untuk Sambal Mangga, `longReview: text_pending` untuk Mie 123, Tsukamie Noodle Bar, Mie Baso Bintang Avon.
+- Membangun ulang inventaris. Verifikasi: 72 entri, semua punya kategori, hasil OK. Hitungan kategori: mie-miean 22, bakso-baso-tahu 6, sate-satean 3, soto-sop 4, nasi-teman 7, jajanan-cemilan 4, western-mancanegara 2, roti-kue-pastry 8, kopi-teh 16.
+- Memperbarui `docs/DATA_AUDIT.md`, menulis ulang `docs/OPEN_QUESTIONS.md`, menambah addendum di `docs/PROJECT_PLAN.md`.
+Belum dilakukan: commit dan push perubahan ini (menunggu izin).
+Sisa pekerjaan: lihat `docs/OPEN_QUESTIONS.md` bagian Masih terbuka.
+
+## 2026-12-18 (sesi 2): Putaran 2 jawaban pemilik, tambah 2 entri, usulan area, commit & push
+Aksi selesai:
+- Memulihkan konteks dari `.opencode/context/` dan memeriksa perubahan parsial di `scripts/sprint0_build_inventory.py`.
+- Menyelesaikan pembaruan `scripts/sprint0_build_inventory.py` dan `scripts/sprint0_verify_inventory.py`: menambah Bakmi Aseu dan Mie Baso Pangsit Miskam (total 74 entri, 5 `longReview: text_pending`), menambahkan `proposedArea` (70 entri), `areaNote` (7 entri), dan kolom kosong `mapsUrl`, serta mencatat konfirmasi multi-cabang Bolen dan nama produk Taiyaki/Bungeoppang.
+- Menjalankan build & verifikasi inventaris (`python scripts/sprint0_build_inventory.py` dan `python scripts/sprint0_verify_inventory.py`): hasil OK (72 sumber + 2 tambahan = 74 entri, 74 slug unik, 5 ulasan panjang pending, tidak ada `mapsUrl` tebakan).
+- Memperbarui `docs/DATA_AUDIT.md`, `docs/OPEN_QUESTIONS.md`, dan `.opencode/context/` (DECISIONS D-013 s.d. D-016, PROJECT_STATE, TASK_LOG, HANDOFF).
+- Siap commit lokal dan push ke `origin/main` sesuai izin pemilik.
+Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 1.

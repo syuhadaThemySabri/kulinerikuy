@@ -17,3 +17,37 @@ Keputusan: `regionCheck` hanya menandai entri yang perlu dicek. Tidak ada wilaya
 
 ## D-006 (2026-12-18): Skrip audit di repo
 Keputusan: simpan skrip pembangun dan pemeriksa inventaris di `scripts/`. Alasan: inventaris bisa dibangun ulang dan dicek terhadap sumber. Skrip tidak mengubah sumber. Ini penambahan di luar daftar deliverable rencana, dilaporkan di laporan Sprint 0.
+
+## D-007 (2026-12-18): Klasifikasi 14 entri dikonfirmasi pemilik
+Keputusan: Cuanki Ohang, Mie Baso Bintang Avon, Mie Baso Akung, Mie Baso Urat Oboy, Baso Kang Mus: `mie-miean`. Terve Chocolate, Taiyaki/Bungeoppang, Sekoteng Bangkok: `jajanan-cemilan`. Reds Dipo Seafood, Sambal Mangga Cak Kohar, Warung Perkedel Ibu Kokom, D'Okeh: `nasi-teman`. Roti Bumbu Bakar Cari Rasa: `roti-kue-pastry`. Kineruku: `kopi-teh`. Menutup D-003. Status: final. Catatan: pemilik menyebut menu Sambal Mangga sebagai "pecel ayam sambal mangga", disimpan di `foodTypes`.
+
+## D-008 (2026-12-18): Semua entri visited true
+Keputusan: pemilik proyek mengonfirmasi semua 72 tempat sudah dicoba. `visited: true` untuk semua. `contentStatus` tetap `needs_review`. Status: final.
+
+## D-009 (2026-12-18): Tautan Google Maps wajib per listing
+Keputusan: listing publik wajib punya `mapsUrl` yang sudah diperiksa. Mengubah rencana bagian 5.1 (sebelumnya opsional). Konsekuensi: listing tanpa tautan terverifikasi tidak boleh `published`. Tautan tidak boleh dibuat dari tebakan atau scraping. Cara pengisian masih pertanyaan terbuka. Dicatat sebagai addendum di `docs/PROJECT_PLAN.md`. Status: final, mekanisme pengisian terbuka.
+
+## D-010 (2026-12-18): Navigasi area populer saja
+Keputusan: filter area memakai area populer. Tanpa filter kecamatan. Status: final. Nilai `area` belum terisi.
+
+## D-011 (2026-12-18): Keputusan kecil lain
+- Tanggal kunjungan tidak ditampilkan untuk sekarang.
+- Catatan personal untuk semua listing, ditulis setelah kunjungan ulang oleh pemilik.
+- Wilayah administratif diverifikasi pemilik satu per satu. Menutup D-005 sebagian.
+- Catatan jam buka Kopi Saring Sinar Pagi boleh tampil sebagai catatan personal dengan penanda belum diverifikasi.
+- Sumedang ditunda. Nama publik tetap belum diputuskan (D-001 berlaku).
+
+## D-012 (2026-12-18): Dua tempat berulasan panjang di luar daftar
+Fakta: pemilik menyebut Bakmi Aseu dan Mie baso pangsit miskam sebagai tempat berulasan panjang. Keduanya tidak ada di sumber 72 entri. Keputusan: tidak ditambahkan dan tidak dicocokkan dengan entri lain tanpa konfirmasi. Status: menunggu pemilik.
+
+## D-013 (2026-12-18): Penambahan 2 tempat berulasan panjang di luar daftar awal
+Keputusan: menambahkan Bakmi Aseu dan Mie Baso Pangsit Miskam ke inventaris atas permintaan pemilik proyek (total inventaris menjadi 74: 72 dari `KULINERIKUY.txt` + 2 tambahan). File sumber `data/source/KULINERIKUY.txt` tetap tidak diubah. Keduanya bertanda `longReview: text_pending`, `visited: true`, `locationStatus: unverified`, dan usulan kategori `mie-miean`. Menutup D-012. Status: final (ejaan & lokasi menunggu pemilik).
+
+## D-014 (2026-12-18): Pengisian tautan Google Maps oleh pemilik & dukungan multi-cabang
+Keputusan: pemilik proyek akan mengisi sendiri tautan Google Maps untuk setiap listing. Untuk entri banyak cabang (termasuk Bolen Lilit Yogya dan Bolen Kartika Sari), pemilik akan mencantumkan beberapa cabang lewat tautan Google Maps. Konsekuensi untuk Sprint 2: skema data perlu mendukung satu atau lebih tautan cabang per listing. Status: final.
+
+## D-015 (2026-12-18): Usulan area populer dari teks sumber
+Keputusan: 70 entri diberi usulan `proposedArea` berdasarkan nama jalan/penanda di teks sumber untuk dikoreksi pemilik. Empat entri tanpa catatan lokasi tetap kosong (`Bolen Lilit Yogya`, `Bolen Kartika Sari`, `Bakmi Aseu`, `Mie Baso Pangsit Miskam`). Status: usulan, menunggu koreksi pemilik.
+
+## D-016 (2026-12-18): Taiyaki/Bungeoppang tanpa nama dagang
+Keputusan: listing tetap memakai nama produk (`Taiyaki/Bungeoppang`) karena tempat berjualan di Jl. Lengkong Kecil tersebut tidak memiliki nama dagang. Status: final.

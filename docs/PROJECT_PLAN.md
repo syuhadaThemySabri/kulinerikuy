@@ -1139,3 +1139,17 @@ yang layak dipublikasikan tetap berada di tangan pemilik proyek.
 
 **Urutan prioritas:** kebenaran data → kemudahan menemukan tempat →
 keterbacaan → estetika → fitur tambahan.
+
+
+---
+
+## Addendum 2026-12-18: keputusan pemilik proyek
+
+Bagian ini ditambahkan setelah jawaban pemilik proyek pada Sprint 0. Isi di atas tidak diubah.
+
+- Setiap listing publik wajib memiliki tautan Google Maps yang sudah diperiksa. Ini menggantikan status opsional untuk mapsUrl di bagian 5.1. Listing tanpa tautan terverifikasi tetap 
+eeds_review.
+- Navigasi lokasi memakai area populer saja. Filter kecamatan tidak dibuat.
+- Tanggal kunjungan tidak ditampilkan untuk sekarang.
+- Catatan personal direncanakan untuk semua listing, tetapi ditulis setelah kunjungan ulang.
+- Keputusan cakupan Sumedang ditunda. Nama publik belum diputuskan.

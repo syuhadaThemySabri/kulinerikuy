@@ -4,11 +4,11 @@ Tanggal audit: 2026-12-18
 Sumber: `data/source/KULINERIKUY.txt` (salinan byte-identik dari `KULINERIKUY.txt`, hash SHA-256 `F1979E09E2C2F6BE54A42938FBA19CB8252DDFA7D2F60B1CF3F7BC701315979A`)
 Inventaris: `data/inventory.json` dan `data/inventory.csv`
 
-Semua kategori di dokumen ini adalah usulan. Tidak ada kategori, status kunjungan, atau status lokasi yang diputuskan atas nama pemilik proyek.
+Pembaruan 2026-12-18 (sesi 2): pemilik proyek menyetujui penambahan 2 tempat berulasan panjang di luar `KULINERIKUY.txt` (Bakmi Aseu dan Mie Baso Pangsit Miskam) sehingga total inventaris menjadi 74 entri. Usulan nilai `area` populer juga ditambahkan untuk 70 entri berdasarkan teks sumber, dan kolom `mapsUrl` disiapkan kosong untuk diisi pemilik proyek. Jawaban lengkap ada di `docs/OPEN_QUESTIONS.md`.
 
 ## 1. Jumlah entri
 
-Terhitung 72 entri bernomor di sumber. Angka ini cocok dengan angka di rencana, dan pemeriksaan `scripts/sprint0_verify_inventory.py` memastikan setiap baris sumber ada tepat satu kali di inventaris, tanpa digabung atau dihilangkan.
+Terhitung 72 entri bernomor di sumber `KULINERIKUY.txt`, ditambah 2 entri tambahan atas permintaan pemilik proyek (Bakmi Aseu dan Mie Baso Pangsit Miskam), sehingga total inventaris menjadi **74 entri**. Pemeriksaan `scripts/sprint0_verify_inventory.py` memastikan setiap baris sumber ada tepat satu kali di inventaris, tanpa mengubah file sumber mentah.
 
 | Bagian di sumber | Jumlah |
 |---|---|
@@ -21,55 +21,56 @@ Terhitung 72 entri bernomor di sumber. Angka ini cocok dengan angka di rencana, 
 | Bakery, Pastry, and Dessert | 9 |
 | Kopi dan Teh | 16 |
 | Honorable Mention (nyampur-nyampur) | 5 |
-| Total | 72 |
+| Tambahan pemilik proyek (di luar sumber) | 2 |
+| Total | 74 |
 
 ## 2. Usulan kategori
 
 | ID kategori | Nama | Jumlah usulan |
 |---|---|---|
-| `mie-miean` | Mie-Miean | 21 |
-| `bakso-baso-tahu` | Bakso, Baso Tahu & Kawan-Kawan | 7 |
+| `mie-miean` | Mie-Miean | 24 |
+| `bakso-baso-tahu` | Bakso, Baso Tahu & Kawan-Kawan | 6 |
 | `sate-satean` | Sate-Satean | 3 |
 | `soto-sop` | Soto, Sop, dan Kolega | 4 |
-| `nasi-teman` | Nasi dan Temen-temennya | 6 |
-| `jajanan-cemilan` | Jajanan & Camilan | 2 |
+| `nasi-teman` | Nasi dan Temen-temennya | 7 |
+| `jajanan-cemilan` | Jajanan & Camilan | 4 |
 | `western-mancanegara` | Western & Mancanegara | 2 |
-| `roti-kue-pastry` | Roti, Kue, dan Pastry | 9 |
+| `roti-kue-pastry` | Roti, Kue, dan Pastry | 8 |
 | `kopi-teh` | Kopi dan Teh | 16 |
-| Butuh keputusan | belum ada usulan | 2 |
-| Total | | 72 |
+| Total | | 74 |
+
+Tidak ada entri yang tersisa tanpa kategori.
 
 Dasar usulan: bagian asal di sumber, kecuali entri yang tercantum di bagian 3. Honorable Mention tidak dipakai sebagai kategori. Kelima entrinya dipetakan satu per satu.
 
-Keyakinan klasifikasi: 58 tinggi, 8 sedang, 4 rendah, 2 tanpa usulan.
+Status klasifikasi: 14 `owner_confirmed`, 60 `proposed` dengan keyakinan tinggi (58 mengikuti bagian asal di sumber, 2 tambahan baru di `mie-miean`).
 
-## 3. Entri yang perlu ditinjau
+## 3. Entri yang dikonfirmasi pemilik proyek
 
-| Entri | Usulan | Keyakinan | Pertanyaan |
-|---|---|---|---|
-| Cuanki Ohang | `mie-miean` | rendah | Rencana menyebutnya ambigu: Mie-Miean atau Bakso, Baso Tahu & Kawan-Kawan. |
-| Sambal Mangga Cak Kohar | `nasi-teman` | rendah | Menu yang dicoba belum diketahui. |
-| Warung Perkedel Ibu Kokom | `nasi-teman` | rendah | Nasi dan Temen-temennya atau Jajanan & Camilan. |
-| Taiyaki/Bungeoppang | `roti-kue-pastry` | rendah | Roti, Kue, dan Pastry atau Jajanan & Camilan. Penulisan nama dengan garis miring juga perlu dipastikan. |
-| Terve Chocolate | belum ada | tanpa usulan | Roti, Kue, dan Pastry atau Jajanan & Camilan. Rencana melarang menebak. |
-| Reds Dipo Seafood | belum ada | tanpa usulan | Tidak ada kategori seafood, dan kategori baru butuh persetujuan. |
-| Mie Baso Bintang Avon | `mie-miean` | sedang | Nama memuat mie dan baso. |
-| Mie Baso Akung | `mie-miean` | sedang | Sama seperti di atas. |
-| Mie Baso Urat Oboy | `mie-miean` | sedang | Sama seperti di atas. |
-| Baso Kang Mus | `bakso-baso-tahu` | sedang | Tertulis di bagian Mie dan Baso pada sumber. |
-| D'Okeh | `nasi-teman` | sedang | Sumber menyebutnya "semacam fried chicken like KFC". Bisa juga Western & Mancanegara. |
-| Roti Bumbu Bakar Cari Rasa | `roti-kue-pastry` | sedang | Dari nama tampak roti bakar. Perlu dikonfirmasi. |
-| Kineruku | `kopi-teh` | sedang | Ada di bagian Kopi dan Teh di sumber. Perlu dipastikan fokus kunjungannya kopi. |
-| Sekoteng Bangkok | `jajanan-cemilan` | sedang | Rencana cenderung Jajanan & Camilan, kecuali minuman tradisional ingin dipisah. |
+| Entri | Kategori final |
+|---|---|
+| Cuanki Ohang | `mie-miean` |
+| Terve Chocolate | `jajanan-cemilan` |
+| Reds Dipo Seafood | `nasi-teman` |
+| Sambal Mangga Cak Kohar | `nasi-teman` (menu dari pemilik: pecel ayam sambal mangga) |
+| Warung Perkedel Ibu Kokom | `nasi-teman` |
+| Taiyaki/Bungeoppang | `jajanan-cemilan` |
+| D'Okeh | `nasi-teman` |
+| Mie Baso Bintang Avon, Mie Baso Akung, Mie Baso Urat Oboy | `mie-miean` |
+| Baso Kang Mus | `mie-miean` (pemilik menolak pemindahan ke Bakso) |
+| Roti Bumbu Bakar Cari Rasa | `roti-kue-pastry` |
+| Kineruku | `kopi-teh` |
+| Sekoteng Bangkok | `jajanan-cemilan` |
 
-Pada kasus yang rencananya sudah menyarankan kecenderungan (Pempek Sekeloa, Nasi Goreng Bistik AA), usulan diberi keyakinan tinggi.
+Catatan: Reds Dipo Seafood dan Sambal Mangga Cak Kohar sebelumnya tanpa usulan atau berkeyakinan rendah. Sekarang keduanya final berdasarkan jawaban pemilik.
 
 ## 4. Catatan lokasi dan data yang belum pasti
 
-Semua 72 entri berstatus lokasi `unverified`. Teks lokasi asli disimpan apa adanya di `locationNoteRaw` (termasuk ejaan seperti "Jl. DIpatiukur").
+Semua 74 entri berstatus lokasi `unverified`. Teks lokasi asli disimpan apa adanya di `locationNoteRaw` (termasuk ejaan seperti "Jl. DIpatiukur").
 
-- **Tanpa catatan lokasi:** Bolen Lilit Yogya, Bolen Kartika Sari.
-- **Nama belum pasti:** Lomie Telkom. Sumber menulis "gatau nama benernya apa".
+- **Tanpa catatan lokasi:** Bolen Lilit Yogya, Bolen Kartika Sari (keduanya banyak cabang; pemilik akan mencantumkan beberapa cabang lewat tautan Google Maps nanti), serta 2 entri tambahan baru (Bakmi Aseu, Mie Baso Pangsit Miskam).
+- **Nama belum pasti / tanpa nama dagang:** Lomie Telkom (sumber menulis "gatau nama benernya apa", pemilik akan mencari tahu) dan Taiyaki/Bungeoppang (dikonfirmasi pemilik tidak memiliki nama dagang, hanya memakai nama produk dan berjualan di Jl. Lengkong Kecil).
+- **Usulan area populer:** 70 entri sudah diberi usulan `proposedArea` dari teks sumber untuk dikoreksi pemilik. Empat entri belum memiliki usulan area (Bolen Lilit Yogya, Bolen Kartika Sari, Bakmi Aseu, Mie Baso Pangsit Miskam). Tujuh entri diberi `areaNote` karena memuat tafsiran singkatan atau pengelompokan (misalnya DU menjadi Dipatiukur, Bukit Dago Selatan menjadi Dago).
 - **Banyak cabang:** Batagor H. Isan, Batagor Kahuripan, D'Okeh (dua cabang: Jl. Sariwangi dan Jl. Cihanjuang), Kopi Toko Djawa, Kozi Coffee. Entri tidak dipecah per cabang karena rencana melarang memecah tanpa persetujuan.
 - **Lokasi bukan satu nama jalan:** Mie Ayam Tulus (Kopo Permai), Waroeng Snoepen (nama kompleks), Batagor Sanjaya Rasa (persimpangan), Lomie Imam Bonjol (pujasera), BBQ Mountain Boys Burger (komplek ruko).
 - **Keterangan jam dari sumber:** Kopi Saring Sinar Pagi disebut buka pagi sampai agak siang. Ini catatan pemilik, belum diverifikasi, dan tidak boleh tampil sebagai jam buka.
@@ -79,17 +80,21 @@ Semua 72 entri berstatus lokasi `unverified`. Teks lokasi asli disimpan apa adan
 
 ## 5. Status kunjungan, lokasi, dan konten
 
-- `visited`: `unconfirmed` untuk semua entri. Rencana mewajibkan konfirmasi pemilik proyek per entri sebelum menjadi `true`. Pertanyaan ini ada di `docs/OPEN_QUESTIONS.md`.
-- `locationStatus`: `unverified` untuk semua entri.
-- `contentStatus`: `needs_review` untuk semua entri. Tidak ada entri yang boleh tampil publik saat ini.
+- `visited`: `true` untuk semua 74 entri, atas konfirmasi pemilik proyek pada 2026-12-18.
+- `locationStatus`: `unverified` untuk semua entri. Pemilik proyek akan memverifikasi satu per satu.
+- `contentStatus`: `needs_review` untuk semua entri. Tidak ada entri yang siap tampil publik.
+- Tautan Google Maps: pemilik proyek mewajibkan setiap listing punya tautan dan akan mengisinya sendiri. Kolom `mapsUrl` disiapkan kosong di inventaris dan tidak ada tautan yang dibuat dari tebakan.
 
 ## 6. Lima ulasan panjang
 
-Pemilik proyek menyebut lima tempat punya ulasan panjang. Sumber tidak memuat nama kelima tempat itu maupun teks ulasannya. Tidak ada entri yang ditandai sebagai pemilik ulasan, dan tidak ada ulasan yang dibuat. Permintaan ada di `docs/OPEN_QUESTIONS.md`.
+Pemilik proyek menyebut lima tempat: Mie 123, Bakmi Aseu, Tsukamie Noodle Bar, Mie Baso Pangsit Miskam, dan Mie Baso Bintang Avon.
+
+- Kelimanya sudah tercatat di inventaris dengan `longReview: text_pending` (Bakmi Aseu dan Mie Baso Pangsit Miskam ditambahkan atas permintaan pemilik di luar `KULINERIKUY.txt`).
+- Teks kelima ulasan belum diterima dan tidak ada yang dibuat.
 
 ## 7. Informasi yang masih kurang
 
-Untuk semua entri: konfirmasi pernah dicoba, alamat lengkap, wilayah administratif, tautan peta yang sudah diperiksa, dan catatan personal (opsional). Foto dan tanggal kunjungan hanya bila pemilik proyek ingin menampilkannya. Alamat, koordinat, jam buka, harga, nomor telepon, dan rating sengaja tidak diisi.
+Untuk semua entri: tautan Google Maps yang sudah diperiksa (wajib), alamat lengkap, wilayah administratif, nilai `area` populer, dan catatan personal (butuh kunjungan ulang). Foto hanya bila pemilik proyek ingin menampilkannya. Tanggal kunjungan tidak ditampilkan untuk sekarang. Alamat, koordinat, jam buka, harga, nomor telepon, dan rating sengaja tidak diisi.
 
 ## 8. Usulan struktur repositori dan data
 

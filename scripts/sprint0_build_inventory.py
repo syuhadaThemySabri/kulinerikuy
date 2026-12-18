@@ -12,6 +12,100 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "source" / "KULINERIKUY.txt"
+ADDITIONS_SECTION = "Tambahan pemilik proyek (2026-12-18)"
+
+# Tempat di luar KULINERIKUY.txt yang ditambahkan atas permintaan pemilik proyek.
+# Lokasi belum diketahui dan sengaja dikosongkan.
+ADDITIONS = [
+    ("Bakmi Aseu", "Ejaan nama dari pesan pemilik, belum dikonfirmasi."),
+    ("Mie Baso Pangsit Miskam", "Ditulis pemilik sebagai 'Mie baso pangsit miskam'. Ejaan resmi belum dikonfirmasi."),
+]
+
+# Area populer yang diusulkan dari nama jalan atau penanda di teks sumber.
+# Hanya usulan untuk dikoreksi pemilik. Tidak ada pengetahuan lokasi dari luar sumber.
+AREA = {
+    "Mie Baso Bintang Avon": ["Simpang Lima"],
+    "Mie Baso Akung": ["Lodaya"],
+    "Mie 123": ["Emong"],
+    "Mie Soobek": ["Sarimadu"],
+    "Mie Ayam Bang Bob": ["Tubagus Ismail"],
+    "Ojiisan Ramen": ["Gelap Nyawang"],
+    "Mie Ayam Pakde": ["Pahlawan"],
+    "Cwie Mie Lombok": ["Lombok"],
+    "Bakmi Pelita": ["Hasan Mustopa"],
+    "Cuanki Ohang": ["Saninten"],
+    "Lomie Imam Bonjol": ["Imam Bonjol"],
+    "Lomie Ciliwung": ["Ciliwung"],
+    "Lomie Telkom": ["Gasibu"],
+    "Tsukamie Noodle Bar": ["Dipatiukur"],
+    "Bakmie Ayam 58": ["Dipatiukur"],
+    "Baso Kang Mus": ["Naripan"],
+    "Bakmi Pandu": ["Pandu"],
+    "Mie Ayam Imami": ["Turangga"],
+    "Mie Ayam Tulus": ["Kopo"],
+    "Mie Boing": ["Lengkong"],
+    "Mie Baso Urat Oboy": ["Sawahkurung"],
+    "Mie Ayam Mi-ku": ["Kibagus Rangin"],
+    "Baso Tahu Pak Ade": ["Saparua"],
+    "Batagor H. Isan": ["Tubagus Ismail"],
+    "Batagor Pak Ano": ["Ciateul"],
+    "Batagor Kahuripan": ["Riau"],
+    "Batagor Abrag Stone": ["Cihanjuang"],
+    "Batagor Sanjaya Rasa": ["Cibadak"],
+    "Sate Gandapura": ["Gandapura"],
+    "Sate Pak Gito": ["Cihapit"],
+    "Sate Padang Takana Juo": ["Sukaluyu"],
+    "Soto Bandung Pak Simon": ["Cibadak"],
+    "Soto Karapitan": ["Karapitan"],
+    "Sop Konro Marannu": ["Riau"],
+    "Soto Ahri": ["Buah Batu"],
+    "Bebeke Om Aris": ["Dipatiukur"],
+    "Bebek Ali Borme": ["Dipatiukur"],
+    "Sambal Mangga Cak Kohar": ["Dipatiukur"],
+    "D'Okeh": ["Sariwangi", "Cihanjuang"],
+    "Warung Perkedel Ibu Kokom": ["Sekejolang"],
+    "BBQ Mountain Boys Burger": ["Paskal"],
+    "Emperano Pizza": ["Lengkong"],
+    "Waroeng Snoepen": ["Pondok Hijau"],
+    "Madalangu Bakehouse": ["Dipatiukur"],
+    "Roti Sidodadi": ["Otista"],
+    "Cizz Cheesecake": ["Laswi"],
+    "Drunk Baker": ["Cihapit"],
+    "Roti Bumbu Bakar Cari Rasa": ["Kosambi"],
+    "Taiyaki/Bungeoppang": ["Lengkong"],
+    "Makmur Jaya Coffee": ["Sawunggaling"],
+    "Blue Doors": ["Alkateri"],
+    "Kopi Toko Djawa": ["Braga"],
+    "Fugol Coffee Roasters": ["Buah Batu"],
+    "Two Hands Full": ["Dago"],
+    "Dreezel Coffee": ["Arjuna"],
+    "Teapotto": ["Bengawan"],
+    "Kozi Coffee": ["Dago"],
+    "Warung Kopi Purnama": ["Alkateri"],
+    "Kopi Saring Sinar Pagi": ["Lombok"],
+    "Kopi Aroma": ["Banceuy"],
+    "Kineruku": ["Hegarmanah"],
+    "Pabrik Kopi Dartoyo": ["Simpang Lima"],
+    "Wheels Coffee Roastery": ["Riau"],
+    "Kinterra Space": ["Talaga Bodas"],
+    "Toko Kopi Lajeng": ["Dago"],
+    "Nasi Goreng Bistik AA": ["Astana Anyar"],
+    "Pempek Sekeloa": ["Sekeloa"],
+    "Terve Chocolate": ["Bengawan"],
+    "Reds Dipo Seafood": ["Dipatiukur"],
+    "Sekoteng Bangkok": ["Gatot Subroto"],
+}
+
+# Catatan untuk usulan area yang memuat tafsiran.
+AREA_NOTES = {
+    "Tsukamie Noodle Bar": "Sumber: 'dari DU agak masuk'. DU ditafsirkan Dipatiukur, mohon koreksi.",
+    "Bebek Ali Borme": "Sumber: 'Jl. Teuku Umar, deket DU'. DU ditafsirkan Dipatiukur, mohon koreksi.",
+    "Madalangu Bakehouse": "Sumber: 'Jl. Pager Gunung, deket DU'. DU ditafsirkan Dipatiukur, mohon koreksi.",
+    "Kozi Coffee": "Sumber: Jl. Bukit Dago Selatan. Digabung ke Dago, mohon koreksi.",
+    "Toko Kopi Lajeng": "Sumber: Jl. Bukit Dago Selatan. Digabung ke Dago, mohon koreksi.",
+    "Pempek Sekeloa": "Sumber: 'deket DU'. Area dipakai dari nama jalan: Sekeloa.",
+    "Roti Bumbu Bakar Cari Rasa": "Sumber: Jl. A. Yani, deket pasar kosambi. Memakai penanda Kosambi.",
+}
 
 CATEGORIES = {
     "mie-miean": "Mie-Miean",
@@ -36,6 +130,7 @@ SECTION_DEFAULT = {
     "Bakery, Pastry, and Dessert": "roti-kue-pastry",
     "Kopi dan Teh": "kopi-teh",
     "Honorable Mention (nyampur-nyampur)": None,
+    ADDITIONS_SECTION: "mie-miean",
 }
 
 # nama -> (kategori usulan, keyakinan, pertanyaan klasifikasi atau None)
@@ -58,6 +153,36 @@ OVERRIDES = {
     "Sekoteng Bangkok": ("jajanan-cemilan", "medium", "Sekoteng cenderung Jajanan & Camilan, kecuali minuman tradisional ingin dikelompokkan lain."),
 }
 
+# Keputusan pemilik proyek, 2026-12-18. nama -> kategori final.
+OWNER_CATEGORY = {
+    "Cuanki Ohang": "mie-miean",
+    "Terve Chocolate": "jajanan-cemilan",
+    "Reds Dipo Seafood": "nasi-teman",
+    "Sambal Mangga Cak Kohar": "nasi-teman",
+    "Warung Perkedel Ibu Kokom": "nasi-teman",
+    "Taiyaki/Bungeoppang": "jajanan-cemilan",
+    "D'Okeh": "nasi-teman",
+    "Mie Baso Bintang Avon": "mie-miean",
+    "Mie Baso Akung": "mie-miean",
+    "Mie Baso Urat Oboy": "mie-miean",
+    "Baso Kang Mus": "mie-miean",
+    "Roti Bumbu Bakar Cari Rasa": "roti-kue-pastry",
+    "Kineruku": "kopi-teh",
+    "Sekoteng Bangkok": "jajanan-cemilan",
+}
+
+# Menu yang disebut pemilik proyek. nama -> foodTypes
+OWNER_FOOD_TYPES = {"Sambal Mangga Cak Kohar": ["pecel ayam sambal mangga"]}
+
+# Entri yang menurut pemilik proyek punya ulasan panjang (teks belum diterima).
+LONG_REVIEW_PENDING = {
+    "Mie 123",
+    "Bakmi Aseu",
+    "Tsukamie Noodle Bar",
+    "Mie Baso Pangsit Miskam",
+    "Mie Baso Bintang Avon",
+}
+
 # nama -> catatan flag dari teks sumber (tidak ada tambahan fakta)
 FLAGS = {
     "Lomie Telkom": ["nama belum pasti (sumber: 'gatau nama benernya apa')"],
@@ -66,8 +191,8 @@ FLAGS = {
     "D'Okeh": ["dua cabang disebut: Jl. Sariwangi dan Jl. Cihanjuang"],
     "Kopi Toko Djawa": ["sumber: cuma ada cabangnya di tempat lain"],
     "Kozi Coffee": ["sumber: ada beberapa cabang lain"],
-    "Bolen Lilit Yogya": ["tidak ada catatan lokasi di sumber"],
-    "Bolen Kartika Sari": ["tidak ada catatan lokasi di sumber"],
+    "Bolen Lilit Yogya": ["tidak ada catatan lokasi di sumber", "banyak cabang (konfirmasi pemilik), beberapa cabang akan dicantumkan lewat Google Maps"],
+    "Bolen Kartika Sari": ["tidak ada catatan lokasi di sumber", "banyak cabang (konfirmasi pemilik), beberapa cabang akan dicantumkan lewat Google Maps"],
     "Mie Ayam Tulus": ["lokasi hanya 'Kopo Permai', tanpa nama jalan"],
     "Waroeng Snoepen": ["lokasi hanya nama kompleks"],
     "Batagor Sanjaya Rasa": ["lokasi berupa persimpangan, bukan satu nama jalan"],
@@ -75,7 +200,6 @@ FLAGS = {
     "Kopi Saring Sinar Pagi": ["sumber: buka pagi sampai agak siang, belum diverifikasi"],
     "Pabrik Kopi Dartoyo": ["bersebelahan dengan Mie Baso Bintang Avon menurut sumber"],
     "Warung Perkedel Ibu Kokom": ["lokasi dekat Tahura dan Tebing Keraton menurut sumber, wilayah administratif perlu dicek"],
-    "Reds Dipo Seafood": ["kemungkinan perlu kategori seafood, tapi taksonomi tidak boleh ditambah tanpa persetujuan"],
 }
 
 # Lokasi yang wilayah administratifnya belum bisa ditentukan dari sumber saja.
@@ -90,8 +214,11 @@ REGION_CHECK = {
 }
 
 LONG_REVIEW_NOTE = (
-    "Pemilik proyek menyebut lima tempat punya ulasan panjang, tetapi nama "
-    "kelimanya dan teksnya tidak ada di sumber. Tidak ada entri yang ditandai."
+    "Pemilik proyek menyebut lima tempat berulasan panjang: Mie 123, Bakmi Aseu, "
+    "Tsukamie Noodle Bar, Mie Baso Pangsit Miskam, dan Mie Baso Bintang Avon. "
+    "Kelimanya sudah tercatat di inventaris dengan status text_pending "
+    "(dua tempat ditambahkan di luar KULINERIKUY.txt atas persetujuan pemilik). "
+    "Teks ulasan belum diterima."
 )
 
 
@@ -130,6 +257,19 @@ def parse():
                 "nameOriginal": name,
                 "locationNoteRaw": note,
                 "rawLine": text,
+                "additionNote": "",
+            }
+        )
+    for add_idx, (add_name, add_note) in enumerate(ADDITIONS, start=1):
+        entries.append(
+            {
+                "sourceLine": None,
+                "sourceSection": ADDITIONS_SECTION,
+                "sourceIndex": add_idx,
+                "nameOriginal": add_name,
+                "locationNoteRaw": "",
+                "rawLine": "",
+                "additionNote": add_note,
             }
         )
     return entries
@@ -153,11 +293,23 @@ def build(entries):
             n += 1
         seen.add(slug)
         flags = list(FLAGS.get(name, []))
-        if not e["locationNoteRaw"]:
+        if e.get("additionNote"):
+            flags.append(e["additionNote"])
+            flags.append("tambahan di luar KULINERIKUY.txt; lokasi belum dicatat")
+        if name == "Taiyaki/Bungeoppang":
+            flags.append("tidak punya nama dagang, listing memakai nama produk; berjualan di Jl. Lengkong Kecil (konfirmasi pemilik)")
+        if name in OWNER_CATEGORY:
+            cat = OWNER_CATEGORY[name]
+            conf = "confirmed"
+            question = None
+        if not e["locationNoteRaw"] and not e.get("additionNote"):
             if "tidak ada catatan lokasi di sumber" not in " ".join(flags):
                 flags.append("tidak ada catatan lokasi di sumber")
         region_check = REGION_CHECK.get(name, "")
-        status = "needs_decision" if cat is None else "proposed"
+        if name in OWNER_CATEGORY:
+            status = "owner_confirmed"
+        else:
+            status = "needs_decision" if cat is None else "proposed"
         rows.append(
             {
                 "id": slug,
@@ -172,9 +324,14 @@ def build(entries):
                 "classificationStatus": status,
                 "classificationConfidence": conf,
                 "classificationQuestion": question or "",
+                "proposedArea": AREA.get(name, []),
+                "areaNote": AREA_NOTES.get(name, ""),
+                "mapsUrl": "",
                 "flags": flags,
                 "regionCheck": region_check,
-                "visited": "unconfirmed",
+                "foodTypes": OWNER_FOOD_TYPES.get(name, []),
+                "longReview": "text_pending" if name in LONG_REVIEW_PENDING else "none",
+                "visited": True,
                 "locationStatus": "unverified",
                 "contentStatus": "needs_review",
             }
@@ -184,10 +341,14 @@ def build(entries):
 
 def write_outputs(rows):
     data_dir = ROOT / "data"
+    source_count = sum(1 for r in rows if r["sourceLine"] is not None)
+    addition_count = sum(1 for r in rows if r["sourceLine"] is None)
     (data_dir / "inventory.json").write_text(
         json.dumps(
             {
                 "generatedFrom": "data/source/KULINERIKUY.txt",
+                "sourceEntryCount": source_count,
+                "ownerAdditionCount": addition_count,
                 "entryCount": len(rows),
                 "categories": CATEGORIES,
                 "longReviewNote": LONG_REVIEW_NOTE,
@@ -202,15 +363,18 @@ def write_outputs(rows):
     cols = [
         "id", "nameOriginal", "sourceSection", "sourceIndex", "sourceLine",
         "locationNoteRaw", "proposedCategory", "classificationStatus",
-        "classificationConfidence", "classificationQuestion", "flags",
-        "regionCheck", "visited", "locationStatus", "contentStatus",
+        "classificationConfidence", "classificationQuestion", "proposedArea",
+        "areaNote", "mapsUrl", "flags", "regionCheck", "foodTypes",
+        "longReview", "visited", "locationStatus", "contentStatus",
     ]
     with (data_dir / "inventory.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         for r in rows:
             row = {c: r[c] for c in cols}
+            row["proposedArea"] = " | ".join(r["proposedArea"])
             row["flags"] = " | ".join(r["flags"])
+            row["foodTypes"] = " | ".join(r["foodTypes"])
             w.writerow(row)
 
 

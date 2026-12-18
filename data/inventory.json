@@ -1,6 +1,8 @@
 {
   "generatedFrom": "data/source/KULINERIKUY.txt",
-  "entryCount": 72,
+  "sourceEntryCount": 72,
+  "ownerAdditionCount": 2,
+  "entryCount": 74,
   "categories": {
     "mie-miean": "Mie-Miean",
     "bakso-baso-tahu": "Bakso, Baso Tahu & Kawan-Kawan",
@@ -12,7 +14,7 @@
     "roti-kue-pastry": "Roti, Kue, dan Pastry",
     "kopi-teh": "Kopi dan Teh"
   },
-  "longReviewNote": "Pemilik proyek menyebut lima tempat punya ulasan panjang, tetapi nama kelimanya dan teksnya tidak ada di sumber. Tidak ada entri yang ditandai.",
+  "longReviewNote": "Pemilik proyek menyebut lima tempat berulasan panjang: Mie 123, Bakmi Aseu, Tsukamie Noodle Bar, Mie Baso Pangsit Miskam, dan Mie Baso Bintang Avon. Kelimanya sudah tercatat di inventaris dengan status text_pending (dua tempat ditambahkan di luar KULINERIKUY.txt atas persetujuan pemilik). Teks ulasan belum diterima.",
   "entries": [
     {
       "id": "mie-baso-bintang-avon",
@@ -24,12 +26,19 @@
       "rawLine": "1. Mie Baso Bintang Avon (Jl. A. Yani, deket simpang lima)",
       "proposedCategory": "mie-miean",
       "proposedCategoryName": "Mie-Miean",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "medium",
-      "classificationQuestion": "Nama memuat mie dan baso. Mana yang jadi identitas utama?",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Simpang Lima"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "text_pending",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -43,12 +52,19 @@
       "rawLine": "2. Mie Baso Akung (Jl. Lodaya)",
       "proposedCategory": "mie-miean",
       "proposedCategoryName": "Mie-Miean",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "medium",
-      "classificationQuestion": "Nama memuat mie dan baso. Mana yang jadi identitas utama?",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Lodaya"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -65,9 +81,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Emong"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "text_pending",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -84,9 +107,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Sarimadu"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -103,9 +133,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Tubagus Ismail"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -122,9 +159,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Gelap Nyawang"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -141,9 +185,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Pahlawan"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -160,9 +211,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Lombok"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -179,9 +237,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Hasan Mustopa"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -195,12 +260,19 @@
       "rawLine": "10. Cuanki Ohang (Jl. Saninten, depan masjid Al-Lathiif)",
       "proposedCategory": "mie-miean",
       "proposedCategoryName": "Mie-Miean",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "low",
-      "classificationQuestion": "Disebut di rencana sebagai ambigu: Mie-Miean atau Bakso, Baso Tahu & Kawan-Kawan?",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Saninten"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -217,11 +289,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Imam Bonjol"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "berada di pujasera"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -238,9 +317,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Ciliwung"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -257,11 +343,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Gasibu"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "nama belum pasti (sumber: 'gatau nama benernya apa')"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -278,9 +371,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Dipatiukur"
+      ],
+      "areaNote": "Sumber: 'dari DU agak masuk'. DU ditafsirkan Dipatiukur, mohon koreksi.",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "text_pending",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -297,9 +397,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Dipatiukur"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -311,14 +418,21 @@
       "sourceLine": 19,
       "locationNoteRaw": "Jl. Naripan",
       "rawLine": "16. Baso Kang Mus (Jl. Naripan)",
-      "proposedCategory": "bakso-baso-tahu",
-      "proposedCategoryName": "Bakso, Baso Tahu & Kawan-Kawan",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "medium",
-      "classificationQuestion": "Berada di bagian Mie dan Baso di sumber. Pindah ke Bakso, Baso Tahu & Kawan-Kawan disetujui?",
+      "proposedCategory": "mie-miean",
+      "proposedCategoryName": "Mie-Miean",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Naripan"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -335,9 +449,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Pandu"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -354,9 +475,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Turangga"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -373,11 +501,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Kopo"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "lokasi hanya 'Kopo Permai', tanpa nama jalan"
       ],
       "regionCheck": "Kopo Permai: cek kota/kabupaten",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -394,9 +529,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Lengkong"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -410,12 +552,19 @@
       "rawLine": "21. Mie Baso Urat Oboy (Jl. Sawahkurung; deket peetigaan Jl. Ciateul)",
       "proposedCategory": "mie-miean",
       "proposedCategoryName": "Mie-Miean",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "medium",
-      "classificationQuestion": "Nama memuat mie dan baso. Mana yang jadi identitas utama?",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Sawahkurung"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -432,9 +581,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Kibagus Rangin"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -451,9 +607,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Saparua"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -470,11 +633,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Tubagus Ismail"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "banyak cabang (sumber: 'cek aja')"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -491,9 +661,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Ciateul"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -510,11 +687,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Riau"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "beberapa cabang (sumber: 'cek aja di google')"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -531,9 +715,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Cihanjuang"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "Jl. Cihanjuang: cek kota/kabupaten",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -550,11 +741,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Cibadak"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "lokasi berupa persimpangan, bukan satu nama jalan"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -571,9 +769,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Gandapura"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -590,9 +795,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Cihapit"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -609,9 +821,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Sukaluyu"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -628,9 +847,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Cibadak"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -647,9 +873,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Karapitan"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -666,9 +899,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Riau"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -685,9 +925,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Buah Batu"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "Kayuagung II, Buah Batu: cek kota/kabupaten",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -704,9 +951,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Dipatiukur"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -723,9 +977,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Dipatiukur"
+      ],
+      "areaNote": "Sumber: 'Jl. Teuku Umar, deket DU'. DU ditafsirkan Dipatiukur, mohon koreksi.",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -739,12 +1000,21 @@
       "rawLine": "3. Sambal Mangga Cak Kohar (Jl. Dipatiukur)",
       "proposedCategory": "nasi-teman",
       "proposedCategoryName": "Nasi dan Temen-temennya",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "low",
-      "classificationQuestion": "Rencana meminta konteks tempat dan menu yang dicoba. Menu belum diketahui.",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Dipatiukur"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [
+        "pecel ayam sambal mangga"
+      ],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -758,14 +1028,22 @@
       "rawLine": "4. D'Okeh (semacam fried chicken like KFC; Jl. Sariwangi & Jl. Cihanjuang; rekomen ke 2 cabang itu soalnya selalu dapet ayam yang anget bahkan masih panas)",
       "proposedCategory": "nasi-teman",
       "proposedCategoryName": "Nasi dan Temen-temennya",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "medium",
-      "classificationQuestion": "Sumber menyebut 'semacam fried chicken like KFC'. Nasi dan Temen-temennya atau Western & Mancanegara?",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Sariwangi",
+        "Cihanjuang"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "dua cabang disebut: Jl. Sariwangi dan Jl. Cihanjuang"
       ],
       "regionCheck": "Jl. Sariwangi dan Jl. Cihanjuang: cek kota/kabupaten",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -779,14 +1057,21 @@
       "rawLine": "5. Warung Perkedel Ibu Kokom (Jl. Sekejolang; Tahura ke atas lagi, malah lebih deket ke Tebing Keraton)",
       "proposedCategory": "nasi-teman",
       "proposedCategoryName": "Nasi dan Temen-temennya",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "low",
-      "classificationQuestion": "Rencana: Nasi dan Temen-temennya atau Jajanan & Camilan, tergantung konteks makan.",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Sekejolang"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "lokasi dekat Tahura dan Tebing Keraton menurut sumber, wilayah administratif perlu dicek"
       ],
       "regionCheck": "Jl. Sekejolang, dekat Tahura dan Tebing Keraton: cek kota/kabupaten",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -803,9 +1088,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Paskal"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "Paskal Hypersquare: cek kota/kabupaten bila perlu",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -822,9 +1114,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Lengkong"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -841,11 +1140,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Pondok Hijau"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "lokasi hanya nama kompleks"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -862,9 +1168,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Dipatiukur"
+      ],
+      "areaNote": "Sumber: 'Jl. Pager Gunung, deket DU'. DU ditafsirkan Dipatiukur, mohon koreksi.",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -881,9 +1194,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Otista"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -900,9 +1220,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Laswi"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -919,9 +1246,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Cihapit"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -935,12 +1269,19 @@
       "rawLine": "6. Roti Bumbu Bakar Cari Rasa (Jl. A. Yani, deket pasar kosambi)",
       "proposedCategory": "roti-kue-pastry",
       "proposedCategoryName": "Roti, Kue, dan Pastry",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "medium",
-      "classificationQuestion": "Dari nama tampak seperti roti bakar. Tetap di Roti, Kue, dan Pastry?",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Kosambi"
+      ],
+      "areaNote": "Sumber: Jl. A. Yani, deket pasar kosambi. Memakai penanda Kosambi.",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -957,11 +1298,17 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
-        "tidak ada catatan lokasi di sumber"
+        "tidak ada catatan lokasi di sumber",
+        "banyak cabang (konfirmasi pemilik), beberapa cabang akan dicantumkan lewat Google Maps"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -978,11 +1325,17 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
-        "tidak ada catatan lokasi di sumber"
+        "tidak ada catatan lokasi di sumber",
+        "banyak cabang (konfirmasi pemilik), beberapa cabang akan dicantumkan lewat Google Maps"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -994,14 +1347,23 @@
       "sourceLine": 66,
       "locationNoteRaw": "Jl. Lengkong Kecil",
       "rawLine": "9. Taiyaki/Bungeoppang (Jl. Lengkong Kecil)",
-      "proposedCategory": "roti-kue-pastry",
-      "proposedCategoryName": "Roti, Kue, dan Pastry",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "low",
-      "classificationQuestion": "Roti, Kue, dan Pastry atau Jajanan & Camilan? Penulisan nama dengan garis miring juga perlu dipastikan.",
-      "flags": [],
+      "proposedCategory": "jajanan-cemilan",
+      "proposedCategoryName": "Jajanan & Camilan",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Lengkong"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
+      "flags": [
+        "tidak punya nama dagang, listing memakai nama produk; berjualan di Jl. Lengkong Kecil (konfirmasi pemilik)"
+      ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1018,9 +1380,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Sawunggaling"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1037,9 +1406,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Alkateri"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1056,11 +1432,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Braga"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "sumber: cuma ada cabangnya di tempat lain"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1077,9 +1460,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Buah Batu"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "Jl. Pasir Salam, Buah Batu: cek kota/kabupaten",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1096,9 +1486,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Dago"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1115,9 +1512,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Arjuna"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1134,9 +1538,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Bengawan"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1153,11 +1564,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Dago"
+      ],
+      "areaNote": "Sumber: Jl. Bukit Dago Selatan. Digabung ke Dago, mohon koreksi.",
+      "mapsUrl": "",
       "flags": [
         "sumber: ada beberapa cabang lain"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1174,9 +1592,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Alkateri"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1193,11 +1618,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Lombok"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "sumber: buka pagi sampai agak siang, belum diverifikasi"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1214,9 +1646,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Banceuy"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1230,12 +1669,19 @@
       "rawLine": "12. Kineruku (Jl. Hegarmanah)",
       "proposedCategory": "kopi-teh",
       "proposedCategoryName": "Kopi dan Teh",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "medium",
-      "classificationQuestion": "Berada di bagian Kopi dan Teh di sumber. Fokusnya memang kopi?",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Hegarmanah"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1252,11 +1698,18 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Simpang Lima"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [
         "bersebelahan dengan Mie Baso Bintang Avon menurut sumber"
       ],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1273,9 +1726,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Riau"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1292,9 +1752,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Talaga Bodas"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1311,9 +1778,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Dago"
+      ],
+      "areaNote": "Sumber: Jl. Bukit Dago Selatan. Digabung ke Dago, mohon koreksi.",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1330,9 +1804,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Astana Anyar"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1349,9 +1830,16 @@
       "classificationStatus": "proposed",
       "classificationConfidence": "high",
       "classificationQuestion": "",
+      "proposedArea": [
+        "Sekeloa"
+      ],
+      "areaNote": "Sumber: 'deket DU'. Area dipakai dari nama jalan: Sekeloa.",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1363,14 +1851,21 @@
       "sourceLine": 89,
       "locationNoteRaw": "Jl. Bengawan",
       "rawLine": "3. Terve Chocolate (Jl. Bengawan)",
-      "proposedCategory": null,
-      "proposedCategoryName": "BUTUH KEPUTUSAN",
-      "classificationStatus": "needs_decision",
-      "classificationConfidence": "none",
-      "classificationQuestion": "Rencana: Roti, Kue, dan Pastry atau Jajanan & Camilan. Butuh keputusan pemilik.",
+      "proposedCategory": "jajanan-cemilan",
+      "proposedCategoryName": "Jajanan & Camilan",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Bengawan"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1382,16 +1877,21 @@
       "sourceLine": 90,
       "locationNoteRaw": "Jl. Dipatiukur",
       "rawLine": "4. Reds Dipo Seafood (Jl. Dipatiukur)",
-      "proposedCategory": null,
-      "proposedCategoryName": "BUTUH KEPUTUSAN",
-      "classificationStatus": "needs_decision",
-      "classificationConfidence": "none",
-      "classificationQuestion": "Tidak ada kategori seafood. Butuh konteks dari pemilik proyek.",
-      "flags": [
-        "kemungkinan perlu kategori seafood, tapi taksonomi tidak boleh ditambah tanpa persetujuan"
+      "proposedCategory": "nasi-teman",
+      "proposedCategoryName": "Nasi dan Temen-temennya",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Dipatiukur"
       ],
+      "areaNote": "",
+      "mapsUrl": "",
+      "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     },
@@ -1405,12 +1905,73 @@
       "rawLine": "5. Sekoteng Bangkok (Jl. Gatot Subroto)",
       "proposedCategory": "jajanan-cemilan",
       "proposedCategoryName": "Jajanan & Camilan",
-      "classificationStatus": "proposed",
-      "classificationConfidence": "medium",
-      "classificationQuestion": "Sekoteng cenderung Jajanan & Camilan, kecuali minuman tradisional ingin dikelompokkan lain.",
+      "classificationStatus": "owner_confirmed",
+      "classificationConfidence": "confirmed",
+      "classificationQuestion": "",
+      "proposedArea": [
+        "Gatot Subroto"
+      ],
+      "areaNote": "",
+      "mapsUrl": "",
       "flags": [],
       "regionCheck": "",
-      "visited": "unconfirmed",
+      "foodTypes": [],
+      "longReview": "none",
+      "visited": true,
+      "locationStatus": "unverified",
+      "contentStatus": "needs_review"
+    },
+    {
+      "id": "bakmi-aseu",
+      "nameOriginal": "Bakmi Aseu",
+      "sourceSection": "Tambahan pemilik proyek (2026-12-18)",
+      "sourceIndex": 1,
+      "sourceLine": null,
+      "locationNoteRaw": "",
+      "rawLine": "",
+      "proposedCategory": "mie-miean",
+      "proposedCategoryName": "Mie-Miean",
+      "classificationStatus": "proposed",
+      "classificationConfidence": "high",
+      "classificationQuestion": "",
+      "proposedArea": [],
+      "areaNote": "",
+      "mapsUrl": "",
+      "flags": [
+        "Ejaan nama dari pesan pemilik, belum dikonfirmasi.",
+        "tambahan di luar KULINERIKUY.txt; lokasi belum dicatat"
+      ],
+      "regionCheck": "",
+      "foodTypes": [],
+      "longReview": "text_pending",
+      "visited": true,
+      "locationStatus": "unverified",
+      "contentStatus": "needs_review"
+    },
+    {
+      "id": "mie-baso-pangsit-miskam",
+      "nameOriginal": "Mie Baso Pangsit Miskam",
+      "sourceSection": "Tambahan pemilik proyek (2026-12-18)",
+      "sourceIndex": 2,
+      "sourceLine": null,
+      "locationNoteRaw": "",
+      "rawLine": "",
+      "proposedCategory": "mie-miean",
+      "proposedCategoryName": "Mie-Miean",
+      "classificationStatus": "proposed",
+      "classificationConfidence": "high",
+      "classificationQuestion": "",
+      "proposedArea": [],
+      "areaNote": "",
+      "mapsUrl": "",
+      "flags": [
+        "Ditulis pemilik sebagai 'Mie baso pangsit miskam'. Ejaan resmi belum dikonfirmasi.",
+        "tambahan di luar KULINERIKUY.txt; lokasi belum dicatat"
+      ],
+      "regionCheck": "",
+      "foodTypes": [],
+      "longReview": "text_pending",
+      "visited": true,
       "locationStatus": "unverified",
       "contentStatus": "needs_review"
     }
