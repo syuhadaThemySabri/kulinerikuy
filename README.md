@@ -68,11 +68,11 @@ Seluruh dependensi bersifat gratis dan *open-source*:
 - `astro.config.mjs`: konfigurasi situs statis Astro dan `base: '/kulinerikuy'`.
 - `.github/workflows/deploy.yml`: pipeline build dan deploy otomatis ke GitHub Pages.
 - `public/`: aset statis publik (`favicon.svg`, folder `images/`).
-- `src/components/`: komponen sistem desain reusable (`SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`).
+- `src/components/`: komponen sistem desain reusable (`SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`).
 - `src/layouts/`: kerangka dokumen HTML semantik (`BaseLayout.astro`).
-- `src/pages/`: halaman situs (`index.astro`, `direktori.astro`, `kategori/[id].astro` untuk 9 halaman kategori, `tempat/[slug].astro` untuk detail listing `published`, `komponen.astro` sebagai katalog komponen Sprint 3 berstatus `noindex`, dan `404.astro`).
+- `src/pages/`: halaman situs (`index.astro`, `direktori.astro`, `cerita/index.astro`, `cerita/[slug].astro`, `kategori/[id].astro` untuk 9 halaman kategori, `tempat/[slug].astro` untuk detail listing `published`, `komponen.astro` sebagai katalog komponen Sprint 3 berstatus `noindex`, dan `404.astro`).
 - `src/data/`: konfigurasi identitas situs (`site.ts`), 9 kategori utama (`categories.ts`), daftar tag (`tags.ts`), skema Zod (`schemas.ts`), dan pemeriksa integritas koleksi (`validatePlaces.ts`).
-- `src/content/`: koleksi konten Astro berisi 74 file listing hasil migrasi Sprint 2 di `places/` (seluruhnya berstatus `needs_review` sampai lokasi diverifikasi) serta folder `stories/` untuk Sprint 6.
+- `src/content/`: koleksi konten Astro berisi 74 file listing hasil migrasi Sprint 2 di `places/` (seluruhnya berstatus `needs_review` sampai lokasi diverifikasi) serta 5 artikel cerita panjang di `stories/`.
 - `src/styles/`: token warna terang/gelap terverifikasi WCAG AA/AAA dan aturan CSS dasar (`global.css`).
 - `data/`: sumber mentah `KULINERIKUY.txt` (72 entri), inventaris hasil audit Sprint 0 (74 entri), dan workbook Excel `kuliner_bandung_maps_crosscheck.xlsx` untuk cross-check serta pengisian manual tautan Google Maps.
 - `docs/`: rencana proyek aktif beserta addendum (`PROJECT_PLAN.md`), arah desain (`DESIGN.md`), audit data (`DATA_AUDIT.md`), dan pertanyaan terbuka (`OPEN_QUESTIONS.md`).

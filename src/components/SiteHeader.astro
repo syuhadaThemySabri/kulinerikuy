@@ -9,10 +9,10 @@ const { isHome = false } = Astro.props;
 const homeHref = withBase();
 const prefix = isHome ? '' : homeHref;
 const direktoriHref = withBase('direktori/');
-const komponenHref = withBase('komponen/');
+const ceritaHref = withBase('cerita/');
 const cleanPath = Astro.url.pathname.replace(/\/$/, '');
 const isDirektoriPage = cleanPath.endsWith('/direktori');
-const isKomponenPage = cleanPath.endsWith('/komponen');
+const isCeritaPage = cleanPath.endsWith('/cerita') || cleanPath.includes('/cerita/');
 ---
 
 <header class="site-header">
@@ -50,17 +50,17 @@ const isKomponenPage = cleanPath.endsWith('/komponen');
               Direktori
             </a>
           </li>
-          <li><a href={`${prefix}#kategori`} class="nav-link">9 Kategori</a></li>
-          <li><a href={`${prefix}#prinsip`} class="nav-link">Soal Catatan Ini</a></li>
           <li>
             <a
-              href={komponenHref}
+              href={ceritaHref}
               class="nav-link"
-              aria-current={isKomponenPage ? 'page' : undefined}
+              aria-current={isCeritaPage ? 'page' : undefined}
             >
-              Komponen UI
+              Cerita
             </a>
           </li>
+          <li><a href={`${prefix}#kategori`} class="nav-link">9 Kategori</a></li>
+          <li><a href={`${prefix}#prinsip`} class="nav-link">Soal Catatan Ini</a></li>
         </ul>
       </nav>
 

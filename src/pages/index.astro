@@ -5,6 +5,7 @@ import CategoryCard from '../components/CategoryCard.astro';
 import PlaceCard from '../components/PlaceCard.astro';
 import StateNotice from '../components/StateNotice.astro';
 import TagBadge from '../components/TagBadge.astro';
+import VerdictStrip from '../components/VerdictStrip.astro';
 import { categories } from '../data/categories';
 import { siteConfig, withBase } from '../data/site';
 import { assertValidPlacesCollection, getPublishedPlaces } from '../data/validatePlaces';
@@ -15,7 +16,10 @@ assertValidPlacesCollection(allPlaces);
 const publishedPlaces = getPublishedPlaces(allPlaces).sort((a, b) =>
   a.data.name.localeCompare(b.data.name, 'id')
 );
-const longReviewCount = allPlaces.filter((p) => p.data.longReviewStatus !== 'none').length;
+const publishedStories = (await getCollection('stories'))
+  .filter((story) => story.data.contentStatus === 'published')
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'id'));
+const longReviewCount = publishedStories.length;
 
 const featuredPool = publishedPlaces.filter((p) => p.data.featured);
 const spotlightPlaces = (featuredPool.length > 0 ? featuredPool : publishedPlaces).slice(0, 6);
@@ -100,8 +104,8 @@ const { regions, pendingRegionNote } = siteConfig;
             <dd>{categories.length} kategori</dd>
           </div>
           <div class="status-row">
-            <dt>Punya draf review panjang</dt>
-            <dd>{longReviewCount} tempat</dd>
+            <dt>Review panjang udah tayang</dt>
+            <dd>{longReviewCount} cerita</dd>
           </div>
           <div class="status-row">
             <dt>Udah tayang lengkap</dt>
@@ -163,11 +167,56 @@ const { regions, pendingRegionNote } = siteConfig;
               hasMultipleBranches={entry.data.hasMultipleBranches}
               mapsLinks={entry.data.mapsLinks}
               personalNote={entry.data.personalNote}
+              personalRating={entry.data.personalRating}
+              wouldRevisit={entry.data.wouldRevisit}
               hasStory={entry.data.longReviewStatus === 'published'}
+              storyHref={
+                entry.data.longReviewStatus === 'published' && entry.data.storySlug
+                  ? withBase(`cerita/${entry.data.storySlug}/`)
+                  : undefined
+              }
               detailHref={withBase(`tempat/${entry.data.id}/`)}
               photos={entry.data.photos}
               headingLevel="h3"
             />
+          </li>
+        ))}
+      </ul>
+
+      <hr class="menu-rule" />
+    </section>
+  )}
+
+  {publishedStories.length > 0 && (
+    <section id="cerita" class="stories-preview container" aria-labelledby="judul-cerita">
+      <div class="section-head">
+        <div>
+          <h2 id="judul-cerita">Cerita & Review Panjang</h2>
+          <p class="section-desc">
+            Beberapa tempat yang udah sempet gue tulis lebih detail soal rasa, porsi, kisaran harga, sama rating pribadi gue.
+          </p>
+        </div>
+        <a href={withBase('cerita/')} class="btn btn-secondary">
+          Baca Semua ({publishedStories.length})
+        </a>
+      </div>
+
+      <ul class="home-stories-grid">
+        {publishedStories.slice(0, 4).map((story) => (
+          <li>
+            <article class="home-story-card">
+              <h3>
+                <a href={withBase(`cerita/${story.id}/`)} class="home-story-link">
+                  {story.data.title}
+                </a>
+              </h3>
+              <p class="home-story-summary">{story.data.summary}</p>
+              <VerdictStrip
+                rating={story.data.personalRating}
+                wouldRevisit={story.data.wouldRevisit}
+                compact={true}
+              />
+            </article>
           </li>
         ))}
       </ul>
@@ -356,13 +405,49 @@ const { regions, pendingRegionNote } = siteConfig;
   }
 
   .spotlight-grid,
-  .category-grid {
+  .category-grid,
+  .home-stories-grid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+
+  .home-story-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    height: 100%;
+    padding: 1.1rem 1.2rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--brand-terracotta);
+    border-radius: var(--radius-card);
+  }
+
+  .home-story-card h3 {
+    margin: 0;
+    font-size: clamp(1.12rem, 1.06rem + 0.3vw, 1.28rem);
+  }
+
+  .home-story-link {
+    color: var(--ink-primary);
+    text-decoration: none;
+  }
+
+  .home-story-link:hover {
+    color: var(--brand-terracotta);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .home-story-summary {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+    flex: 1;
   }
 
   .principles-section {
@@ -421,7 +506,8 @@ const { regions, pendingRegionNote } = siteConfig;
 
   @media (min-width: 40rem) {
     .spotlight-grid,
-    .category-grid {
+    .category-grid,
+    .home-stories-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

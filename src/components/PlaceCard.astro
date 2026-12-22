@@ -3,6 +3,7 @@ import { categories, type CategoryId } from '../data/categories';
 import { tags as tagRegistry, type TagId } from '../data/tags';
 import TagBadge from './TagBadge.astro';
 import LocationMeta from './LocationMeta.astro';
+import VerdictStrip from './VerdictStrip.astro';
 
 interface MapsLinkItem {
   label?: string;
@@ -30,7 +31,10 @@ interface Props {
   hasMultipleBranches?: boolean;
   mapsLinks?: readonly MapsLinkItem[];
   personalNote?: string;
+  personalRating?: number;
+  wouldRevisit?: boolean;
   hasStory?: boolean;
+  storyHref?: string;
   detailHref?: string;
   previewBadge?: string;
   photos?: readonly PhotoItem[];
@@ -50,7 +54,10 @@ const {
   hasMultipleBranches = false,
   mapsLinks = [],
   personalNote,
+  personalRating,
+  wouldRevisit,
   hasStory = false,
+  storyHref,
   detailHref,
   previewBadge,
   photos = [],
@@ -132,7 +139,7 @@ const searchCorpus = [
 
     {personalNote && <p class="card-note">{personalNote}</p>}
 
-    {(displayTags.length > 0 || detailHref) && (
+    {(displayTags.length > 0 || detailHref || storyHref) && (
       <div class="card-footer">
         {displayTags.length > 0 && (
           <ul class="card-tags" aria-label="Karakter tempat">
@@ -142,13 +149,22 @@ const searchCorpus = [
           </ul>
         )}
 
-        {detailHref && (
-          <a href={detailHref} class="btn btn-secondary card-detail-btn">
-            Liat Detail Tempat
-          </a>
-        )}
+        <div class="card-actions">
+          {storyHref && (
+            <a href={storyHref} class="btn btn-secondary card-detail-btn">
+              Baca Cerita
+            </a>
+          )}
+          {detailHref && (
+            <a href={detailHref} class="btn btn-secondary card-detail-btn">
+              Liat Detail Tempat
+            </a>
+          )}
+        </div>
       </div>
     )}
+
+    <VerdictStrip rating={personalRating} wouldRevisit={wouldRevisit} compact={true} />
   </div>
 </article>
 
@@ -247,6 +263,12 @@ const searchCorpus = [
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .card-detail-btn {

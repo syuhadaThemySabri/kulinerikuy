@@ -87,3 +87,14 @@ Aksi selesai:
 - Menjalankan `npm run verify:migration` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints` pada 24 file; 13 halaman statis), serta pemeriksaan HTML statis & probe `astro preview` (HTTP 200 pada seluruh 13 rute).
 - Memperbarui `README.md` dan `.opencode/context/`, lalu commit serta push ke `origin/main`.
 Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 6 (halaman daftar & detail cerita panjang `/cerita/` dari 5 ulasan di `data/source/REVIEW_PANJANG.txt`).
+
+
+## 2026-12-22 (lanjutan 5): Sprint 6 (Cerita & ulasan panjang + VerdictStrip Rating & Repeat Order)
+Aksi selesai:
+- Mencatat keputusan `D-022` di `DECISIONS.md` untuk menambahkan penilaian pribadi opsional (`personalRating` 1-5 dan `wouldRevisit` Ya/Tidak) bergaya ringkas seperti Female Daily di bagian bawah kartu dan halaman detail.
+- Menambahkan field opsional `personalRating` dan `wouldRevisit` di `src/data/schemas.ts`, membuat komponen `src/components/VerdictStrip.astro`, dan memasangnya di `PlaceCard.astro`, `src/pages/tempat/[slug].astro`, `src/pages/direktori.astro`, `src/pages/kategori/[id].astro`, `src/pages/index.astro`, serta contoh tampilan di `src/pages/komponen.astro`.
+- Memformat 5 ulasan panjang asli dari `data/source/REVIEW_PANJANG.txt` ke `src/content/stories/` (`mie-123.md`, `bakmi-aseu.md`, `tsukamie-noodle-bar.md`, `mie-baso-pangsit-miskam.md`, `mie-baso-bintang-avon.md`) tanpa mengarang fakta baru, serta menautkan `storySlug`, `longReviewStatus: "published"`, dan `personalRating` eksplisit pada 5 file `src/content/places/*.md` terkait.
+- Membangun halaman daftar cerita `src/pages/cerita/index.astro` (`/kulinerikuy/cerita/`) dan halaman detail cerita `src/pages/cerita/[slug].astro` (`/kulinerikuy/cerita/<slug>/`), memperbarui navigasi `Cerita` di `SiteHeader.astro` (4 item utama agar tetap 1 baris di desktop pada kedua tema) dan `SiteFooter.astro`, serta menambahkan seksi pratinjau cerita di `src/pages/index.astro`.
+- Menjalankan `npm run verify:migration` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints` pada 27 file; 19 halaman statis), serta verifikasi HTML statis & probe `astro preview` (HTTP 200 pada seluruh 19 rute).
+- File `data/kuliner_bandung_maps_crosscheck.xlsx` tidak ditimpa karena sedang diisi pemilik proyek.
+Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 7 (poles pengalaman, SEO dasar, Open Graph, sitemap/robots.txt, audit aksesibilitas & performa).

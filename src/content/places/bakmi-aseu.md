@@ -16,7 +16,9 @@ hasMultipleBranches: false
 mapsLinks: []
 locationStatus: "unverified"
 visited: true
-longReviewStatus: "available_unformatted"
+personalRating: 4.6
+longReviewStatus: "published"
+storySlug: "bakmi-aseu"
 photos: []
 featured: false
 contentStatus: "needs_review"

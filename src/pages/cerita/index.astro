@@ -1,0 +1,235 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StateNotice from '../../components/StateNotice.astro';
+import TagBadge from '../../components/TagBadge.astro';
+import VerdictStrip from '../../components/VerdictStrip.astro';
+import { categories } from '../../data/categories';
+import { siteConfig, withBase } from '../../data/site';
+
+const allStories = await getCollection('stories');
+const publishedStories = allStories
+  .filter((story) => story.data.contentStatus === 'published')
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'id'));
+
+const storyItems = await Promise.all(
+  publishedStories.map(async (story) => {
+    const place = await getEntry(story.data.placeId);
+    const category = categories.find((cat) => cat.id === place?.data.category);
+    return {
+      story,
+      place,
+      categoryName: category?.name ?? place?.data.category ?? 'Kuliner',
+    };
+  })
+);
+---
+
+<BaseLayout
+  title={`Cerita & Review Panjang | ${siteConfig.siteTitle}`}
+  description="Kumpulan cerita makan dan review panjang pilihan di Bandung Raya berdasarkan pengalaman langsung, lengkap dengan catatan rasa, porsi, dan kisaran harga."
+>
+  <section class="stories-hero container">
+    <div class="stories-head">
+      <div class="stories-head-copy">
+        <h1>Cerita & Review Panjang</h1>
+        <p class="stories-lead">
+          Ga semua tempat di direktori gue punya tulisan panjang, dan itu wajar. Di sini khusus kumpulin tempat-tempat yang sempet gue tulis lebih detail soal rasa, porsi, kisaran harga, sama penilaian pribadi gue.
+        </p>
+      </div>
+      <div class="stories-badges">
+        <TagBadge label={`${storyItems.length} cerita tayang`} variant="kunyit" />
+      </div>
+    </div>
+  </section>
+
+  <section class="stories-section container" aria-label="Daftar cerita panjang">
+    {storyItems.length > 0 ? (
+      <ul class="stories-grid">
+        {storyItems.map(({ story, place, categoryName }) => {
+          const rating = story.data.personalRating ?? place?.data.personalRating;
+          const revisit = story.data.wouldRevisit ?? place?.data.wouldRevisit;
+          const locationHint = place
+            ? place.data.area.length > 0
+              ? place.data.area.join(', ')
+              : place.data.locationNoteRaw
+            : '';
+
+          return (
+            <li>
+              <article class="story-card">
+                <div class="story-top-meta">
+                  <TagBadge label={categoryName} variant="kemangi" />
+                  <TagBadge label="Review panjang" variant="kunyit" />
+                </div>
+
+                <h2 class="story-title">
+                  <a href={withBase(`cerita/${story.id}/`)} class="story-title-link">
+                    {story.data.title}
+                  </a>
+                </h2>
+
+                <p class="story-summary">{story.data.summary}</p>
+
+                <dl class="story-meta">
+                  {locationHint && (
+                    <div class="story-meta-row">
+                      <dt>Patokan:</dt>
+                      <dd>{locationHint}</dd>
+                    </div>
+                  )}
+                  {story.data.priceRangeNote && (
+                    <div class="story-meta-row">
+                      <dt>Kisaran harga:</dt>
+                      <dd>{story.data.priceRangeNote}</dd>
+                    </div>
+                  )}
+                </dl>
+
+                <VerdictStrip rating={rating} wouldRevisit={revisit} compact={true} />
+
+                <div class="story-card-actions">
+                  <a href={withBase(`cerita/${story.id}/`)} class="btn btn-primary">
+                    Baca Review Lengkap
+                  </a>
+                  {place && place.data.contentStatus === 'published' && (
+                    <a href={withBase(`tempat/${place.data.id}/`)} class="btn btn-secondary">
+                      Liat Info Lokasi
+                    </a>
+                  )}
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    ) : (
+      <StateNotice
+        variant="empty"
+        title="Belum ada cerita panjang yang tayang"
+        actionLabel="Buka Direktori"
+        actionHref={withBase('direktori/')}
+      >
+        <p>
+          Cerita panjang bakal muncul di sini begitu selesai dirapikan dan disetujui buat tayang.
+        </p>
+      </StateNotice>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .stories-hero {
+    padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
+    padding-bottom: clamp(1rem, 2.5vw, 1.6rem);
+  }
+
+  .stories-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+  }
+
+  .stories-head-copy {
+    max-width: 44rem;
+  }
+
+  .stories-lead {
+    color: var(--ink-secondary);
+    margin-bottom: 0;
+  }
+
+  .stories-section {
+    padding-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .stories-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .story-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: clamp(1.15rem, 2.5vw, 1.4rem);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--brand-terracotta);
+    border-radius: var(--radius-card);
+  }
+
+  .story-top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .story-title {
+    margin: 0;
+    font-size: clamp(1.2rem, 1.12rem + 0.35vw, 1.42rem);
+  }
+
+  .story-title-link {
+    color: var(--ink-primary);
+    text-decoration: none;
+  }
+
+  .story-title-link:hover {
+    color: var(--brand-terracotta);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .story-summary {
+    margin: 0;
+    color: var(--ink-secondary);
+    flex: 1;
+  }
+
+  .story-meta {
+    margin: 0;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.92rem;
+  }
+
+  .story-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .story-meta-row dt {
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .story-meta-row dd {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+
+  .story-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 0.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .stories-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

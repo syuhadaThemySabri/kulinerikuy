@@ -14,7 +14,9 @@ hasMultipleBranches: false
 mapsLinks: []
 locationStatus: "unverified"
 visited: true
-longReviewStatus: "available_unformatted"
+personalRating: 5
+longReviewStatus: "published"
+storySlug: "mie-baso-bintang-avon"
 photos: []
 featured: false
 contentStatus: "needs_review"

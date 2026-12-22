@@ -69,3 +69,7 @@ Keputusan:
 1. Pemilik menyetujui gaya bahasa percakapan hasil kalibrasi `Review panjang.txt` (`D-019`) dan menginstruksikan lanjut ke Sprint 3.
 2. Pengisian `mapsLinks` oleh pemilik boleh ditahan sementara selama pembangunan Sprint 3-7 dan baru wajib terisi pada listing yang hendak diubah menjadi `contentStatus: 'published'`.
 3. Untuk halaman cerita/ulasan panjang di Sprint 6 nanti, catatan kisaran harga dan skor kuantitatif pribadi (`x/5`) yang ditulis pemilik di `Review panjang.txt` tetap dimuat utuh di dalam artikel sebagai opini pribadi pendamping penjelasan kualitatif (bukan sebagai widget rating bintang pada seluruh kartu direktori). Status: final.
+
+
+## D-022 (2026-12-22): Penilaian pribadi (Rating Overall & Dateng Lagi / Repeat Order) pada listing dan cerita
+Keputusan: atas permintaan pemilik proyek (mengacu gaya ringkasan penilaian seperti Female Daily), setiap listing (`places`) dan cerita (`stories`) mendukung dua field opsional: `personalRating` (`1` sampai `5`) dan `wouldRevisit` (`boolean`: `Ya, mau balik lagi` / `Tidak, cukup sekali`). Ditampilkan lewat komponen `VerdictStrip.astro` di bagian bawah `PlaceCard`, halaman detail tempat, dan halaman cerita, **hanya jika nilainya benar-benar diisi pemilik** (tidak pernah mengarang skor atau keputusan dateng lagi). Status: final.

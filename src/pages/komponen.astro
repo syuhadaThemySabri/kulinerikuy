@@ -18,7 +18,10 @@ const sampleCards = [
     area: ['Simpang Lima'],
     locationNoteRaw: 'Jl. A. Yani, deket simpang lima',
     locationStatus: 'unverified' as const,
+    personalRating: 5,
+    wouldRevisit: true,
     hasStory: true,
+    storyHref: withBase('cerita/mie-baso-bintang-avon/'),
     previewBadge: '[CONTOH TAMPILAN]',
   },
   {
@@ -29,7 +32,10 @@ const sampleCards = [
     area: ['Astana Anyar'],
     locationNoteRaw: 'Gg. Siti, Karanganyar, Astanaanyar',
     locationStatus: 'partially_verified' as const,
+    personalRating: 4.6,
+    wouldRevisit: true,
     hasStory: true,
+    storyHref: withBase('cerita/bakmi-aseu/'),
     mapsLinks: [
       {
         label: 'Contoh Peta Area Astana Anyar',
@@ -72,6 +78,8 @@ const sampleCards = [
     locationStatus: 'unverified' as const,
     personalNote:
       '[CONTOH CATATAN SINGKAT] Slot ini bakal terisi catatan pendek sehabis mampir ulang ke tempatnya.',
+    personalRating: 3.8,
+    wouldRevisit: false,
     previewBadge: '[CONTOH TAMPILAN]',
   },
 ];

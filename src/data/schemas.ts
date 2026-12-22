@@ -58,6 +58,8 @@ export const placeSchema = z
     locationStatus: z.enum(['unverified', 'partially_verified', 'verified']),
     visited: z.boolean(),
     personalNote: z.string().trim().min(1).optional(),
+    personalRating: z.number().min(1).max(5).optional(),
+    wouldRevisit: z.boolean().optional(),
     longReviewStatus: z
       .enum(['none', 'available_unformatted', 'published'])
       .default('none'),
@@ -113,6 +115,9 @@ export const placeSchema = z
 export const storyBaseFields = {
   title: z.string().trim().min(1, 'Judul cerita wajib diisi.'),
   summary: z.string().trim().min(1, 'Ringkasan cerita wajib diisi.'),
+  personalRating: z.number().min(1).max(5).optional(),
+  wouldRevisit: z.boolean().optional(),
+  priceRangeNote: z.string().trim().min(1).optional(),
   visitDate: z.string().trim().min(1).optional(),
   photos: z.array(photoSchema).default([]),
   contentStatus: z.enum(['draft', 'needs_review', 'published']),

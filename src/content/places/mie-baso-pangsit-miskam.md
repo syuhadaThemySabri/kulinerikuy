@@ -14,7 +14,9 @@ hasMultipleBranches: false
 mapsLinks: []
 locationStatus: "unverified"
 visited: true
-longReviewStatus: "available_unformatted"
+personalRating: 3.8
+longReviewStatus: "published"
+storySlug: "mie-baso-pangsit-miskam"
 photos: []
 featured: false
 contentStatus: "needs_review"

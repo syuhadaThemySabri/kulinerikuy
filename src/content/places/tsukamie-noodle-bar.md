@@ -14,7 +14,8 @@ hasMultipleBranches: false
 mapsLinks: []
 locationStatus: "unverified"
 visited: true
-longReviewStatus: "available_unformatted"
+longReviewStatus: "published"
+storySlug: "tsukamie-noodle-bar"
 photos: []
 featured: false
 contentStatus: "needs_review"

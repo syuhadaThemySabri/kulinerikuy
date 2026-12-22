@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import LocationMeta from '../../components/LocationMeta.astro';
 import PlaceCard from '../../components/PlaceCard.astro';
 import TagBadge from '../../components/TagBadge.astro';
+import VerdictStrip from '../../components/VerdictStrip.astro';
 import { categories } from '../../data/categories';
 import { siteConfig, withBase } from '../../data/site';
 import { assertValidPlacesCollection, getPublishedPlaces } from '../../data/validatePlaces';
@@ -92,7 +93,22 @@ const locationSummary =
               Tempat ini udah beneran pernah gue cobain, cuma catatan lengkapnya belum sempet gue tulis panjang lebar. Patokan lokasi dan link Google Maps-nya udah bisa langsung lu pakai di sebelah.
             </p>
           )}
+          {data.longReviewStatus === 'published' && data.storySlug && (
+            <div class="story-cta-wrap">
+              <a href={withBase(`cerita/${data.storySlug}/`)} class="btn btn-primary">
+                Baca Review Panjang Tempat Ini
+              </a>
+            </div>
+          )}
         </section>
+
+        <div class="detail-verdict-wrap">
+          <VerdictStrip
+            rating={data.personalRating}
+            wouldRevisit={data.wouldRevisit}
+            showCaption={true}
+          />
+        </div>
 
         {displayTags.length > 0 && (
           <section class="detail-tags-block" aria-labelledby="judul-karakter">
@@ -185,7 +201,14 @@ const locationSummary =
                 hasMultipleBranches={item.data.hasMultipleBranches}
                 mapsLinks={item.data.mapsLinks}
                 personalNote={item.data.personalNote}
+                personalRating={item.data.personalRating}
+                wouldRevisit={item.data.wouldRevisit}
                 hasStory={item.data.longReviewStatus === 'published'}
+                storyHref={
+                  item.data.longReviewStatus === 'published' && item.data.storySlug
+                    ? withBase(`cerita/${item.data.storySlug}/`)
+                    : undefined
+                }
                 detailHref={withBase(`tempat/${item.data.id}/`)}
                 photos={item.data.photos}
                 headingLevel="h3"
@@ -294,6 +317,14 @@ const locationSummary =
 
   .concise-note {
     color: var(--ink-secondary);
+  }
+
+  .story-cta-wrap {
+    margin-top: 0.9rem;
+  }
+
+  .detail-verdict-wrap {
+    margin-bottom: 1.15rem;
   }
 
   .detail-tags-block {

@@ -84,7 +84,14 @@ const otherCategories = categories.filter((item) => item.id !== category.id);
               hasMultipleBranches={entry.data.hasMultipleBranches}
               mapsLinks={entry.data.mapsLinks}
               personalNote={entry.data.personalNote}
+              personalRating={entry.data.personalRating}
+              wouldRevisit={entry.data.wouldRevisit}
               hasStory={entry.data.longReviewStatus === 'published'}
+              storyHref={
+                entry.data.longReviewStatus === 'published' && entry.data.storySlug
+                  ? withBase(`cerita/${entry.data.storySlug}/`)
+                  : undefined
+              }
               detailHref={withBase(`tempat/${entry.data.id}/`)}
               photos={entry.data.photos}
               headingLevel="h2"

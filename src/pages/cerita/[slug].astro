@@ -1,0 +1,380 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TagBadge from '../../components/TagBadge.astro';
+import VerdictStrip from '../../components/VerdictStrip.astro';
+import { categories } from '../../data/categories';
+import { siteConfig, withBase } from '../../data/site';
+
+export async function getStaticPaths() {
+  const allStories = await getCollection('stories');
+  const publishedStories = allStories.filter((story) => story.data.contentStatus === 'published');
+
+  return publishedStories.map((story) => ({
+    params: { slug: story.id },
+    props: { story, allPublishedStories: publishedStories },
+  }));
+}
+
+interface Props {
+  story: CollectionEntry<'stories'>;
+  allPublishedStories: CollectionEntry<'stories'>[];
+}
+
+const { story, allPublishedStories } = Astro.props;
+const { Content } = await render(story);
+const linkedPlace = await getEntry(story.data.placeId);
+
+const category = categories.find((item) => item.id === linkedPlace?.data.category);
+const categoryName = category?.name ?? linkedPlace?.data.category ?? 'Kuliner';
+
+const rating = story.data.personalRating ?? linkedPlace?.data.personalRating;
+const revisit = story.data.wouldRevisit ?? linkedPlace?.data.wouldRevisit;
+const isPlacePublished = linkedPlace?.data.contentStatus === 'published';
+
+const otherStories = allPublishedStories
+  .filter((item) => item.id !== story.id)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'id'));
+---
+
+<BaseLayout
+  title={`${story.data.title} | ${siteConfig.siteTitle}`}
+  description={story.data.summary}
+>
+  <article class="story-detail container">
+    <nav class="breadcrumb" aria-label="Jejak halaman">
+      <ol class="breadcrumb-list">
+        <li><a href={withBase()}>Beranda</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={withBase('cerita/')}>Cerita</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{linkedPlace?.data.name ?? story.data.title}</li>
+      </ol>
+    </nav>
+
+    <div class="story-layout">
+      <div class="story-body-col">
+        <div class="story-badges">
+          {linkedPlace && (
+            <a href={withBase(`kategori/${linkedPlace.data.category}/`)} class="category-chip">
+              <TagBadge label={categoryName} variant="kemangi" />
+            </a>
+          )}
+          <TagBadge label="Review panjang" variant="kunyit" />
+        </div>
+
+        <h1>{story.data.title}</h1>
+        <p class="story-summary-lead">{story.data.summary}</p>
+
+        <div class="story-prose">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="story-sidebar" aria-label="Ringkasan tempat terkait">
+        {(typeof rating === 'number' || typeof revisit === 'boolean') && (
+          <VerdictStrip rating={rating} wouldRevisit={revisit} showCaption={true} />
+        )}
+
+        <div class="linked-place-card">
+          <h2 class="sidebar-heading">Info Tempat Terkait</h2>
+          {linkedPlace && (
+            <dl class="sidebar-meta">
+              <div class="sidebar-row">
+                <dt>Nama tempat</dt>
+                <dd><strong>{linkedPlace.data.name}</strong></dd>
+              </div>
+              <div class="sidebar-row">
+                <dt>Kategori</dt>
+                <dd>
+                  <a href={withBase(`kategori/${linkedPlace.data.category}/`)}>
+                    {categoryName}
+                  </a>
+                </dd>
+              </div>
+              {linkedPlace.data.locationNoteRaw && (
+                <div class="sidebar-row">
+                  <dt>Patokan lokasi</dt>
+                  <dd>{linkedPlace.data.locationNoteRaw}</dd>
+                </div>
+              )}
+              {story.data.priceRangeNote && (
+                <div class="sidebar-row">
+                  <dt>Kisaran harga (catatan pribadi)</dt>
+                  <dd>{story.data.priceRangeNote}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+
+          {isPlacePublished && linkedPlace ? (
+            <div class="sidebar-actions">
+              <a href={withBase(`tempat/${linkedPlace.data.id}/`)} class="btn btn-primary">
+                Buka Detail & Google Maps
+              </a>
+              <a href={withBase('cerita/')} class="btn btn-secondary">
+                Semua Cerita
+              </a>
+            </div>
+          ) : (
+            <>
+              <p class="maps-pending-note">
+                Link Google Maps tempat ini masih lagi dicek manual sebelum dibuka di halaman direktori publik.
+              </p>
+              <div class="sidebar-actions">
+                {linkedPlace && (
+                  <a
+                    href={withBase(`kategori/${linkedPlace.data.category}/`)}
+                    class="btn btn-secondary"
+                  >
+                    Liat Kategori {categoryName}
+                  </a>
+                )}
+                <a href={withBase('cerita/')} class="btn btn-secondary">
+                  Semua Cerita
+                </a>
+              </div>
+            </>
+          )}
+        </div>
+      </aside>
+    </div>
+
+    {otherStories.length > 0 && (
+      <>
+        <hr class="menu-rule" />
+        <section class="more-stories" aria-labelledby="judul-cerita-lain">
+          <div class="more-head">
+            <h2 id="judul-cerita-lain">Baca Cerita Lainnya</h2>
+            <a href={withBase('cerita/')} class="btn btn-secondary">
+              Liat Semua ({allPublishedStories.length})
+            </a>
+          </div>
+          <ul class="more-grid">
+            {otherStories.map((item) => (
+              <li>
+                <a href={withBase(`cerita/${item.id}/`)} class="more-story-link">
+                  <span class="more-story-title">{item.data.title}</span>
+                  <span class="more-story-summary">{item.data.summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .story-detail {
+    padding-top: clamp(1.25rem, 3vw, 2.25rem);
+    padding-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .breadcrumb {
+    margin-bottom: 1rem;
+  }
+
+  .breadcrumb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .breadcrumb-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-primary);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  .breadcrumb-list a:hover {
+    color: var(--brand-terracotta);
+  }
+
+  .story-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.4rem, 3.5vw, 2.5rem);
+    align-items: start;
+  }
+
+  .story-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .category-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .story-summary-lead {
+    font-size: clamp(1.05rem, 1rem + 0.25vw, 1.18rem);
+    color: var(--ink-secondary);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .story-prose :global(p) {
+    line-height: 1.72;
+    margin-bottom: 1.05rem;
+  }
+
+  .story-prose :global(h2) {
+    font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.55rem);
+    margin-top: 1.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .story-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .linked-place-card {
+    padding: clamp(1.1rem, 2.5vw, 1.4rem);
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--border-interactive);
+    border-radius: var(--radius-card);
+  }
+
+  .sidebar-heading {
+    font-size: clamp(1.15rem, 1.08rem + 0.3vw, 1.32rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .sidebar-meta {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .sidebar-row {
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .sidebar-row:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .sidebar-row dt {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    margin-bottom: 0.15rem;
+  }
+
+  .sidebar-row dd {
+    margin: 0;
+    color: var(--ink-primary);
+    font-size: 0.96rem;
+  }
+
+  .sidebar-row a {
+    color: var(--brand-terracotta);
+    font-weight: 600;
+  }
+
+  .maps-pending-note {
+    margin: 0.85rem 0 0;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  .sidebar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .more-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .more-head h2 {
+    margin-bottom: 0;
+  }
+
+  .more-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .more-story-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 1rem 1.15rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    text-decoration: none;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .more-story-link:hover {
+    border-color: var(--brand-terracotta);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .more-story-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .more-story-link:hover .more-story-title {
+    color: var(--brand-terracotta);
+  }
+
+  .more-story-summary {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  @media (min-width: 48rem) {
+    .more-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .story-layout {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.95fr);
+    }
+  }
+</style>
