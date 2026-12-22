@@ -1,0 +1,411 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LocationMeta from '../../components/LocationMeta.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
+import TagBadge from '../../components/TagBadge.astro';
+import { categories } from '../../data/categories';
+import { siteConfig, withBase } from '../../data/site';
+import { assertValidPlacesCollection, getPublishedPlaces } from '../../data/validatePlaces';
+
+export async function getStaticPaths() {
+  const allPlaces = await getCollection('places');
+  assertValidPlacesCollection(allPlaces);
+
+  const publishedPlaces = getPublishedPlaces(allPlaces);
+  return publishedPlaces.map((entry) => ({
+    params: { slug: entry.data.id },
+    props: { place: entry, allPublished: publishedPlaces },
+  }));
+}
+
+interface Props {
+  place: CollectionEntry<'places'>;
+  allPublished: CollectionEntry<'places'>[];
+}
+
+const { place, allPublished } = Astro.props;
+const { data } = place;
+const { Content } = await render(place);
+
+const category = categories.find((item) => item.id === data.category);
+const categoryName = category?.name ?? data.category;
+const hasBodyContent = Boolean(place.body && place.body.trim().length > 0);
+const displayTags = data.tags.filter((tagId) => tagId !== 'ada-cerita');
+
+const relatedPlaces = allPublished
+  .filter((item) => item.data.category === data.category && item.data.id !== data.id)
+  .sort((a, b) => a.data.name.localeCompare(b.data.name, 'id'))
+  .slice(0, 3);
+
+const locationSummary =
+  data.area.length > 0
+    ? data.area.join(', ')
+    : data.addressText ?? (data.locationNoteRaw || 'Bandung Raya');
+---
+
+<BaseLayout
+  title={`${data.name} | ${siteConfig.siteTitle}`}
+  description={`${data.name} (${categoryName}) di ${locationSummary}. Catatan tempat makan di Bandung Raya yang udah pernah gue cobain.`}
+>
+  <article class="place-detail container">
+    <nav class="breadcrumb" aria-label="Jejak halaman">
+      <ol class="breadcrumb-list">
+        <li><a href={withBase()}>Beranda</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={withBase('direktori/')}>Direktori</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={withBase(`kategori/${data.category}/`)}>{categoryName}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{data.name}</li>
+      </ol>
+    </nav>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <div class="detail-badges">
+          <a href={withBase(`kategori/${data.category}/`)} class="category-chip">
+            <TagBadge label={categoryName} variant="kemangi" />
+          </a>
+          {data.hasMultipleBranches && <TagBadge tagId="multi-cabang" variant="neutral" />}
+          {data.longReviewStatus === 'published' && <TagBadge tagId="ada-cerita" variant="kunyit" />}
+        </div>
+
+        <h1>{data.name}</h1>
+
+        {data.foodTypes.length > 0 && (
+          <p class="detail-food-types">
+            <strong>Menu yang dicatat:</strong> {data.foodTypes.join(', ')}
+          </p>
+        )}
+
+        <section class="detail-note-block" aria-labelledby="judul-catatan">
+          <h2 id="judul-catatan">Catatan Personal</h2>
+          {data.personalNote && <p class="personal-note-lead">{data.personalNote}</p>}
+          {hasBodyContent && (
+            <div class="detail-prose">
+              <Content />
+            </div>
+          )}
+          {!data.personalNote && !hasBodyContent && (
+            <p class="concise-note">
+              Tempat ini udah beneran pernah gue cobain, cuma catatan lengkapnya belum sempet gue tulis panjang lebar. Patokan lokasi dan link Google Maps-nya udah bisa langsung lu pakai di sebelah.
+            </p>
+          )}
+        </section>
+
+        {displayTags.length > 0 && (
+          <section class="detail-tags-block" aria-labelledby="judul-karakter">
+            <h2 id="judul-karakter" class="sub-heading">Karakter Tempat</h2>
+            <ul class="tag-list">
+              {displayTags.map((tagId) => (
+                <li><TagBadge tagId={tagId} /></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {data.photos.length > 0 && (
+          <section class="detail-photos" aria-labelledby="judul-foto">
+            <h2 id="judul-foto" class="sub-heading">Foto Kunjungan</h2>
+            <ul class="photo-grid">
+              {data.photos.map((photo) => (
+                <li>
+                  <figure class="photo-figure">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      width="800"
+                      height="500"
+                      loading="lazy"
+                      decoding="async"
+                      class="detail-photo"
+                    />
+                    {photo.attribution && (
+                      <figcaption class="photo-caption">{photo.attribution}</figcaption>
+                    )}
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      <aside class="location-card" aria-labelledby="judul-lokasi">
+        <h2 id="judul-lokasi" class="location-card-title">Lokasi & Google Maps</h2>
+        <LocationMeta
+          area={data.area}
+          cityOrRegency={data.cityOrRegency}
+          addressText={data.addressText}
+          locationNoteRaw={data.locationNoteRaw}
+          locationStatus={data.locationStatus}
+          hasMultipleBranches={data.hasMultipleBranches}
+          mapsLinks={data.mapsLinks}
+          compact={false}
+          showStatusBadge={true}
+          showOperationalCaveat={true}
+        />
+
+        <div class="location-card-nav">
+          <a href={withBase(`kategori/${data.category}/`)} class="btn btn-secondary">
+            Semua di {categoryName}
+          </a>
+          <a href={withBase('direktori/')} class="btn btn-secondary">
+            Balik ke Direktori
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <hr class="menu-rule" />
+
+    <section class="related-section" aria-labelledby="judul-terkait">
+      <div class="related-head">
+        <h2 id="judul-terkait">Tempat Lain di Kategori {categoryName}</h2>
+        <a href={withBase(`kategori/${data.category}/`)} class="btn btn-secondary">
+          Liat Kategori {categoryName}
+        </a>
+      </div>
+
+      {relatedPlaces.length > 0 ? (
+        <ul class="related-grid">
+          {relatedPlaces.map((item) => (
+            <li>
+              <PlaceCard
+                id={item.data.id}
+                name={item.data.name}
+                categoryId={item.data.category}
+                foodTypes={item.data.foodTypes}
+                tags={item.data.tags}
+                area={item.data.area}
+                addressText={item.data.addressText}
+                locationNoteRaw={item.data.locationNoteRaw}
+                locationStatus={item.data.locationStatus}
+                hasMultipleBranches={item.data.hasMultipleBranches}
+                mapsLinks={item.data.mapsLinks}
+                personalNote={item.data.personalNote}
+                hasStory={item.data.longReviewStatus === 'published'}
+                detailHref={withBase(`tempat/${item.data.id}/`)}
+                photos={item.data.photos}
+                headingLevel="h3"
+              />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="related-empty">
+          Belum ada tempat lain yang tayang di kategori ini. Lu bisa cek kategori lain lewat halaman <a href={withBase('direktori/')}>Direktori</a>.
+        </p>
+      )}
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .place-detail {
+    padding-top: clamp(1.25rem, 3vw, 2.25rem);
+    padding-bottom: clamp(1.5rem, 4vw, 2.75rem);
+  }
+
+  .breadcrumb {
+    margin-bottom: 1rem;
+  }
+
+  .breadcrumb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .breadcrumb-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-primary);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  .breadcrumb-list a:hover {
+    color: var(--brand-terracotta);
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    align-items: start;
+  }
+
+  .detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .category-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .detail-food-types {
+    font-size: 1rem;
+    color: var(--ink-primary);
+    margin-bottom: 1.15rem;
+  }
+
+  .detail-note-block {
+    padding: 1.15rem 1.25rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 2px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+    margin-bottom: 1.15rem;
+  }
+
+  .detail-note-block h2,
+  .sub-heading {
+    font-size: clamp(1.15rem, 1.08rem + 0.35vw, 1.32rem);
+    margin-bottom: 0.55rem;
+  }
+
+  .personal-note-lead {
+    font-size: 1.02rem;
+    color: var(--ink-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .detail-prose :global(p:last-child),
+  .personal-note-lead:last-child,
+  .concise-note {
+    margin-bottom: 0;
+  }
+
+  .concise-note {
+    color: var(--ink-secondary);
+  }
+
+  .detail-tags-block {
+    margin-bottom: 1.15rem;
+  }
+
+  .tag-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .photo-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .photo-figure {
+    margin: 0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .detail-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .photo-caption {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  .location-card {
+    padding: clamp(1.15rem, 2.5vw, 1.5rem);
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--border-interactive);
+    border-radius: var(--radius-card);
+  }
+
+  .location-card-title {
+    font-size: clamp(1.2rem, 1.1rem + 0.35vw, 1.38rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .location-card-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .related-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .related-head h2 {
+    margin-bottom: 0;
+  }
+
+  .related-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .related-empty {
+    color: var(--ink-secondary);
+    margin-bottom: 0;
+  }
+
+  .related-empty a {
+    color: var(--brand-terracotta);
+    font-weight: 600;
+  }
+
+  @media (min-width: 40rem) {
+    .photo-grid,
+    .related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .detail-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+
+    .related-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

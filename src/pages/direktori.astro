@@ -77,6 +77,7 @@ const categoryLabels = Object.fromEntries(categories.map((cat) => [cat.id, cat.n
                 mapsLinks={entry.data.mapsLinks}
                 personalNote={entry.data.personalNote}
                 hasStory={entry.data.longReviewStatus === 'published'}
+                detailHref={withBase(`tempat/${entry.data.id}/`)}
                 photos={entry.data.photos}
                 headingLevel="h2"
               />

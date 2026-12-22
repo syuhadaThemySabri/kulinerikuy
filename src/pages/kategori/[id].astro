@@ -1,0 +1,270 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
+import StateNotice from '../../components/StateNotice.astro';
+import TagBadge from '../../components/TagBadge.astro';
+import { categories, type CategoryItem } from '../../data/categories';
+import { siteConfig, withBase } from '../../data/site';
+import { assertValidPlacesCollection, getPublishedPlaces } from '../../data/validatePlaces';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { id: category.id },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryItem;
+}
+
+const { category } = Astro.props;
+
+const allPlaces = await getCollection('places');
+assertValidPlacesCollection(allPlaces);
+
+const recordedInCategory = allPlaces.filter((entry) => entry.data.category === category.id);
+const publishedInCategory = getPublishedPlaces(recordedInCategory).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name, 'id')
+);
+
+const otherCategories = categories.filter((item) => item.id !== category.id);
+---
+
+<BaseLayout
+  title={`${category.name} | ${siteConfig.siteTitle}`}
+  description={`Daftar tempat ${category.name.toLowerCase()} di Bandung Raya yang udah pernah gue cobain. ${category.scopeDescription}`}
+>
+  <section class="category-hero container">
+    <nav class="breadcrumb" aria-label="Jejak halaman">
+      <ol class="breadcrumb-list">
+        <li><a href={withBase()}>Beranda</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={withBase('direktori/')}>Direktori</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{category.name}</li>
+      </ol>
+    </nav>
+
+    <div class="category-head">
+      <div class="category-head-copy">
+        <div class="category-kicker">
+          <span class="category-num" aria-hidden="true">Kategori {category.indexLabel}</span>
+          <TagBadge label={`${publishedInCategory.length} tempat tayang`} variant="kemangi" />
+          <TagBadge label={`${recordedInCategory.length} di catatan`} variant="neutral" />
+        </div>
+        <h1>{category.name}</h1>
+        <p class="category-desc">{category.scopeDescription}</p>
+      </div>
+
+      <div class="category-head-actions">
+        <a href={withBase(`direktori/?kategori=${category.id}`)} class="btn btn-secondary">
+          Cari & Saring di Direktori
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="category-results container" aria-label={`Daftar tempat ${category.name}`}>
+    {publishedInCategory.length > 0 ? (
+      <ul class="places-grid">
+        {publishedInCategory.map((entry) => (
+          <li>
+            <PlaceCard
+              id={entry.data.id}
+              name={entry.data.name}
+              categoryId={entry.data.category}
+              foodTypes={entry.data.foodTypes}
+              tags={entry.data.tags}
+              area={entry.data.area}
+              addressText={entry.data.addressText}
+              locationNoteRaw={entry.data.locationNoteRaw}
+              locationStatus={entry.data.locationStatus}
+              hasMultipleBranches={entry.data.hasMultipleBranches}
+              mapsLinks={entry.data.mapsLinks}
+              personalNote={entry.data.personalNote}
+              hasStory={entry.data.longReviewStatus === 'published'}
+              detailHref={withBase(`tempat/${entry.data.id}/`)}
+              photos={entry.data.photos}
+              headingLevel="h2"
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <StateNotice
+        variant="empty"
+        title={`Tempat di kategori ${category.name} lagi dicek titik petanya`}
+        actionLabel="Buka Direktori Utama"
+        actionHref={withBase('direktori/')}
+      >
+        <p>
+          Di catatan makan gue udah ada {recordedInCategory.length} tempat buat kategori ini, tapi link Google Maps-nya lagi gue cicil cek satu per satu dulu biar lu ga nyasar pas ke sana.
+        </p>
+        <a slot="action" href={withBase('komponen/')} class="btn btn-secondary">
+          Liat Contoh Tampilan Kartu
+        </a>
+      </StateNotice>
+    )}
+
+    <hr class="menu-rule" />
+  </section>
+
+  <section class="other-categories container" aria-labelledby="judul-kategori-lain">
+    <h2 id="judul-kategori-lain">Pindah ke Kategori Lain</h2>
+    <ul class="other-cat-list">
+      {otherCategories.map((cat) => (
+        <li>
+          <a href={withBase(`kategori/${cat.id}/`)} class="other-cat-link">
+            <span class="other-cat-num" aria-hidden="true">{cat.indexLabel}</span>
+            <span>{cat.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .category-hero {
+    padding-top: clamp(1.25rem, 3vw, 2.25rem);
+    padding-bottom: clamp(1rem, 2.5vw, 1.6rem);
+  }
+
+  .breadcrumb {
+    margin-bottom: 0.9rem;
+  }
+
+  .breadcrumb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .breadcrumb-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-primary);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  .breadcrumb-list a:hover {
+    color: var(--brand-terracotta);
+  }
+
+  .category-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--border-interactive);
+    border-radius: var(--radius-card);
+  }
+
+  .category-head-copy {
+    max-width: 44rem;
+  }
+
+  .category-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .category-num {
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-terracotta);
+  }
+
+  .category-desc {
+    margin-bottom: 0;
+    color: var(--ink-secondary);
+  }
+
+  .category-results {
+    padding-top: 0.25rem;
+  }
+
+  .places-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .other-categories {
+    padding-bottom: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .other-cat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .other-cat-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 48px;
+    padding: 0.65rem 0.95rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    color: var(--ink-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .other-cat-link:hover {
+    border-color: var(--brand-terracotta);
+    background-color: var(--bg-surface);
+    color: var(--brand-terracotta);
+  }
+
+  .other-cat-num {
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-terracotta);
+  }
+
+  @media (min-width: 40rem) {
+    .places-grid,
+    .other-cat-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .places-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .other-cat-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

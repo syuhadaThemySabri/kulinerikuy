@@ -75,3 +75,15 @@ Aksi selesai:
 - Menjalankan `npm run verify:migration` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints` pada 22 file), pemeriksaan HTML statis (0 em dash, 0 kebocoran `needs_review`, landmark & label lengkap), dan probe `astro preview` (HTTP 200 pada seluruh rute).
 - Memperbarui `README.md` dan `.opencode/context/`, lalu commit serta push ke `origin/main`.
 Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 5 (halaman detail `/tempat/[slug]/`, lokasi terverifikasi vs belum terverifikasi, multi-cabang, dan halaman kategori `/kategori/[id]/`).
+
+
+## 2026-12-22 (lanjutan 4): Perbaikan top bar 1 baris & Sprint 5 (Detail listing, lokasi, dan kategori)
+Aksi selesai:
+- Memperbaiki bug top bar di `src/components/SiteHeader.astro` (`7cc814c`) dengan lebar tetap pada `.theme-toggle` (`min-width: 8.75rem`), `flex-wrap: nowrap` pada desktop (`>= 64rem`), dan jarak navigasi seimbang agar top bar tetap 1 baris di Mode Siang maupun Mode Malam.
+- Memperluas `src/components/LocationMeta.astro` untuk mendukung `cityOrRegency`, lencana status lokasi (`verified` / `partially_verified` / `unverified`), tampilan patokan awal berdampingan dengan alamat terverifikasi, penanganan multi-cabang eksplisit, dan catatan jujur bahwa verifikasi lokasi bukan jaminan jam buka/operasional hari ini.
+- Membangun halaman kategori `src/pages/kategori/[id].astro` untuk seluruh 9 kategori dengan breadcrumb, deskripsi cakupan, jumlah listing tayang vs catatan, empty state jujur, dan navigasi pindah ke 8 kategori lain.
+- Membangun halaman detail listing `src/pages/tempat/[slug].astro` khusus untuk listing `published` & `visited: true` dengan tata letak 2 kolom seimbang di desktop dan 1 kolom nyaman di ponsel, catatan personal/singkat tanpa memaksakan kelengkapan foto, kartu lokasi & Google Maps, serta navigasi ke maksimal 3 tempat lain dalam kategori yang sama.
+- Menghubungkan tautan kartu kategori di `src/pages/index.astro` ke `/kategori/[id]/` serta `detailHref` ke `/tempat/[slug]/` di `index.astro` dan `direktori.astro`.
+- Menjalankan `npm run verify:migration` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints` pada 24 file; 13 halaman statis), serta pemeriksaan HTML statis & probe `astro preview` (HTTP 200 pada seluruh 13 rute).
+- Memperbarui `README.md` dan `.opencode/context/`, lalu commit serta push ke `origin/main`.
+Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 6 (halaman daftar & detail cerita panjang `/cerita/` dari 5 ulasan di `data/source/REVIEW_PANJANG.txt`).

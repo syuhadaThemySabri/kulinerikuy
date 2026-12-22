@@ -164,6 +164,7 @@ const { regions, pendingRegionNote } = siteConfig;
               mapsLinks={entry.data.mapsLinks}
               personalNote={entry.data.personalNote}
               hasStory={entry.data.longReviewStatus === 'published'}
+              detailHref={withBase(`tempat/${entry.data.id}/`)}
               photos={entry.data.photos}
               headingLevel="h3"
             />
@@ -180,7 +181,7 @@ const { regions, pendingRegionNote } = siteConfig;
       <div>
         <h2 id="judul-kategori">Sembilan Kategori Makanan & Minuman</h2>
         <p class="section-desc">
-          Klik kategori di bawah buat langsung buka direktori dengan saringan kategori itu. Angka di tiap kartu nunjukin jumlah tempat yang ada di catatan gue.
+          Klik kategori di bawah buat buka halaman kategorinya langsung. Angka di tiap kartu nunjukin jumlah tempat yang ada di catatan gue.
         </p>
       </div>
       <TagBadge label={`${allPlaces.length} tempat tercatat`} variant="kemangi" />
@@ -200,7 +201,7 @@ const { regions, pendingRegionNote } = siteConfig;
             <CategoryCard
               category={cat}
               countText={countLabel}
-              href={withBase(`direktori/?kategori=${cat.id}`)}
+              href={withBase(`kategori/${cat.id}/`)}
             />
           </li>
         );

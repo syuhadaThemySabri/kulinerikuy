@@ -1,4 +1,6 @@
 ---
+import TagBadge from './TagBadge.astro';
+
 interface MapsLinkItem {
   label?: string;
   url: string;
@@ -7,39 +9,64 @@ interface MapsLinkItem {
 
 interface Props {
   area?: readonly string[];
+  cityOrRegency?: string;
   addressText?: string;
   locationNoteRaw: string;
   locationStatus: 'unverified' | 'partially_verified' | 'verified';
   hasMultipleBranches?: boolean;
   mapsLinks?: readonly MapsLinkItem[];
   compact?: boolean;
+  showStatusBadge?: boolean;
+  showOperationalCaveat?: boolean;
 }
 
 const {
   area = [],
+  cityOrRegency,
   addressText,
   locationNoteRaw,
   locationStatus,
   hasMultipleBranches = false,
   mapsLinks = [],
   compact = false,
+  showStatusBadge = false,
+  showOperationalCaveat = false,
 } = Astro.props;
 
 const verifiedMaps = mapsLinks.filter((item) => item.verified);
 const hasLocationText = Boolean(addressText || locationNoteRaw);
-const statusText =
+const showRawAlongsideAddress =
+  !compact &&
+  Boolean(addressText && locationNoteRaw) &&
+  addressText?.trim().toLowerCase() !== locationNoteRaw.trim().toLowerCase();
+
+const statusConfig =
   locationStatus === 'verified'
-    ? 'Titik lokasi udah dicek'
+    ? { label: 'Titik lokasi udah dicek', variant: 'kemangi' as const }
     : locationStatus === 'partially_verified'
-      ? 'Sebagian info lokasi udah dicek'
-      : 'Patokan dari catatan awal (titik peta belum dicek)';
+      ? { label: 'Sebagian info lokasi udah dicek', variant: 'kunyit' as const }
+      : { label: 'Patokan dari catatan awal (titik peta belum dicek)', variant: 'neutral' as const };
 ---
 
 <div class:list={['location-meta', { 'is-compact': compact }]}>
+  {showStatusBadge && !compact && (
+    <div class="location-status-badge">
+      <TagBadge label={statusConfig.label} variant={statusConfig.variant} />
+    </div>
+  )}
+
   {area.length > 0 && (
     <p class="location-area">
       <span class="meta-key">Area:</span>
       <strong>{area.join(', ')}</strong>
+      {cityOrRegency && <span class="location-region"> ({cityOrRegency})</span>}
+    </p>
+  )}
+
+  {area.length === 0 && cityOrRegency && (
+    <p class="location-area">
+      <span class="meta-key">Wilayah:</span>
+      <strong>{cityOrRegency}</strong>
     </p>
   )}
 
@@ -61,9 +88,15 @@ const statusText =
     </p>
   )}
 
-  {!compact && (
+  {showRawAlongsideAddress && (
+    <p class="location-raw-note">
+      <span class="meta-key">Catatan patokan awal:</span> {locationNoteRaw}
+    </p>
+  )}
+
+  {!compact && !showStatusBadge && (
     <p class="location-status-note">
-      <span class="meta-key">Status lokasi:</span> {statusText}
+      <span class="meta-key">Status lokasi:</span> {statusConfig.label}
     </p>
   )}
 
@@ -73,7 +106,7 @@ const statusText =
         href={verifiedMaps[0].url}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-secondary maps-btn"
+        class="btn btn-primary maps-btn"
       >
         {verifiedMaps[0].label ? `Buka Maps (${verifiedMaps[0].label})` : 'Buka di Google Maps'}
       </a>
@@ -99,6 +132,18 @@ const statusText =
       </ul>
     </div>
   )}
+
+  {!compact && hasMultipleBranches && verifiedMaps.length <= 1 && (
+    <p class="branch-caveat">
+      Usaha ini punya lebih dari satu cabang. Daftar titik cabang lainnya bakal ditambahin begitu link Google Maps-nya selesai dicek.
+    </p>
+  )}
+
+  {showOperationalCaveat && (
+    <p class="operational-caveat">
+      Catatan: tanda verifikasi lokasi cuma mastiin titik petanya bener, bukan jaminan tempat atau cabangnya lagi buka hari ini. Cek jam buka terbaru di Google Maps dulu sebelum berangkat ya.
+    </p>
+  )}
 </div>
 
 <style>
@@ -109,8 +154,13 @@ const statusText =
     font-size: 0.95rem;
   }
 
+  .location-status-badge {
+    margin-bottom: 0.15rem;
+  }
+
   .location-area,
   .location-line,
+  .location-raw-note,
   .location-status-note {
     margin: 0;
     color: var(--ink-secondary);
@@ -118,6 +168,10 @@ const statusText =
 
   .location-area strong {
     color: var(--ink-primary);
+  }
+
+  .location-region {
+    color: var(--ink-secondary);
   }
 
   .meta-key {
@@ -152,5 +206,14 @@ const statusText =
   .maps-btn {
     font-size: 0.92rem;
     padding: 0.55rem 0.95rem;
+  }
+
+  .branch-caveat,
+  .operational-caveat {
+    margin: 0.35rem 0 0;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
   }
 </style>
