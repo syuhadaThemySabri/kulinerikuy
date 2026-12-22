@@ -1,0 +1,256 @@
+---
+import { categories, type CategoryId } from '../data/categories';
+import { tags as tagRegistry, type TagId } from '../data/tags';
+import TagBadge from './TagBadge.astro';
+import LocationMeta from './LocationMeta.astro';
+
+interface MapsLinkItem {
+  label?: string;
+  url: string;
+  verified?: boolean;
+}
+
+interface PhotoItem {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
+interface Props {
+  id: string;
+  name: string;
+  categoryId: CategoryId;
+  foodTypes?: readonly string[];
+  tags?: readonly TagId[];
+  area?: readonly string[];
+  addressText?: string;
+  locationNoteRaw: string;
+  locationStatus: 'unverified' | 'partially_verified' | 'verified';
+  hasMultipleBranches?: boolean;
+  mapsLinks?: readonly MapsLinkItem[];
+  personalNote?: string;
+  hasStory?: boolean;
+  detailHref?: string;
+  previewBadge?: string;
+  photos?: readonly PhotoItem[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const {
+  id,
+  name,
+  categoryId,
+  foodTypes = [],
+  tags = [],
+  area = [],
+  addressText,
+  locationNoteRaw,
+  locationStatus,
+  hasMultipleBranches = false,
+  mapsLinks = [],
+  personalNote,
+  hasStory = false,
+  detailHref,
+  previewBadge,
+  photos = [],
+  headingLevel = 'h3',
+} = Astro.props;
+
+const categoryObj = categories.find((item) => item.id === categoryId);
+const categoryName = categoryObj?.name ?? categoryId;
+const displayTags = tags.filter((t) => t !== 'ada-cerita');
+const leadPhoto = photos[0];
+const HeadingTag = headingLevel;
+
+const tagLabels = tags.map((id) => tagRegistry.find((item) => item.id === id)?.label ?? id);
+
+const searchCorpus = [
+  name,
+  categoryName,
+  ...foodTypes,
+  ...tagLabels,
+  ...area,
+  addressText ?? '',
+  locationNoteRaw,
+  personalNote ?? '',
+]
+  .join(' ')
+  .toLowerCase();
+---
+
+<article
+  class:list={['place-card', { 'has-story': hasStory }]}
+  data-place-card
+  data-id={id}
+  data-category={categoryId}
+  data-area={area.join('|').toLowerCase()}
+  data-search={searchCorpus}
+>
+  {leadPhoto && (
+    <div class="card-photo-wrap">
+      <img
+        src={leadPhoto.src}
+        alt={leadPhoto.alt}
+        width={leadPhoto.width ?? 640}
+        height={leadPhoto.height ?? 400}
+        loading="lazy"
+        decoding="async"
+        class="card-photo"
+      />
+    </div>
+  )}
+
+  <div class="card-body">
+    <div class="card-top-meta">
+      <TagBadge label={categoryName} variant="kemangi" />
+      {hasStory && <TagBadge tagId="ada-cerita" variant="kunyit" />}
+      {previewBadge && <TagBadge label={previewBadge} variant="neutral" />}
+    </div>
+
+    <HeadingTag class="card-title">
+      {detailHref ? (
+        <a href={detailHref} class="card-title-link">{name}</a>
+      ) : (
+        name
+      )}
+    </HeadingTag>
+
+    {foodTypes.length > 0 && (
+      <p class="card-food-types">Menu catatan: {foodTypes.join(', ')}</p>
+    )}
+
+    <LocationMeta
+      area={area}
+      addressText={addressText}
+      locationNoteRaw={locationNoteRaw}
+      locationStatus={locationStatus}
+      hasMultipleBranches={hasMultipleBranches}
+      mapsLinks={mapsLinks}
+      compact={true}
+    />
+
+    {personalNote && <p class="card-note">{personalNote}</p>}
+
+    {(displayTags.length > 0 || detailHref) && (
+      <div class="card-footer">
+        {displayTags.length > 0 && (
+          <ul class="card-tags" aria-label="Karakter tempat">
+            {displayTags.map((t) => (
+              <li><TagBadge tagId={t} /></li>
+            ))}
+          </ul>
+        )}
+
+        {detailHref && (
+          <a href={detailHref} class="btn btn-secondary card-detail-btn">
+            Liat Detail Tempat
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .place-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 2px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  /* Variasi hierarki kartu (R-14): tempat dengan cerita panjang memakai aksen garis atas terakota. */
+  .place-card.has-story {
+    border-top: 3px solid var(--brand-terracotta);
+  }
+
+  .card-photo-wrap {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    overflow: hidden;
+  }
+
+  .card-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.2rem 1.25rem;
+    flex: 1;
+  }
+
+  .card-top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: clamp(1.18rem, 1.1rem + 0.35vw, 1.35rem);
+  }
+
+  .card-title-link {
+    color: var(--ink-primary);
+    text-decoration: none;
+  }
+
+  .card-title-link:hover {
+    color: var(--brand-terracotta);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .card-food-types {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .card-note {
+    margin: 0;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--border-subtle);
+    color: var(--ink-primary);
+    font-size: 0.95rem;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .card-tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .card-detail-btn {
+    font-size: 0.92rem;
+    padding: 0.5rem 0.95rem;
+  }
+</style>

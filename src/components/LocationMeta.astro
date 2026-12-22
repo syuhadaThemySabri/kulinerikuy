@@ -1,0 +1,156 @@
+---
+interface MapsLinkItem {
+  label?: string;
+  url: string;
+  verified?: boolean;
+}
+
+interface Props {
+  area?: readonly string[];
+  addressText?: string;
+  locationNoteRaw: string;
+  locationStatus: 'unverified' | 'partially_verified' | 'verified';
+  hasMultipleBranches?: boolean;
+  mapsLinks?: readonly MapsLinkItem[];
+  compact?: boolean;
+}
+
+const {
+  area = [],
+  addressText,
+  locationNoteRaw,
+  locationStatus,
+  hasMultipleBranches = false,
+  mapsLinks = [],
+  compact = false,
+} = Astro.props;
+
+const verifiedMaps = mapsLinks.filter((item) => item.verified);
+const hasLocationText = Boolean(addressText || locationNoteRaw);
+const statusText =
+  locationStatus === 'verified'
+    ? 'Titik lokasi udah dicek'
+    : locationStatus === 'partially_verified'
+      ? 'Sebagian info lokasi udah dicek'
+      : 'Patokan dari catatan awal (titik peta belum dicek)';
+---
+
+<div class:list={['location-meta', { 'is-compact': compact }]}>
+  {area.length > 0 && (
+    <p class="location-area">
+      <span class="meta-key">Area:</span>
+      <strong>{area.join(', ')}</strong>
+    </p>
+  )}
+
+  {addressText ? (
+    <p class="location-line">
+      <span class="meta-key">Alamat:</span> {addressText}
+    </p>
+  ) : hasLocationText ? (
+    <p class="location-line">
+      <span class="meta-key">Patokan:</span> {locationNoteRaw}
+    </p>
+  ) : hasMultipleBranches ? (
+    <p class="location-line">
+      <span class="meta-key">Lokasi:</span> Tersebar di beberapa cabang di Bandung Raya.
+    </p>
+  ) : (
+    <p class="location-line">
+      <span class="meta-key">Patokan:</span> Detail jalan belum dicatat.
+    </p>
+  )}
+
+  {!compact && (
+    <p class="location-status-note">
+      <span class="meta-key">Status lokasi:</span> {statusText}
+    </p>
+  )}
+
+  {verifiedMaps.length === 1 && (
+    <div class="maps-actions">
+      <a
+        href={verifiedMaps[0].url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary maps-btn"
+      >
+        {verifiedMaps[0].label ? `Buka Maps (${verifiedMaps[0].label})` : 'Buka di Google Maps'}
+      </a>
+    </div>
+  )}
+
+  {verifiedMaps.length > 1 && (
+    <div class="maps-branches">
+      <p class="branches-heading">Pilih cabang di Google Maps ({verifiedMaps.length} titik):</p>
+      <ul class="branches-list">
+        {verifiedMaps.map((branch, idx) => (
+          <li>
+            <a
+              href={branch.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary maps-btn"
+            >
+              {branch.label ?? `Cabang ${idx + 1}`}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</div>
+
+<style>
+  .location-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+  }
+
+  .location-area,
+  .location-line,
+  .location-status-note {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+
+  .location-area strong {
+    color: var(--ink-primary);
+  }
+
+  .meta-key {
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .maps-actions {
+    margin-top: 0.45rem;
+  }
+
+  .maps-branches {
+    margin-top: 0.45rem;
+  }
+
+  .branches-heading {
+    margin: 0 0 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .branches-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .maps-btn {
+    font-size: 0.92rem;
+    padding: 0.55rem 0.95rem;
+  }
+</style>

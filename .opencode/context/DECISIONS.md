@@ -63,3 +63,9 @@ Keputusan: pemilik meminta penulisan teks situs mengacu pada gaya bahasa asli di
 
 ## D-020 (2026-12-22): Skema data Sprint 2 dan migrasi 74 listing ke koleksi konten Astro
 Keputusan: memigrasikan 74 entri inventaris ke `src/content/places/<id>.md` dengan validasi Zod di `src/data/schemas.ts` dan `src/content.config.ts`. Skema menggunakan array `mapsLinks` (`{ label?, url, verified }`) untuk mendukung satu maupun banyak cabang (`D-014`), menolak build jika `contentStatus: 'published'` tidak memiliki tautan `https://` terverifikasi (`D-009`) atau `visited: false`, memisahkan `locationNoteRaw` dari `addressText` terverifikasi, mencatat lokasi pemilik dari `Review panjang.txt` pada `bakmi-aseu` serta `mie-baso-pangsit-miskam`, dan mengarsipkan salinan utuh `data/source/REVIEW_PANJANG.txt`. Status: final.
+
+## D-021 (2026-12-22): Persetujuan gaya bahasa baru, jeda pengisian mapsLinks, dan pencantuman skor/harga pribadi di cerita Sprint 6
+Keputusan:
+1. Pemilik menyetujui gaya bahasa percakapan hasil kalibrasi `Review panjang.txt` (`D-019`) dan menginstruksikan lanjut ke Sprint 3.
+2. Pengisian `mapsLinks` oleh pemilik boleh ditahan sementara selama pembangunan Sprint 3-7 dan baru wajib terisi pada listing yang hendak diubah menjadi `contentStatus: 'published'`.
+3. Untuk halaman cerita/ulasan panjang di Sprint 6 nanti, catatan kisaran harga dan skor kuantitatif pribadi (`x/5`) yang ditulis pemilik di `Review panjang.txt` tetap dimuat utuh di dalam artikel sebagai opini pribadi pendamping penjelasan kualitatif (bukan sebagai widget rating bintang pada seluruh kartu direktori). Status: final.

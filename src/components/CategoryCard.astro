@@ -1,0 +1,103 @@
+---
+import type { CategoryItem } from '../data/categories';
+
+interface Props {
+  category: CategoryItem;
+  countText?: string;
+  href?: string;
+}
+
+const { category, countText, href } = Astro.props;
+---
+
+<div class:list={['category-card', { 'is-linked': Boolean(href) }]}>
+  <div class="category-top">
+    <span class="category-index" aria-hidden="true">{category.indexLabel}</span>
+    <h3 class="category-name">
+      {href ? (
+        <a href={href} class="category-link">{category.name}</a>
+      ) : (
+        category.name
+      )}
+    </h3>
+  </div>
+
+  <p class="category-scope">{category.scopeDescription}</p>
+
+  {countText && <p class="category-count">{countText}</p>}
+</div>
+
+<style>
+  .category-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 2px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+    padding: 1.15rem 1.25rem;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .category-card.is-linked:hover {
+    border-color: var(--border-interactive);
+    border-top-color: var(--brand-terracotta);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .category-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .category-index {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-terracotta);
+  }
+
+  .category-name {
+    margin-bottom: 0;
+  }
+
+  .category-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-primary);
+    text-decoration: none;
+  }
+
+  .category-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .category-link:hover {
+    color: var(--brand-terracotta);
+  }
+
+  .category-scope {
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    flex: 1;
+  }
+
+  .category-count {
+    margin-bottom: 0;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-kemangi);
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import { tags, type TagId } from '../data/tags';
+
+interface Props {
+  tagId?: TagId;
+  label?: string;
+  variant?: 'neutral' | 'kemangi' | 'kunyit';
+  title?: string;
+}
+
+const { tagId, label, variant, title } = Astro.props;
+
+const tagDef = tagId ? tags.find((item) => item.id === tagId) : undefined;
+const resolvedLabel = label ?? tagDef?.label ?? tagId ?? '';
+const resolvedTitle = title ?? tagDef?.description;
+const resolvedVariant =
+  variant ?? (tagId === 'ada-cerita' ? 'kunyit' : tagId === 'multi-cabang' ? 'kemangi' : 'neutral');
+---
+
+{resolvedLabel && (
+  <span class={`tag tag-${resolvedVariant}`} title={resolvedTitle}>
+    {resolvedLabel}
+  </span>
+)}

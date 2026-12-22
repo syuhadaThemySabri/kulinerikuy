@@ -53,3 +53,13 @@ Aksi selesai:
 - Menulis dan menjalankan `scripts/sprint2_verify_migration.mjs` (`npm run verify:migration` -> OK), `npm run verify:inventory` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints`), serta uji klik peramban pada 3 ukuran layar dan halaman 404.
 - Memperbarui `README.md`, `docs/OPEN_QUESTIONS.md`, dan `.opencode/context/`, lalu commit serta push ke `origin/main`.
 Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 3 (sistem desain dan komponen UI direktori).
+
+## 2026-12-22 (lanjutan 2): Sprint 3 (sistem desain, komponen UI reusable, dan katalog komponen)
+Aksi selesai:
+- Mencatat keputusan `D-021` di `DECISIONS.md` dan memperbarui `docs/OPEN_QUESTIONS.md` (gaya bahasa baru disetujui, pengisian `mapsLinks` boleh ditahan selama pembangunan Sprint 3-7, serta kisaran harga dan skor pribadi `x/5` tetap dimuat sebagai opini pribadi di artikel cerita Sprint 6).
+- Memperluas token spacing dan kontrol form di `src/styles/global.css` serta memverifikasi rasio kontras batas interaktif di atas permukaan panel filter (`3.94:1` terang, `4.89:1` gelap; lulus WCAG 1.4.11 >= `3.0:1`).
+- Membangun 6 komponen reusable Sprint 3 di `src/components/`: `TagBadge.astro`, `LocationMeta.astro` (mendukung multi-cabang `D-014`), `PlaceCard.astro` (utuh tanpa ketergantungan foto + variasi hierarki cerita panjang + indeks pencarian tag), `CategoryCard.astro`, `SearchFilterBar.astro` (pencarian teks + filter kategori + filter area + reset + `aria-live`), dan `StateNotice.astro` (`empty`, `loading`, `error`).
+- Memfaktor ulang `src/pages/index.astro` dan `src/pages/404.astro` untuk memakai komponen reusable tanpa duplikasi markup, serta menambahkan halaman katalog uji komponen `src/pages/komponen.astro` (`noindex`) dengan penanda jujur `[CONTOH TAMPILAN]`.
+- Menjalankan `npm run verify:migration` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints` pada 21 file), serta verifikasi klik penuh di peramban (`1280x800`, `768x900`, `375x812`, tema terang/gelap, fokus keyboard, pencarian/filter/reset).
+- Memperbarui dokumentasi dan `.opencode/context/`, melakukan commit, dan push ke `origin/main`.
+Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 4 (homepage lengkap dan halaman direktori semua listing `published`).

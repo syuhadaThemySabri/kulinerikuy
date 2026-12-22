@@ -8,6 +8,8 @@ interface Props {
 const { isHome = false } = Astro.props;
 const homeHref = withBase();
 const prefix = isHome ? '' : homeHref;
+const komponenHref = withBase('komponen/');
+const isKomponenPage = Astro.url.pathname.replace(/\/$/, '').endsWith('/komponen');
 ---
 
 <header class="site-header">
@@ -39,6 +41,15 @@ const prefix = isHome ? '' : homeHref;
           <li><a href={`${prefix}#kategori`} class="nav-link">9 Kategori</a></li>
           <li><a href={`${prefix}#status`} class="nav-link">Info List</a></li>
           <li><a href={`${prefix}#prinsip`} class="nav-link">Soal Catatan Ini</a></li>
+          <li>
+            <a
+              href={komponenHref}
+              class="nav-link"
+              aria-current={isKomponenPage ? 'page' : undefined}
+            >
+              Komponen UI
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -221,9 +232,14 @@ const prefix = isHome ? '' : homeHref;
     border: 1px solid transparent;
   }
 
-  .nav-link:hover {
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
     background-color: var(--bg-card);
     border-color: var(--border-interactive);
+  }
+
+  .nav-link[aria-current='page'] {
+    border-color: var(--brand-terracotta);
   }
 
   .nav-link:active {

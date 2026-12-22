@@ -1,8 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import StateNotice from '../components/StateNotice.astro';
+import TagBadge from '../components/TagBadge.astro';
 import { categories } from '../data/categories';
-import { siteConfig } from '../data/site';
+import { siteConfig, withBase } from '../data/site';
 import { assertValidPlacesCollection, getPublishedPlaces } from '../data/validatePlaces';
 
 const allPlaces = await getCollection('places');
@@ -33,14 +36,14 @@ const { regions, pendingRegionNote } = siteConfig;
         </p>
         <div class="intro-actions">
           <a href="#kategori" class="btn btn-primary">Liat 9 Kategori Makanan</a>
-          <a href="#prinsip" class="btn btn-secondary">Baca Soal Catatan Ini</a>
+          <a href={withBase('komponen/')} class="btn btn-secondary">Cek Contoh Kartu & Filter UI</a>
         </div>
       </div>
 
       <aside id="status" class="status-sheet" aria-labelledby="judul-status">
         <h2 id="judul-status" class="status-heading">Kondisi Daftar Sekarang</h2>
         <p class="status-sub">
-          Seluruh data catatan awal udah masuk ke sistem web ini, tinggal nunggu pengecekan titik lokasi sebelum dibuka satu-satu.
+          Seluruh data catatan awal sama komponen tampilan kartunya udah siap, tinggal nunggu pengecekan titik lokasi sebelum dibuka satu-satu.
         </p>
 
         <dl class="status-list">
@@ -62,11 +65,11 @@ const { regions, pendingRegionNote } = siteConfig;
           </div>
         </dl>
 
-        <div class="state-panel" role="status">
+        <StateNotice variant="empty" title="Kenapa list tempatnya belum muncul?">
           <p>
-            <strong>Kenapa list tempatnya belum muncul?</strong> Ke-{allPlaces.length} tempat yang udah pernah gue makan ini lagi gue cek ulang link Google Maps-nya satu per satu, supaya lu ga nyasar ke titik peta hasil tebakan.
+            Ke-{allPlaces.length} tempat yang udah pernah gue makan ini lagi gue cek ulang link Google Maps-nya satu per satu, supaya lu ga nyasar ke titik peta hasil tebakan.
           </p>
-        </div>
+        </StateNotice>
       </aside>
     </div>
 
@@ -81,20 +84,15 @@ const { regions, pendingRegionNote } = siteConfig;
           Daftar gue dibagi ke sembilan kelompok di bawah ini. Angka di tiap kartu nunjukin jumlah tempat di catatan gue yang lagi disiapin buat tayang.
         </p>
       </div>
-      <span class="tag tag-kemangi">{allPlaces.length} tempat tercatat</span>
+      <TagBadge label={`${allPlaces.length} tempat tercatat`} variant="kemangi" />
     </div>
 
     <ol class="category-grid">
       {categories.map((cat) => {
         const recorded = countByCategory.get(cat.id) ?? 0;
         return (
-          <li class="category-card">
-            <div class="category-top">
-              <span class="category-index" aria-hidden="true">{cat.indexLabel}</span>
-              <h3 class="category-name">{cat.name}</h3>
-            </div>
-            <p class="category-scope">{cat.scopeDescription}</p>
-            <p class="category-count">{recorded} tempat di catatan</p>
+          <li>
+            <CategoryCard category={cat} countText={`${recorded} tempat di catatan`} />
           </li>
         );
       })}
@@ -236,52 +234,6 @@ const { regions, pendingRegionNote } = siteConfig;
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
-  }
-
-  .category-card {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-top: 2px solid var(--ink-primary);
-    border-radius: var(--radius-card);
-    padding: 1.15rem 1.25rem;
-  }
-
-  .category-top {
-    display: flex;
-    align-items: baseline;
-    gap: 0.65rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .category-index {
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--brand-terracotta);
-  }
-
-  .category-name {
-    margin-bottom: 0;
-  }
-
-  .category-scope {
-    color: var(--ink-secondary);
-    font-size: 0.95rem;
-    margin-bottom: 0.75rem;
-    flex: 1;
-  }
-
-  .category-count {
-    margin-bottom: 0;
-    padding-top: 0.55rem;
-    border-top: 1px solid var(--border-subtle);
-    font-size: 0.86rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--brand-kemangi);
   }
 
   .principles-section {

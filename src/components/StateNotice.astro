@@ -1,0 +1,109 @@
+---
+import TagBadge from './TagBadge.astro';
+
+interface Props {
+  variant?: 'empty' | 'loading' | 'error';
+  title?: string;
+  id?: string;
+  hidden?: boolean;
+  actionLabel?: string;
+  actionHref?: string;
+}
+
+const {
+  variant = 'empty',
+  title,
+  id,
+  hidden = false,
+  actionLabel,
+  actionHref,
+} = Astro.props;
+
+const roleAttr = variant === 'error' ? 'alert' : 'status';
+const liveAttr = variant === 'loading' ? 'polite' : undefined;
+
+const badgeConfig =
+  variant === 'error'
+    ? { label: 'Perlu dicek', badgeVariant: 'kunyit' as const }
+    : variant === 'loading'
+      ? { label: 'Lagi dimuat', badgeVariant: 'kemangi' as const }
+      : { label: 'Info daftar', badgeVariant: 'neutral' as const };
+---
+
+<div
+  id={id}
+  class={`state-panel state-${variant}`}
+  role={roleAttr}
+  aria-live={liveAttr}
+  hidden={hidden ? true : undefined}
+>
+  <div class="state-header">
+    <TagBadge label={badgeConfig.label} variant={badgeConfig.badgeVariant} />
+    {title && <p class="state-title">{title}</p>}
+  </div>
+
+  <div class="state-content">
+    <slot />
+  </div>
+
+  {(actionHref && actionLabel) || Astro.slots.has('action') ? (
+    <div class="state-actions">
+      {actionHref && actionLabel && (
+        <a href={actionHref} class="btn btn-primary">{actionLabel}</a>
+      )}
+      <slot name="action" />
+    </div>
+  ) : null}
+</div>
+
+<style>
+  .state-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: var(--radius-card);
+    border: 1.5px solid var(--border-interactive);
+    background-color: var(--bg-card);
+  }
+
+  .state-panel[hidden] {
+    display: none;
+  }
+
+  .state-loading {
+    border-style: dashed;
+    background-color: var(--bg-surface);
+  }
+
+  .state-error {
+    border-width: 2px;
+    border-color: var(--brand-terracotta);
+  }
+
+  .state-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .state-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .state-content :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-top: 0.25rem;
+  }
+</style>

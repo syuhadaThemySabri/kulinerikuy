@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceCard from '../components/PlaceCard.astro';
+import SearchFilterBar from '../components/SearchFilterBar.astro';
+import TagBadge from '../components/TagBadge.astro';
+import LocationMeta from '../components/LocationMeta.astro';
+import StateNotice from '../components/StateNotice.astro';
+import { siteConfig, withBase } from '../data/site';
+import { tags } from '../data/tags';
+
+// Empat variasi kartu contoh untuk menguji komponen Sprint 3 tanpa mempublikasikan URL bisnis tebakan.
+const sampleCards = [
+  {
+    id: 'contoh-bintang-avon',
+    name: 'Mie Baso Bintang Avon',
+    categoryId: 'mie-miean' as const,
+    tags: ['ada-cerita' as const],
+    area: ['Simpang Lima'],
+    locationNoteRaw: 'Jl. A. Yani, deket simpang lima',
+    locationStatus: 'unverified' as const,
+    hasStory: true,
+    previewBadge: '[CONTOH TAMPILAN]',
+  },
+  {
+    id: 'contoh-bakmi-aseu',
+    name: 'Bakmi Aseu',
+    categoryId: 'mie-miean' as const,
+    tags: ['masuk-gang' as const, 'tendaan' as const, 'ada-cerita' as const],
+    area: ['Astana Anyar'],
+    locationNoteRaw: 'Gg. Siti, Karanganyar, Astanaanyar',
+    locationStatus: 'partially_verified' as const,
+    hasStory: true,
+    mapsLinks: [
+      {
+        label: 'Contoh Peta Area Astana Anyar',
+        url: 'https://www.openstreetmap.org/#map=15/-6.9275/107.6010',
+        verified: true,
+      },
+    ],
+    previewBadge: '[CONTOH TAMPILAN]',
+  },
+  {
+    id: 'contoh-bolen-kartika-sari',
+    name: 'Bolen Kartika Sari',
+    categoryId: 'roti-kue-pastry' as const,
+    tags: ['multi-cabang' as const],
+    area: ['Dago'],
+    locationNoteRaw: '',
+    locationStatus: 'verified' as const,
+    hasMultipleBranches: true,
+    mapsLinks: [
+      {
+        label: 'Contoh Peta Area Pusat Kota',
+        url: 'https://www.openstreetmap.org/#map=15/-6.9147/107.6098',
+        verified: true,
+      },
+      {
+        label: 'Contoh Peta Area Dago',
+        url: 'https://www.openstreetmap.org/#map=15/-6.8904/107.6130',
+        verified: true,
+      },
+    ],
+    previewBadge: '[CONTOH TAMPILAN]',
+  },
+  {
+    id: 'contoh-cak-kohar',
+    name: 'Sambal Mangga Cak Kohar',
+    categoryId: 'nasi-teman' as const,
+    foodTypes: ['pecel ayam sambal mangga'],
+    area: ['Dipatiukur'],
+    locationNoteRaw: 'Jl. Dipatiukur',
+    locationStatus: 'unverified' as const,
+    personalNote:
+      '[CONTOH CATATAN SINGKAT] Slot ini bakal terisi catatan pendek sehabis mampir ulang ke tempatnya.',
+    previewBadge: '[CONTOH TAMPILAN]',
+  },
+];
+
+const sampleAreas = ['Astana Anyar', 'Dago', 'Dipatiukur', 'Simpang Lima'];
+---
+
+<BaseLayout
+  title={`Dapur Komponen UI (Sprint 3) | ${siteConfig.siteTitle}`}
+  description="Halaman contoh sistem desain dan komponen antarmuka direktori kuliner Bandung Raya."
+  noindex={true}
+>
+  <section class="showcase-intro container">
+    <h1>Dapur Komponen Tampilan (Sprint 3)</h1>
+    <p class="intro-lead">
+      Halaman ini gue pake buat ngecek bentuk kartu tempat makan tanpa foto, kolom pencarian, filter kategori & area, label tag, sampe tampilan multi-cabang sebelum seluruh daftar aslinya dibuka di Sprint 4.
+    </p>
+    <StateNotice variant="empty" title="Catatan soal data contoh di halaman ini">
+      <p>
+        Keempat kartu di bawah dikasih tanda <strong>[CONTOH TAMPILAN]</strong>. Tautan peta contoh diarahkan ke peta umum OpenStreetMap Bandung supaya tombolnya bisa dites beneran tanpa ngarang titik Google Maps toko sebelum kamu isi sendiri.
+      </p>
+    </StateNotice>
+
+    <hr class="menu-rule" />
+  </section>
+
+  <section id="uji-pencarian" class="showcase-section container" aria-labelledby="judul-uji-filter">
+    <h2 id="judul-uji-filter">1. Pencarian, Filter, & Kartu Tempat Tanpa Foto</h2>
+    <p class="section-copy">
+      Coba ketik kata kunci (misalnya <code>bakmi</code>, <code>gang</code>, <code>sambal mangga</code>, <code>Dipatiukur</code>, atau ketik <code>kopi</code> buat ngetes tampilan kalau hasil pencariannya kosong), pilih kategori, atau pilih area populer.
+    </p>
+
+    <SearchFilterBar
+      formId="showcase-filter"
+      targetSelector="#showcase-places-grid"
+      emptyStateId="showcase-empty-state"
+      areas={sampleAreas}
+      totalCount={sampleCards.length}
+    />
+
+    <ul id="showcase-places-grid" class="places-grid" data-places-list>
+      {sampleCards.map((item) => (
+        <li>
+          <PlaceCard {...item} />
+        </li>
+      ))}
+    </ul>
+
+    <div class="empty-wrap">
+      <StateNotice
+        id="showcase-empty-state"
+        variant="empty"
+        title="Ga nemu tempat yang cocok sama filter lu"
+        hidden={true}
+      >
+        <p>
+          Coba ganti kata kunci pencariannya atau balikin pilihan kategori dan area ke semula.
+        </p>
+        <button
+          slot="action"
+          type="button"
+          class="btn btn-primary"
+          data-trigger-filter-reset
+        >
+          Hapus Semua Filter
+        </button>
+      </StateNotice>
+    </div>
+
+    <hr class="menu-rule" />
+  </section>
+
+  <section id="uji-tag-lokasi" class="showcase-section container" aria-labelledby="judul-tag-lokasi">
+    <div class="two-col-showcase">
+      <div>
+        <h2 id="judul-tag-lokasi">2. Label & Tag Karakter Tempat</h2>
+        <p class="section-copy">
+          Dipake buat nunjukin konteks singkat dari tempat makannya tanpa perlu nulis paragraf panjang.
+        </p>
+        <ul class="tag-cloud" aria-label="Daftar seluruh tag">
+          {tags.map((t) => (
+            <li><TagBadge tagId={t.id} /></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2>3. Detail Metadata Lokasi Lengkap</h2>
+        <p class="section-copy">
+          Mode tampilan lengkap (<code>compact=false</code>) yang nanti dipake di halaman detail tiap tempat makan pada Sprint 5:
+        </p>
+        <div class="meta-demo-box">
+          <h3>Contoh status lokasi belum dicek petanya</h3>
+          <LocationMeta
+            area={['Pahlawan']}
+            locationNoteRaw="Jl. Pahlawan, jalur kiri, samping SMP Istiqomah"
+            locationStatus="unverified"
+            compact={false}
+          />
+        </div>
+      </div>
+    </div>
+
+    <hr class="menu-rule" />
+  </section>
+
+  <section id="uji-states" class="showcase-section container" aria-labelledby="judul-states">
+    <h2 id="judul-states">4. Variasi Kondisi Antarmuka (Empty, Loading, Error)</h2>
+    <p class="section-copy">
+      Setiap kondisi dibedakan lewat label teks dan pola garis tepi, bukan cuma ngandelin warna doang.
+    </p>
+
+    <div class="states-grid">
+      <StateNotice variant="empty" title="Belum ada tempat di kategori ini">
+        <p>
+          Daftar tempat untuk kategori ini masih gue cek dulu titik lokasinya sebelum ditayangin.
+        </p>
+      </StateNotice>
+
+      <StateNotice variant="loading" title="Lagi nyiapin daftar tempat makan">
+        <p>
+          Tunggu sebentar, data saringan tempat makannya lagi dimuat.
+        </p>
+      </StateNotice>
+
+      <StateNotice
+        variant="error"
+        title="Gagal memuat saringan halaman"
+        actionLabel="Balik ke Halaman Depan"
+        actionHref={withBase()}
+      >
+        <p>
+          Ada kendala pas ngebuka bagian ini. Lu bisa muat ulang halamannya atau balik dulu ke halaman depan.
+        </p>
+      </StateNotice>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .showcase-intro {
+    padding-top: clamp(1.75rem, 4.5vw, 3.25rem);
+  }
+
+  .intro-lead {
+    font-size: clamp(1.05rem, 1rem + 0.28vw, 1.18rem);
+    color: var(--ink-secondary);
+    margin-bottom: 1.25rem;
+  }
+
+  .section-copy {
+    color: var(--ink-secondary);
+    margin-bottom: 1.25rem;
+  }
+
+  code {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.9em;
+    padding: 0.12rem 0.38rem;
+    border-radius: var(--radius-tag);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .places-grid {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .places-grid > li[hidden] {
+    display: none;
+  }
+
+  .empty-wrap {
+    margin-top: 1.1rem;
+  }
+
+  .two-col-showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .tag-cloud {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .meta-demo-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 2px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+    padding: 1.15rem 1.25rem;
+  }
+
+  .states-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .places-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .states-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .two-col-showcase {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    }
+
+    .states-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

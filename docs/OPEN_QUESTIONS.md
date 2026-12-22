@@ -9,7 +9,9 @@ Diperbarui: 2026-12-22, setelah kalibrasi gaya bahasa `Review panjang.txt` dan p
 | Kunjungan | Semua entri sudah dicoba (`visited: true` untuk seluruh 74 entri). |
 | Tambahan 2 tempat ulasan panjang | Bakmi Aseu dan Mie Baso Pangsit Miskam ditambahkan ke inventaris (total 74 entri; file sumber `KULINERIKUY.txt` tetap utuh). Catatan lokasi dari `Review panjang.txt` sudah masuk ke hasil migrasi Sprint 2 (`Gg. Siti, Karanganyar, Astanaanyar` dan `Jalan Talaga Bodas, Burangrang`). |
 | Teks lima ulasan panjang | Sudah tersedia di `Review panjang.txt` dan diarsipkan utuh ke `data/source/REVIEW_PANJANG.txt` (5 tempat bertanda `longReviewStatus: available_unformatted` di `src/content/places/`). Pemformatan artikel ke `src/content/stories/` dijadwalkan pada Sprint 6. |
-| Gaya bahasa & tampilan | Tampilan awal disetujui pemilik; gaya penulisan dikalibrasi mengikuti suara percakapan santai di `Review panjang.txt` (`D-019`). |
+| Gaya bahasa & tampilan | Tampilan awal disetujui pemilik; gaya penulisan dikalibrasi mengikuti suara percakapan santai di `Review panjang.txt` (`D-019`) dan telah dikonfirmasi cocok oleh pemilik (`D-021`). |
+| Waktu pengisian `mapsLinks` | Boleh di-hold selama pembangunan Sprint 3 s.d. Sprint 7; baru wajib diisi pada listing yang ingin diubah ke `contentStatus: published` (`D-021`). |
+| Harga & skor pribadi di cerita panjang | Kisaran harga dan skor pribadi (`x/5`) di `Review panjang.txt` tetap ditulis utuh sebagai opini pribadi di dalam artikel cerita Sprint 6 pendamping penjelasan kualitatif (`D-021`). |
 | Klasifikasi ambigu | Cuanki Ohang: Mie-Miean. Terve Chocolate: Jajanan & Camilan. Reds Dipo Seafood: Nasi dan Temen-temennya. Sambal Mangga Cak Kohar: Nasi dan Temen-temennya (menu: pecel ayam sambal mangga). Warung Perkedel Ibu Kokom: Nasi dan Temen-temennya. Taiyaki/Bungeoppang: Jajanan & Camilan. D'Okeh: Nasi dan Temen-temennya. |
 | Usulan sedang | Tiga Mie Baso (Bintang Avon, Akung, Urat Oboy) tetap Mie-Miean. Baso Kang Mus tidak dipindah, tetap Mie-Miean. Roti Bumbu Bakar Cari Rasa, Kineruku, dan Sekoteng Bangkok tetap di kategori usulan. |
 | Tautan Google Maps | Wajib per listing, akan diisi sendiri oleh pemilik proyek (field array `mapsLinks` sudah disiapkan di `src/content/places/*.md`). |
@@ -25,10 +27,9 @@ Diperbarui: 2026-12-22, setelah kalibrasi gaya bahasa `Review panjang.txt` dan p
 | Nama publik | Belum diputuskan. Tetap `Bandung Food Guide` sementara. |
 | Lomie Telkom | Nama asli belum diketahui, akan dicari pemilik proyek. |
 
-## Masih terbuka (tidak memblokir Sprint 3)
+## Masih terbuka (tidak memblokir Sprint 4)
 
 1. **Konfirmasi ejaan & kategori 2 entri tambahan (`bakmi-aseu` & `mie-baso-pangsit-miskam`):** konfirmasi kapitalisasi resmi nama usaha dan konfirmasi kategori `mie-miean`.
 2. **Koreksi usulan `proposedArea` populer:** tinjau `proposedArea` pada 72 listing di `src/content/places/` (termasuk `Astana Anyar` untuk Bakmi Aseu, `Talaga Bodas` untuk Miskam, singkatan DU -> Dipatiukur, dan pengelompokan Dago) sebelum dipindahkan ke field `area` terverifikasi.
-3. **Pengisian `mapsLinks` dan multi-cabang:** pemilik proyek akan mengisi tautan Google Maps (`https://...`) pada `src/content/places/*.md` agar listing dapat diubah menjadi `contentStatus: published`, termasuk daftar cabang untuk 7 entri multi-cabang (`batagor-h-isan`, `batagor-kahuripan`, `d-okeh`, `kopi-toko-djawa`, `kozi-coffee`, `bolen-lilit-yogya`, `bolen-kartika-sari`).
-4. **Kebijakan harga & skor rating pribadi pada cerita panjang (untuk Sprint 6):** di `Review panjang.txt` terdapat catatan perkiraan harga (`35k`, `40 ribu`, `50k`) dan rating pribadi (`3.8/5` s.d. `5/5`). Perlu konfirmasi menjelang Sprint 6 apakah angka tersebut tetap dimuat di dalam teks cerita panjang sebagai catatan pribadi, atau hanya disajikan pada teks cerita tanpa dijadikan atribut kartu direktori.
-5. **Nama publik, nama asli `Lomie Telkom`, & cakupan Sumedang:** diselesaikan sebelum peluncuran (Sprint 8).
+3. **Pengisian `mapsLinks` dan multi-cabang (bertahap sebelum `published`):** pemilik proyek akan mencicil tautan Google Maps (`https://...`) pada `src/content/places/*.md` saat siap menayangkan listing ke publik, termasuk daftar cabang untuk 7 entri multi-cabang (`batagor-h-isan`, `batagor-kahuripan`, `d-okeh`, `kopi-toko-djawa`, `kozi-coffee`, `bolen-lilit-yogya`, `bolen-kartika-sari`).
+4. **Nama publik, nama asli `Lomie Telkom`, & cakupan Sumedang:** diselesaikan sebelum peluncuran (Sprint 8).
