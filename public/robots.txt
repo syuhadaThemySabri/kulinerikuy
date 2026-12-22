@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /kulinerikuy/komponen/
+
+Sitemap: https://syuhadaThemySabri.github.io/kulinerikuy/sitemap.xml

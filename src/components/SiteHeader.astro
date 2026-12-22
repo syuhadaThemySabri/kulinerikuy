@@ -10,9 +10,11 @@ const homeHref = withBase();
 const prefix = isHome ? '' : homeHref;
 const direktoriHref = withBase('direktori/');
 const ceritaHref = withBase('cerita/');
+const tentangHref = withBase('tentang/');
 const cleanPath = Astro.url.pathname.replace(/\/$/, '');
 const isDirektoriPage = cleanPath.endsWith('/direktori');
 const isCeritaPage = cleanPath.endsWith('/cerita') || cleanPath.includes('/cerita/');
+const isTentangPage = cleanPath.endsWith('/tentang');
 ---
 
 <header class="site-header">
@@ -60,7 +62,15 @@ const isCeritaPage = cleanPath.endsWith('/cerita') || cleanPath.includes('/cerit
             </a>
           </li>
           <li><a href={`${prefix}#kategori`} class="nav-link">9 Kategori</a></li>
-          <li><a href={`${prefix}#prinsip`} class="nav-link">Soal Catatan Ini</a></li>
+          <li>
+            <a
+              href={tentangHref}
+              class="nav-link"
+              aria-current={isTentangPage ? 'page' : undefined}
+            >
+              Tentang
+            </a>
+          </li>
         </ul>
       </nav>
 

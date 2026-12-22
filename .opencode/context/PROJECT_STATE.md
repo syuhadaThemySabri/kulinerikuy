@@ -20,8 +20,9 @@ Terakhir diperbarui: 2026-12-22
 - Sprint 3: selesai dan disetujui (`673c9d0`).
 - Sprint 4: selesai dan disetujui (`0edf7af`, plus perbaikan top bar 1 baris di Mode Siang/Malam pada `7cc814c`).
 - Sprint 5: selesai dan disetujui (`592a4c1`).
-- Sprint 6: selesai pada 2026-12-22 (komponen `VerdictStrip.astro` untuk rating pribadi `x/5` & keputusan dateng lagi `Ya/Tidak` sesuai `D-022`, 5 artikel cerita di `src/content/stories/` hasil format rapi dari `REVIEW_PANJANG.txt` yang tertaut ke `places`, halaman daftar `/kulinerikuy/cerita/` & detail `/kulinerikuy/cerita/[slug]/`, seksi pratinjau cerita di Beranda, serta pembaruan navigasi `Cerita` di header/footer).
-- Sprint 7: belum dimulai, menunggu persetujuan pemilik atas hasil Sprint 6.
+- Sprint 6: selesai dan disetujui (`db77240`).
+- Sprint 7: selesai pada 2026-12-22 (halaman informasi `/kulinerikuy/tentang/` lengkap dengan panduan status lokasi & penilaian pribadi, metadata SEO/Open Graph/Twitter Card & `theme-color` di `BaseLayout.astro`, `src/pages/sitemap.xml.ts`, `public/robots.txt`, `public/.nojekyll`, diagnosis kegagalan workflow Jekyll bawaan GitHub Pages, serta skrip audit otomatis `scripts/sprint7_audit.mjs`).
+- Sprint 8: siap dimulai setelah pemilik menyelesaikan pengisian data/tautan Google Maps dan keputusan peluncuran (nama publik, dll.).
 
 ## Struktur saat ini
 - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `.github/workflows/deploy.yml`.
@@ -31,16 +32,16 @@ Terakhir diperbarui: 2026-12-22
 - `src/content/stories/`: 5 artikel cerita panjang (`mie-123.md`, `bakmi-aseu.md`, `tsukamie-noodle-bar.md`, `mie-baso-pangsit-miskam.md`, `mie-baso-bintang-avon.md`) berstatus `published`.
 - `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`.
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.
-- `src/pages/`: `index.astro`, `direktori.astro`, `cerita/index.astro`, `cerita/[slug].astro` (5 rute statis), `kategori/[id].astro` (9 rute statis), `tempat/[slug].astro` (otomatis terbit untuk listing `published`), `komponen.astro` (`noindex`), `404.astro`.
-- `data/`: `inventory.json`, `inventory.csv`, `kuliner_bandung_maps_crosscheck.xlsx` (workbook cross-check & pengisian manual Google Maps berkapasitas 499 tempat + 299 baris cabang tambahan).
-- `data/source/`: `KULINERIKUY.txt` dan `REVIEW_PANJANG.txt`.
-- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`, `export_maps_workbook.py`.
+- `src/pages/`: `index.astro`, `direktori.astro`, `cerita/index.astro`, `cerita/[slug].astro` (5 rute statis), `kategori/[id].astro` (9 rute statis), `tempat/[slug].astro` (otomatis terbit untuk listing `published`), `tentang.astro`, `sitemap.xml.ts`, `komponen.astro` (`noindex`), `404.astro`.
+- `public/`: `favicon.svg`, `robots.txt`, `.nojekyll`.
+- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`, `export_maps_workbook.py`, `sprint7_audit.mjs`.
 - `docs/`: `PROJECT_PLAN.md`, `DESIGN.md`, `DATA_AUDIT.md`, `OPEN_QUESTIONS.md`.
 
 ## Fakta terverifikasi
 - `npm run verify:migration` -> OK.
-- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` pada 27 file Astro/TS; membangun 19 halaman statis (`/index.html`, `/direktori/index.html`, `/cerita/index.html`, 5 halaman `/cerita/<slug>/index.html`, 9 halaman `/kategori/<id>/index.html`, `/komponen/index.html`, `/404.html`, plus template `/tempat/[slug]/`).
-- Pemeriksaan HTML statis & pratinjau `astro preview` pada seluruh 19 rute lulus HTTP 200: 0 karakter em dash, 0 tautan rusak ke `/tempat/` sebelum `published`, `VerdictStrip` (`Ya` & `Tidak`) terverifikasi di `/komponen/`, judul unik, dan landmark semantik lengkap.
+- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` pada 30 file Astro/TS; membangun 20 halaman HTML + `/sitemap.xml`.
+- `npm run audit:site` -> `Audit Sprint 7 OK`: 20 halaman HTML valid, 467 tautan/aset internal utuh, 18 URL di `sitemap.xml`, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link.
+- Diagnosis GitHub Actions: workflow Astro `.github/workflows/deploy.yml` **berhasil** (`success`), sedangkan notifikasi gagal berasal dari workflow Jekyll bawaan (`pages build and deployment`) karena Settings > Pages > Source masih di mode *Deploy from a branch* bukan *GitHub Actions*.
 
 ## Isu dan pertanyaan terbuka
 - Lihat `docs/OPEN_QUESTIONS.md` bagian Masih terbuka (4 butir, tidak memblokir Sprint 4). Pengisian `mapsLinks` dapat ditahan sementara dan dicicil saat pemilik siap mempublikasikan listing (`D-021`).

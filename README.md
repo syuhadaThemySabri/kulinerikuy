@@ -44,6 +44,10 @@ Repositori proyek pribadi untuk membangun situs web direktori kuliner Bandung Ra
    ```bash
    npm run verify:migration
    ```
+7. Audit otomatis seluruh halaman hasil build, tautan internal, SEO, dan sitemap (Sprint 7):
+   ```bash
+   npm run audit:site
+   ```
 
 ## Deployment ke GitHub Pages (Gratis)
 
@@ -67,10 +71,10 @@ Seluruh dependensi bersifat gratis dan *open-source*:
 
 - `astro.config.mjs`: konfigurasi situs statis Astro dan `base: '/kulinerikuy'`.
 - `.github/workflows/deploy.yml`: pipeline build dan deploy otomatis ke GitHub Pages.
-- `public/`: aset statis publik (`favicon.svg`, folder `images/`).
+- `public/`: aset statis publik (`favicon.svg`, `robots.txt`, `.nojekyll`, folder `images/`).
 - `src/components/`: komponen sistem desain reusable (`SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`).
 - `src/layouts/`: kerangka dokumen HTML semantik (`BaseLayout.astro`).
-- `src/pages/`: halaman situs (`index.astro`, `direktori.astro`, `cerita/index.astro`, `cerita/[slug].astro`, `kategori/[id].astro` untuk 9 halaman kategori, `tempat/[slug].astro` untuk detail listing `published`, `komponen.astro` sebagai katalog komponen Sprint 3 berstatus `noindex`, dan `404.astro`).
+- `src/pages/`: halaman situs (`index.astro`, `direktori.astro`, `cerita/index.astro`, `cerita/[slug].astro`, `kategori/[id].astro` untuk 9 halaman kategori, `tempat/[slug].astro` untuk detail listing `published`, `tentang.astro`, `sitemap.xml.ts`, `komponen.astro` sebagai katalog komponen Sprint 3 berstatus `noindex`, dan `404.astro`).
 - `src/data/`: konfigurasi identitas situs (`site.ts`), 9 kategori utama (`categories.ts`), daftar tag (`tags.ts`), skema Zod (`schemas.ts`), dan pemeriksa integritas koleksi (`validatePlaces.ts`).
 - `src/content/`: koleksi konten Astro berisi 74 file listing hasil migrasi Sprint 2 di `places/` (seluruhnya berstatus `needs_review` sampai lokasi diverifikasi) serta 5 artikel cerita panjang di `stories/`.
 - `src/styles/`: token warna terang/gelap terverifikasi WCAG AA/AAA dan aturan CSS dasar (`global.css`).

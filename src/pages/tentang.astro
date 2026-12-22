@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TagBadge from '../components/TagBadge.astro';
+import { siteConfig, withBase } from '../data/site';
+
+const { regions, pendingRegionNote } = siteConfig;
+---
+
+<BaseLayout
+  title={`Tentang Catatan Ini | ${siteConfig.siteTitle}`}
+  description="Prinsip kurasi, cakupan wilayah Bandung Raya, cara membaca status lokasi, dan arti penilaian pribadi pada direktori kuliner ini."
+>
+  <article class="about-page container">
+    <header class="about-header">
+      <h1>Tentang Catatan Makan Ini</h1>
+      <p class="about-lead">
+        Situs ini bukan direktori bisnis umum, bukan tempat promo berbayar, dan bukan kumpulan tempat viral hasil copas. Semua tempat yang masuk ke sini murni pernah gue cobain sendiri di sekitar Bandung Raya.
+      </p>
+    </header>
+
+    <div class="about-grid">
+      <section class="about-card" aria-labelledby="judul-prinsip-kurasi">
+        <h2 id="judul-prinsip-kurasi">Prinsip Kurasi</h2>
+        <dl class="guide-list">
+          <div class="guide-item">
+            <dt>1. Harus pernah gue cobain langsung</dt>
+            <dd>
+              Entah makan di tempat (dine in) atau pesan antar (delivery). Tempat yang baru sekadar masuk wishlist tidak ditampilkan di direktori publik.
+            </dd>
+          </div>
+          <div class="guide-item">
+            <dt>2. Listing singkat tetap sah</dt>
+            <dd>
+              Ga semua tempat punya foto atau review panjang. Kadang cuma nama usaha sama patokan jalannya aja, dan itu sengaja dibiarkan jujur tanpa ditambah-tambahi cerita karangan.
+            </dd>
+          </div>
+          <div class="guide-item">
+            <dt>3. Tidak mengarang data</dt>
+            <dd>
+              Alamat, titik Google Maps, harga, atau jam buka tidak pernah ditebak. Sebelum suatu tempat dibuka ke halaman publik, link Google Maps-nya dicek manual dulu.
+            </dd>
+          </div>
+          <div class="guide-item">
+            <dt>4. Cakupan wilayah</dt>
+            <dd>
+              Fokus awal mencakup <strong>{regions.join(', ')}</strong>. {pendingRegionNote}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="about-card" aria-labelledby="judul-status-lokasi">
+        <h2 id="judul-status-lokasi">Cara Baca Status Lokasi & Penilaian</h2>
+        <dl class="guide-list">
+          <div class="guide-item">
+            <dt>
+              <TagBadge label="Titik lokasi udah dicek" variant="kemangi" />
+            </dt>
+            <dd>
+              Link Google Maps sudah diperiksa manual oleh gue. Tetap cek jam buka terbaru di Google Maps sebelum berangkat karena tanda ini bukan jaminan tempatnya lagi buka hari ini.
+            </dd>
+          </div>
+          <div class="guide-item">
+            <dt>
+              <TagBadge label="Sebagian info lokasi udah dicek" variant="kunyit" />
+            </dt>
+            <dd>
+              Sebagian patokan jalan atau cabang sudah dicek, tetapi detail lainnya masih dalam proses dilengkapi.
+            </dd>
+          </div>
+          <div class="guide-item">
+            <dt>
+              <TagBadge label="Patokan dari catatan awal (titik peta belum dicek)" variant="neutral" />
+            </dt>
+            <dd>
+              Baru berupa catatan jalan mentah dari daftar awal. Listing dengan status ini masih ditahan dan belum dibuka di direktori publik.
+            </dd>
+          </div>
+          <div class="guide-item">
+            <dt>Rating pribadi & Dateng lagi?</dt>
+            <dd>
+              Skor (1 sampai 5) dan jawaban <strong>Ya / Tidak</strong> soal layak didatangi lagi murni opini dan selera pribadi gue, bukan rating publik atau penilaian objektif mutlak.
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="about-actions">
+      <a href={withBase('direktori/')} class="btn btn-primary">Buka Direktori</a>
+      <a href={withBase('cerita/')} class="btn btn-secondary">Baca Cerita Panjang</a>
+      <a href={withBase()} class="btn btn-secondary">Balik ke Beranda</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .about-page {
+    padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
+    padding-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .about-header {
+    max-width: 46rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .about-lead {
+    font-size: clamp(1.04rem, 1rem + 0.25vw, 1.16rem);
+    color: var(--ink-secondary);
+    margin-bottom: 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-card {
+    padding: clamp(1.15rem, 2.5vw, 1.5rem);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 2px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+  }
+
+  .about-card h2 {
+    font-size: clamp(1.22rem, 1.12rem + 0.35vw, 1.42rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .guide-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .guide-item {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .guide-item:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .guide-item dt {
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 0.3rem;
+  }
+
+  .guide-item dd {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  @media (min-width: 56rem) {
+    .about-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

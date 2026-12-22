@@ -98,3 +98,13 @@ Aksi selesai:
 - Menjalankan `npm run verify:migration` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints` pada 27 file; 19 halaman statis), serta verifikasi HTML statis & probe `astro preview` (HTTP 200 pada seluruh 19 rute).
 - File `data/kuliner_bandung_maps_crosscheck.xlsx` tidak ditimpa karena sedang diisi pemilik proyek.
 Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 7 (poles pengalaman, SEO dasar, Open Graph, sitemap/robots.txt, audit aksesibilitas & performa).
+
+
+## 2026-12-22 (lanjutan 6): Diagnosis GitHub Pages & Sprint 7 (Halaman Tentang, SEO/OG, Sitemap, Audit menyeluruh)
+Aksi selesai:
+- Mendiagnosis penyebab notifikasi gagal di GitHub Mobile melalui GitHub Actions API: workflow Astro `.github/workflows/deploy.yml` berhasil penuh (`success`), sedangkan yang gagal adalah workflow Jekyll bawaan (`dynamic/pages/pages-build-deployment`) karena Settings > Pages > Source masih di mode `Deploy from a branch`. Menambahkan `public/.nojekyll` dan menyiapkan instruksi 1-klik pindah ke `GitHub Actions` di Settings > Pages.
+- Membangun halaman informasi `src/pages/tentang.astro` (`/kulinerikuy/tentang/`) yang menjelaskan prinsip kurasi, cakupan wilayah, cara membaca status lokasi (`verified` / `partially_verified` / `unverified`), dan arti penilaian pribadi (`Rating pribadi` & `Dateng lagi?`), lalu menautkannya di `SiteHeader.astro` (`Tentang`) dan `SiteFooter.astro`.
+- Melengkapi metadata SEO & sosial di `src/layouts/BaseLayout.astro` (`og:site_name`, `og:locale`, `og:type` dinamis termasuk `article` di cerita, Twitter Card, dan `theme-color` terang/gelap).
+- Menambahkan `src/pages/sitemap.xml.ts` (menghasilkan 18 URL publik tanpa `noindex`) dan `public/robots.txt`.
+- Membuat dan menjalankan skrip audit `scripts/sprint7_audit.mjs` (`npm run audit:site`) bersama `npm run verify:migration` dan `npm run build`: 0 error/warning pada 30 file, 20 halaman HTML valid, 467 tautan/aset internal utuh, 0 broken link, 0 em dash, dan HTTP 200 pada seluruh rute baru di `astro preview`.
+Sisa pekerjaan: menunggu pemilik mengganti Source GitHub Pages ke `GitHub Actions` dan mencicil pengisian `data/kuliner_bandung_maps_crosscheck.xlsx` untuk masuk ke tahap sinkronisasi data & peluncuran Sprint 8.
