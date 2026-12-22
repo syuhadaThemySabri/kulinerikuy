@@ -8,8 +8,11 @@ interface Props {
 const { isHome = false } = Astro.props;
 const homeHref = withBase();
 const prefix = isHome ? '' : homeHref;
+const direktoriHref = withBase('direktori/');
 const komponenHref = withBase('komponen/');
-const isKomponenPage = Astro.url.pathname.replace(/\/$/, '').endsWith('/komponen');
+const cleanPath = Astro.url.pathname.replace(/\/$/, '');
+const isDirektoriPage = cleanPath.endsWith('/direktori');
+const isKomponenPage = cleanPath.endsWith('/komponen');
 ---
 
 <header class="site-header">
@@ -38,8 +41,16 @@ const isKomponenPage = Astro.url.pathname.replace(/\/$/, '').endsWith('/komponen
 
       <nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama">
         <ul class="nav-list">
+          <li>
+            <a
+              href={direktoriHref}
+              class="nav-link"
+              aria-current={isDirektoriPage ? 'page' : undefined}
+            >
+              Direktori
+            </a>
+          </li>
           <li><a href={`${prefix}#kategori`} class="nav-link">9 Kategori</a></li>
-          <li><a href={`${prefix}#status`} class="nav-link">Info List</a></li>
           <li><a href={`${prefix}#prinsip`} class="nav-link">Soal Catatan Ini</a></li>
           <li>
             <a

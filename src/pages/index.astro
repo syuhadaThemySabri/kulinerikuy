@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryCard from '../components/CategoryCard.astro';
+import PlaceCard from '../components/PlaceCard.astro';
 import StateNotice from '../components/StateNotice.astro';
 import TagBadge from '../components/TagBadge.astro';
 import { categories } from '../data/categories';
@@ -11,13 +12,24 @@ import { assertValidPlacesCollection, getPublishedPlaces } from '../data/validat
 const allPlaces = await getCollection('places');
 assertValidPlacesCollection(allPlaces);
 
-const publishedPlaces = getPublishedPlaces(allPlaces);
+const publishedPlaces = getPublishedPlaces(allPlaces).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name, 'id')
+);
 const longReviewCount = allPlaces.filter((p) => p.data.longReviewStatus !== 'none').length;
+
+const featuredPool = publishedPlaces.filter((p) => p.data.featured);
+const spotlightPlaces = (featuredPool.length > 0 ? featuredPool : publishedPlaces).slice(0, 6);
 
 const countByCategory = new Map<string, number>();
 for (const place of allPlaces) {
   const prev = countByCategory.get(place.data.category) ?? 0;
   countByCategory.set(place.data.category, prev + 1);
+}
+
+const publishedByCategory = new Map<string, number>();
+for (const place of publishedPlaces) {
+  const prev = publishedByCategory.get(place.data.category) ?? 0;
+  publishedByCategory.set(place.data.category, prev + 1);
 }
 
 const { regions, pendingRegionNote } = siteConfig;
@@ -34,16 +46,48 @@ const { regions, pendingRegionNote } = siteConfig;
         <p class="intro-detail">
           Jujur aja, ga semua tempat di sini punya review panjang atau foto makanan. Kebanyakan cuma nama usahanya sama patokan jalannya di mana, tapi ga ada satu pun cerita atau alamat yang dikarang.
         </p>
+
+        <form
+          action={withBase('direktori/')}
+          method="get"
+          role="search"
+          aria-label="Cari tempat makan di direktori"
+          class="hero-search"
+        >
+          <div class="field-group hero-search-field">
+            <label for="home-search-q" class="field-label">
+              Cari langsung nama tempat, menu, atau jalan
+            </label>
+            <div class="hero-search-row">
+              <input
+                id="home-search-q"
+                name="q"
+                type="search"
+                class="field-control"
+                placeholder="Contoh: bakmi, batagor, Braga, Dipatiukur..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary hero-search-btn">
+                Cari di Direktori
+              </button>
+            </div>
+          </div>
+        </form>
+
         <div class="intro-actions">
-          <a href="#kategori" class="btn btn-primary">Liat 9 Kategori Makanan</a>
-          <a href={withBase('komponen/')} class="btn btn-secondary">Cek Contoh Kartu & Filter UI</a>
+          <a href={withBase('direktori/')} class="btn btn-secondary">
+            Buka Direktori Lengkap
+          </a>
+          <a href="#kategori" class="btn btn-secondary">
+            Liat 9 Kategori Makanan
+          </a>
         </div>
       </div>
 
       <aside id="status" class="status-sheet" aria-labelledby="judul-status">
         <h2 id="judul-status" class="status-heading">Kondisi Daftar Sekarang</h2>
         <p class="status-sub">
-          Seluruh data catatan awal sama komponen tampilan kartunya udah siap, tinggal nunggu pengecekan titik lokasi sebelum dibuka satu-satu.
+          Halaman direktori dan saringan kategori udah siap jalan. Tempat yang udah beres dicek titik Google Maps-nya bakal langsung muncul otomatis.
         </p>
 
         <dl class="status-list">
@@ -65,23 +109,78 @@ const { regions, pendingRegionNote } = siteConfig;
           </div>
         </dl>
 
-        <StateNotice variant="empty" title="Kenapa list tempatnya belum muncul?">
-          <p>
-            Ke-{allPlaces.length} tempat yang udah pernah gue makan ini lagi gue cek ulang link Google Maps-nya satu per satu, supaya lu ga nyasar ke titik peta hasil tebakan.
-          </p>
-        </StateNotice>
+        {publishedPlaces.length === 0 ? (
+          <StateNotice variant="empty" title="Kenapa list tempatnya belum muncul?">
+            <p>
+              Ke-{allPlaces.length} tempat yang udah pernah gue makan ini lagi gue cicil cek ulang link Google Maps-nya satu per satu, supaya lu ga nyasar ke titik peta hasil tebakan.
+            </p>
+          </StateNotice>
+        ) : (
+          <StateNotice
+            variant="empty"
+            title={`${publishedPlaces.length} tempat udah siap lu cek`}
+            actionLabel="Buka Semua di Direktori"
+            actionHref={withBase('direktori/')}
+          >
+            <p>
+              Sisanya masih gue cicil verifikasi titik Google Maps-nya sebelum dibuka ke publik.
+            </p>
+          </StateNotice>
+        )}
       </aside>
     </div>
 
     <hr class="menu-rule" />
   </section>
 
+  {spotlightPlaces.length > 0 && (
+    <section id="pilihan" class="spotlight-section container" aria-labelledby="judul-pilihan">
+      <div class="section-head">
+        <div>
+          <h2 id="judul-pilihan">Tempat yang Udah Siap Lu Datengin</h2>
+          <p class="section-desc">
+            Sebagian tempat dari daftar gue yang udah dicek titik Google Maps-nya dan resmi tayang di direktori.
+          </p>
+        </div>
+        <a href={withBase('direktori/')} class="btn btn-secondary">
+          Liat Semua ({publishedPlaces.length})
+        </a>
+      </div>
+
+      <ul class="spotlight-grid">
+        {spotlightPlaces.map((entry) => (
+          <li>
+            <PlaceCard
+              id={entry.data.id}
+              name={entry.data.name}
+              categoryId={entry.data.category}
+              foodTypes={entry.data.foodTypes}
+              tags={entry.data.tags}
+              area={entry.data.area}
+              addressText={entry.data.addressText}
+              locationNoteRaw={entry.data.locationNoteRaw}
+              locationStatus={entry.data.locationStatus}
+              hasMultipleBranches={entry.data.hasMultipleBranches}
+              mapsLinks={entry.data.mapsLinks}
+              personalNote={entry.data.personalNote}
+              hasStory={entry.data.longReviewStatus === 'published'}
+              photos={entry.data.photos}
+              headingLevel="h3"
+            />
+          </li>
+        ))}
+      </ul>
+
+      <hr class="menu-rule" />
+    </section>
+  )}
+
   <section id="kategori" class="categories-section container" aria-labelledby="judul-kategori">
     <div class="section-head">
       <div>
         <h2 id="judul-kategori">Sembilan Kategori Makanan & Minuman</h2>
         <p class="section-desc">
-          Daftar gue dibagi ke sembilan kelompok di bawah ini. Angka di tiap kartu nunjukin jumlah tempat di catatan gue yang lagi disiapin buat tayang.
+          Klik kategori di bawah buat langsung buka direktori dengan saringan kategori itu. Angka di tiap kartu nunjukin jumlah tempat yang ada di catatan gue.
         </p>
       </div>
       <TagBadge label={`${allPlaces.length} tempat tercatat`} variant="kemangi" />
@@ -90,9 +189,19 @@ const { regions, pendingRegionNote } = siteConfig;
     <ol class="category-grid">
       {categories.map((cat) => {
         const recorded = countByCategory.get(cat.id) ?? 0;
+        const publishedCount = publishedByCategory.get(cat.id) ?? 0;
+        const countLabel =
+          publishedPlaces.length > 0
+            ? `${publishedCount} tayang dari ${recorded} catatan`
+            : `${recorded} tempat di catatan`;
+
         return (
           <li>
-            <CategoryCard category={cat} countText={`${recorded} tempat di catatan`} />
+            <CategoryCard
+              category={cat}
+              countText={countLabel}
+              href={withBase(`direktori/?kategori=${cat.id}`)}
+            />
           </li>
         );
       })}
@@ -162,11 +271,29 @@ const { regions, pendingRegionNote } = siteConfig;
     color: var(--ink-secondary);
   }
 
+  .hero-search {
+    margin-top: 1.35rem;
+    padding: 1rem 1.1rem;
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--border-interactive);
+    border-radius: var(--radius-card);
+  }
+
+  .hero-search-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .hero-search-btn {
+    white-space: nowrap;
+  }
+
   .intro-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1.5rem;
+    margin-top: 1rem;
   }
 
   .status-sheet {
@@ -227,6 +354,7 @@ const { regions, pendingRegionNote } = siteConfig;
     margin-bottom: 0;
   }
 
+  .spotlight-grid,
   .category-grid {
     list-style: none;
     margin: 0;
@@ -279,7 +407,19 @@ const { regions, pendingRegionNote } = siteConfig;
     max-width: 62ch;
   }
 
+  @media (min-width: 34rem) {
+    .hero-search-row {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .hero-search-row .field-control {
+      flex: 1;
+    }
+  }
+
   @media (min-width: 40rem) {
+    .spotlight-grid,
     .category-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -290,6 +430,7 @@ const { regions, pendingRegionNote } = siteConfig;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     }
 
+    .spotlight-grid,
     .category-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

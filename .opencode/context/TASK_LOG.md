@@ -63,3 +63,15 @@ Aksi selesai:
 - Menjalankan `npm run verify:migration` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints` pada 21 file), serta verifikasi klik penuh di peramban (`1280x800`, `768x900`, `375x812`, tema terang/gelap, fokus keyboard, pencarian/filter/reset).
 - Memperbarui dokumentasi dan `.opencode/context/`, melakukan commit, dan push ke `origin/main`.
 Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 4 (homepage lengkap dan halaman direktori semua listing `published`).
+
+
+## 2026-12-22 (lanjutan 3): Workbook Excel Maps & Sprint 4 (Homepage penuh dan Direktori utama)
+Aksi selesai:
+- Membuat generator `scripts/export_maps_workbook.py` (tanpa dependensi eksternal) dan menghasilkan `data/kuliner_bandung_maps_crosscheck.xlsx` (3 sheet: `Daftar Tempat` 74 entri + slot siap isi hingga baris 500, `Cabang Tambahan` 7 starter multi-cabang + slot hingga baris 300, serta `Ringkasan & Panduan` dengan dasbor rumus otomatis dan tabel referensi dropdown).
+- Memperluas `src/components/SearchFilterBar.astro` untuk mendukung pembacaan & sinkronisasi URL query (`?q=...`, `?kategori=...`, `?area=...`) lewat `syncUrl`, custom event `bfg:filter-change`, dan penanganan state saat 0 listing `published`.
+- Membangun halaman Direktori utama `src/pages/direktori.astro` (`/kulinerikuy/direktori/`) yang hanya merender listing `published` & `visited: true`, filter kategori, filter area populer dinamis (hanya muncul saat data `area` terverifikasi tersedia), tombol reset, dan empty state jujur ketika belum ada listing `published`.
+- Menyempurnakan Homepage `src/pages/index.astro` dengan kolom pencarian langsung ke `/direktori/?q=...`, 9 kartu kategori tertaut ke `/direktori/?kategori=...`, serta blok tempat pilihan yang otomatis tampil hanya jika sudah ada listing `published`.
+- Menambahkan tautan navigasi `Direktori` di `SiteHeader.astro`, `SiteFooter.astro`, dan `404.astro`.
+- Menjalankan `npm run verify:migration` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints` pada 22 file), pemeriksaan HTML statis (0 em dash, 0 kebocoran `needs_review`, landmark & label lengkap), dan probe `astro preview` (HTTP 200 pada seluruh rute).
+- Memperbarui `README.md` dan `.opencode/context/`, lalu commit serta push ke `origin/main`.
+Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 5 (halaman detail `/tempat/[slug]/`, lokasi terverifikasi vs belum terverifikasi, multi-cabang, dan halaman kategori `/kategori/[id]/`).

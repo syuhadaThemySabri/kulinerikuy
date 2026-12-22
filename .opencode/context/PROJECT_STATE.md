@@ -17,8 +17,9 @@ Terakhir diperbarui: 2026-12-22
 - Sprint 0: selesai dan disetujui (`8b4ddde`).
 - Sprint 1: selesai dan tampilan disetujui (`40a7441`).
 - Sprint 2: selesai dan gaya bahasa baru disetujui (`eecfeb1`).
-- Sprint 3: selesai pada 2026-12-22 (sistem desain token spacing/form di `global.css`, komponen reusable `TagBadge`, `LocationMeta`, `PlaceCard` tanpa ketergantungan foto, `CategoryCard`, `SearchFilterBar`, `StateNotice`, serta katalog uji komponen di `/kulinerikuy/komponen/`).
-- Sprint 4: belum dimulai, menunggu persetujuan pemilik atas hasil Sprint 3.
+- Sprint 3: selesai dan disetujui (`673c9d0`).
+- Sprint 4: selesai pada 2026-12-22 (Homepage penuh dengan pencarian langsung, 9 kartu kategori tertaut ke direktori, blok tempat pilihan untuk listing `published`, halaman Direktori `/kulinerikuy/direktori/` dengan pencarian + filter kategori/area + sinkronisasi URL query + reset + empty state jujur, serta workbook Excel `data/kuliner_bandung_maps_crosscheck.xlsx` untuk cicil pengisian tautan Google Maps).
+- Sprint 5: belum dimulai, menunggu persetujuan pemilik atas hasil Sprint 4.
 
 ## Struktur saat ini
 - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `.github/workflows/deploy.yml`.
@@ -27,15 +28,16 @@ Terakhir diperbarui: 2026-12-22
 - `src/content/places/`: 74 file Markdown hasil migrasi (`<id>.md`), seluruhnya `visited: true`, `locationStatus: unverified`, `contentStatus: needs_review`, `mapsLinks: []`.
 - `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`.
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.
-- `src/pages/`: `index.astro`, `komponen.astro` (`noindex`), `404.astro`.
+- `src/pages/`: `index.astro`, `direktori.astro`, `komponen.astro` (`noindex`), `404.astro`.
+- `data/`: `inventory.json`, `inventory.csv`, `kuliner_bandung_maps_crosscheck.xlsx` (workbook cross-check & pengisian manual Google Maps berkapasitas 499 tempat + 299 baris cabang tambahan).
 - `data/source/`: `KULINERIKUY.txt` dan `REVIEW_PANJANG.txt`.
-- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`.
+- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`, `export_maps_workbook.py`.
 - `docs/`: `PROJECT_PLAN.md`, `DESIGN.md`, `DATA_AUDIT.md`, `OPEN_QUESTIONS.md`.
 
 ## Fakta terverifikasi
 - `npm run verify:migration` -> OK.
-- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` pada 21 file Astro/TS; membangun `/index.html`, `/komponen/index.html`, dan `/404.html`.
-- Uji klik dan responsivitas di peramban (`1280x800`, `768x900`, `375x812`) pada `/kulinerikuy/` dan `/kulinerikuy/komponen/` lulus: pencarian kata kunci (termasuk tag karakter seperti `"gang"` dan menu `"sambal mangga"`), filter kategori, filter area, tombol reset, empty state filter, kartu multi-cabang tanpa foto, pengalih Mode Siang/Malam, fokus keyboard, sasaran sentuh >= 44px, 0 overflow horizontal, dan 0 error konsol.
+- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` pada 22 file Astro/TS; membangun `/index.html`, `/direktori/index.html`, `/komponen/index.html`, dan `/404.html`.
+- Pemeriksaan HTML statis & pratinjau server (`astro preview` HTTP 200 di `/kulinerikuy/`, `/kulinerikuy/direktori/`, `/kulinerikuy/direktori/?kategori=mie-miean`, `/kulinerikuy/komponen/`, `/kulinerikuy/404.html`) lulus: 0 karakter em dash, 0 kebocoran listing `needs_review`, 9 tautan kategori ke `/direktori/?kategori=...`, seluruh kontrol form memiliki `<label>`, landmark semantik lengkap, dan judul halaman unik.
 
 ## Isu dan pertanyaan terbuka
 - Lihat `docs/OPEN_QUESTIONS.md` bagian Masih terbuka (4 butir, tidak memblokir Sprint 4). Pengisian `mapsLinks` dapat ditahan sementara dan dicicil saat pemilik siap mempublikasikan listing (`D-021`).

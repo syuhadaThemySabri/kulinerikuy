@@ -1,0 +1,227 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceCard from '../components/PlaceCard.astro';
+import SearchFilterBar from '../components/SearchFilterBar.astro';
+import StateNotice from '../components/StateNotice.astro';
+import TagBadge from '../components/TagBadge.astro';
+import { categories } from '../data/categories';
+import { siteConfig, withBase } from '../data/site';
+import { assertValidPlacesCollection, getPublishedPlaces } from '../data/validatePlaces';
+
+const allPlaces = await getCollection('places');
+assertValidPlacesCollection(allPlaces);
+
+const publishedPlaces = getPublishedPlaces(allPlaces).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name, 'id')
+);
+
+const verifiedAreas = Array.from(
+  new Set(publishedPlaces.flatMap((entry) => entry.data.area))
+).sort((a, b) => a.localeCompare(b, 'id'));
+
+const categoryLabels = Object.fromEntries(categories.map((cat) => [cat.id, cat.name]));
+---
+
+<BaseLayout
+  title={`Direktori Tempat Makan | ${siteConfig.siteTitle}`}
+  description="Daftar lengkap tempat makan, jajanan, dan kopi di Bandung Raya yang udah pernah gue cobain dan udah diverifikasi titik Google Maps-nya."
+>
+  <section class="directory-header container">
+    <div class="directory-head-row">
+      <div class="directory-head-copy">
+        <h1>Direktori Tempat Makan Bandung Raya</h1>
+        <p class="directory-lead">
+          Semua tempat yang muncul di sini beneran udah pernah gue cobain sendiri dan link Google Maps-nya udah gue cek manual. Lu bisa cari berdasarkan nama tempat, menu, atau patokan jalan, terus saring per kategori.
+        </p>
+      </div>
+
+      <div class="directory-badges" aria-label="Ringkasan direktori">
+        <TagBadge label={`${publishedPlaces.length} tempat tayang`} variant="kemangi" />
+        <TagBadge label={`${categories.length} kategori`} variant="neutral" />
+        {verifiedAreas.length > 0 && (
+          <TagBadge label={`${verifiedAreas.length} area populer`} variant="kunyit" />
+        )}
+      </div>
+    </div>
+
+    <div class="directory-controls">
+      <SearchFilterBar
+        formId="direktori-filter"
+        targetSelector="[data-places-list]"
+        emptyStateId="direktori-filter-empty"
+        areas={verifiedAreas}
+        totalCount={publishedPlaces.length}
+        syncUrl={true}
+      />
+    </div>
+  </section>
+
+  <section class="directory-results container" aria-label="Daftar tempat makan">
+    {publishedPlaces.length > 0 ? (
+      <>
+        <ul class="places-grid" data-places-list>
+          {publishedPlaces.map((entry) => (
+            <li>
+              <PlaceCard
+                id={entry.data.id}
+                name={entry.data.name}
+                categoryId={entry.data.category}
+                foodTypes={entry.data.foodTypes}
+                tags={entry.data.tags}
+                area={entry.data.area}
+                addressText={entry.data.addressText}
+                locationNoteRaw={entry.data.locationNoteRaw}
+                locationStatus={entry.data.locationStatus}
+                hasMultipleBranches={entry.data.hasMultipleBranches}
+                mapsLinks={entry.data.mapsLinks}
+                personalNote={entry.data.personalNote}
+                hasStory={entry.data.longReviewStatus === 'published'}
+                photos={entry.data.photos}
+                headingLevel="h2"
+              />
+            </li>
+          ))}
+        </ul>
+
+        <StateNotice
+          id="direktori-filter-empty"
+          variant="empty"
+          title="Ga ada tempat yang cocok sama pencarian ini"
+          hidden={true}
+        >
+          <p>
+            Coba ganti kata kuncinya, atau pindahin pilihan kategori sama area ke "Semua" biar daftar tempat yang udah tayang muncul lagi.
+          </p>
+          <button
+            slot="action"
+            type="button"
+            class="btn btn-primary"
+            data-trigger-filter-reset
+          >
+            Reset Pencarian & Filter
+          </button>
+        </StateNotice>
+      </>
+    ) : (
+      <StateNotice
+        id="direktori-unpublished-notice"
+        variant="empty"
+        title="Daftar publik lagi dalam tahap cek Google Maps"
+        actionLabel="Balik ke Halaman Depan"
+        actionHref={withBase()}
+      >
+        <p data-empty-context>
+          Saat ini udah ada {allPlaces.length} tempat di catatan makan gue yang dibagi ke {categories.length} kategori, tapi semuanya masih gue tahan dulu sambil nyicil pengecekan link Google Maps satu per satu biar lu ga nyasar.
+        </p>
+        <p>
+          Begitu satu tempat selesai dicek dan statusnya dibuka, kartunya bakal langsung muncul otomatis di halaman ini.
+        </p>
+        <button
+          slot="action"
+          type="button"
+          class="btn btn-secondary"
+          data-reset-for="direktori-filter"
+          data-empty-reset-btn
+          hidden
+        >
+          Reset Saringan
+        </button>
+        <a slot="action" href={withBase('komponen/')} class="btn btn-secondary">
+          Liat Contoh Tampilan Kartu
+        </a>
+      </StateNotice>
+    )}
+  </section>
+</BaseLayout>
+
+<script define:vars={{ categoryLabels, totalRecorded: allPlaces.length, totalCategories: categories.length }}>
+  const filterForm = document.getElementById('direktori-filter');
+  const emptyContext = document.querySelector('[data-empty-context]');
+  const emptyResetBtn = document.querySelector('[data-empty-reset-btn]');
+
+  if (filterForm && emptyContext) {
+    filterForm.addEventListener('bfg:filter-change', (event) => {
+      const detail = event.detail;
+      if (!detail || detail.total > 0) return;
+
+      const parts = [];
+      if (detail.q) parts.push(`kata kunci "${detail.q}"`);
+      if (detail.cat) parts.push(`kategori ${categoryLabels[detail.cat] ?? detail.cat}`);
+      if (detail.area) parts.push(`area ${detail.area}`);
+
+      if (parts.length > 0) {
+        emptyContext.textContent = `Saringan buat ${parts.join(' dan ')} udah kebaca, tapi sekarang belum ada tempat yang dibuka ke publik. Semua ${totalRecorded} tempat di catatan gue masih lagi dicek ulang link Google Maps-nya satu per satu.`;
+        if (emptyResetBtn instanceof HTMLElement) {
+          emptyResetBtn.hidden = false;
+        }
+      } else {
+        emptyContext.textContent = `Saat ini udah ada ${totalRecorded} tempat di catatan makan gue yang dibagi ke ${totalCategories} kategori, tapi semuanya masih gue tahan dulu sambil nyicil pengecekan link Google Maps satu per satu biar lu ga nyasar.`;
+        if (emptyResetBtn instanceof HTMLElement) {
+          emptyResetBtn.hidden = true;
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  .directory-header {
+    padding-top: clamp(1.75rem, 4.5vw, 3.25rem);
+    padding-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .directory-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .directory-head-copy {
+    max-width: 44rem;
+  }
+
+  .directory-lead {
+    color: var(--ink-secondary);
+    margin-bottom: 0;
+  }
+
+  .directory-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .directory-controls {
+    margin-top: 0.5rem;
+  }
+
+  .directory-results {
+    padding-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .places-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 40rem) {
+    .places-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .places-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -10,12 +10,15 @@ import { siteConfig, withBase } from '../data/site';
     <StateNotice
       variant="error"
       title="Alamat halaman ini kosong atau udah pindah"
-      actionLabel="Balik ke Halaman Depan"
-      actionHref={withBase()}
+      actionLabel="Buka Direktori"
+      actionHref={withBase('direktori/')}
     >
       <p>
-        Kayanya link yang lu buka salah ketik atau halamannya emang belum dibuat. Balik ke halaman depan aja buat liat daftar kategori makanannya.
+        Kayanya link yang lu buka salah ketik atau halamannya emang belum dibuat. Lu bisa langsung buka direktori atau balik ke halaman depan buat liat daftar kategori makanannya.
       </p>
+      <a slot="action" href={withBase()} class="btn btn-secondary">
+        Balik ke Halaman Depan
+      </a>
     </StateNotice>
   </section>
 </BaseLayout>
