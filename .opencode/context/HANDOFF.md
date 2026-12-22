@@ -1,35 +1,31 @@
 # HANDOFF
 
 ## 1. Project Context
-Direktori kuliner personal Bandung Raya. Astro + GitHub Pages, statis, gratis, mobile-first. Root `D:\Project\Kuliner`. Rencana di `docs/PROJECT_PLAN.md` (termasuk addendum 2026-12-18).
+Direktori kuliner personal Bandung Raya. Astro 5 + GitHub Pages (`base: '/kulinerikuy'`), statis, gratis, mobile-first, ramah lintas usia. Root `D:\Project\Kuliner`. Rencana di `docs/PROJECT_PLAN.md`, arah desain di `docs/DESIGN.md`.
 
 ## 2. Current Status
-Sprint 0 selesai sepenuhnya (74 entri terverifikasi, semua keputusan awal tercatat, di-commit dan di-push ke `origin/main`). Sprint 1 belum dimulai, menunggu persetujuan pemilik proyek untuk lanjut.
+Sprint 0 dan Sprint 1 selesai. Seluruh perubahan Sprint 1 (termasuk perbaikan typo addendum, keputusan D-017 & D-018, `docs/DESIGN.md`, fondasi Astro, workflow GitHub Actions, dan pembaruan `README.md`) sudah tervalidasi build + peramban dan di-push ke `origin/main`.
 
 ## 3. Verified Findings
-- `data/inventory.json` dan `data/inventory.csv`: 74 entri (72 dari `data/source/KULINERIKUY.txt` + 2 tambahan pemilik: Bakmi Aseu, Mie Baso Pangsit Miskam). Verifikasi: `python scripts/sprint0_verify_inventory.py` (OK).
-- Semua 5 tempat berulasan panjang tercatat sebagai `longReview: text_pending`.
-- 70 entri memiliki usulan `proposedArea` untuk dikoreksi pemilik; 4 entri belum punya area usulan (2 bolen + 2 tambahan).
-- `mapsUrl` disiapkan kosong untuk diisi sendiri oleh pemilik proyek; skema Sprint 2 perlu mendukung multi-cabang/banyak tautan peta (D-014).
-- Keputusan lengkap: `.opencode/context/DECISIONS.md` D-001 sampai D-016.
+- `npm run verify:inventory` -> OK (74 entri; `bolen-lilit-yogya` dan `bolen-kartika-sari` terverifikasi terpisah sebagai 2 entitas berbeda sesuai D-017).
+- `npm run build` (`astro check && astro build`) -> 0 errors, 0 warnings, 0 hints; menghasilkan `dist/index.html` dan `dist/404.html` dengan seluruh path aset `/kulinerikuy/` valid.
+- Uji klik dan responsivitas di peramban (`1280x800`, `768x900`, `375x812`) lulus: navigasi desktop & mobile (`Escape` menutup menu), pengalih tema terang/gelap, skip link & fokus keyboard, sasaran sentuh >= 44px, 0 overflow horizontal, dan 0 error konsol.
+- Seluruh pasangan warna di `docs/DESIGN.md` dan `src/styles/global.css` lulus `contrast-check.py` (teks utama >14:1 AAA, teks sekunder >7.4:1 AAA, tombol terakota >=5.61:1 AA, batas kontrol interaktif >=4.33:1).
 
 ## 4. Work in Progress
-Tidak ada. Sprint 0 tuntas.
+Tidak ada. Sprint 1 tuntas.
 
 ## 5. Pending Work
-- HIGH: persetujuan pemilik untuk memulai Sprint 1 (fondasi Astro + GitHub Pages).
-- MEDIUM: Sprint 1: periksa dokumentasi deploy Astro ke GitHub Pages terbaru, ajukan ringkasan rencana perubahan sebelum membuat scaffold, siapkan Astro, GitHub Actions, base path `/kulinerikuy/`, dan perbarui `README.md`.
-- MEDIUM: Sprint 2: rancang skema konten dengan dukungan multi-cabang `mapsUrl` (D-014), migrasi 74 entri, dan validasi build.
-- MEDIUM: sebelum Sprint 3, sepakati arah desain dan 3 dial di `docs/DESIGN.md` bersama pemilik proyek.
-- LOW (dipasok pemilik bertahap): ejaan/lokasi 2 entri tambahan, koreksi `proposedArea`, pengisian `mapsUrl`, teks 5 ulasan panjang, catatan personal, nama asli Lomie Telkom, nama publik, keputusan Sumedang.
+- HIGH: persetujuan pemilik atas hasil Sprint 1 dan `docs/DESIGN.md` untuk lanjut ke Sprint 2.
+- HIGH (di sisi GitHub pemilik): pastikan **Settings > Pages > Build and deployment > Source** di repositori GitHub dipilih ke **GitHub Actions** agar workflow `.github/workflows/deploy.yml` dapat mempublikasikan build ke URL Pages.
+- MEDIUM (Sprint 2): finalisasi skema koleksi konten Astro (`src/content.config.ts`) dengan dukungan multi-cabang `mapsUrl` (D-014) dan pemisahan tegas dua entitas Bolen (D-017), migrasi 74 entri dari `data/inventory.json` dengan status `needs_review` / `unverified`, dan validasi skema saat build.
+- LOW (dipasok pemilik bertahap): detail lokasi/ejaan `Bakmi Aseu` & `Mie Baso Pangsit Miskam`, koreksi `proposedArea`, pengisian `mapsUrl`, teks 5 ulasan panjang, catatan personal, nama asli `Lomie Telkom`, nama publik, keputusan Sumedang.
 
-## 6. Constraints dan asumsi
+## 6. Constraints dan Asumsi
 - Jangan mengarang alamat, koordinat, jam buka, harga, rating, foto, ulasan, wilayah, atau tautan peta.
-- Jangan push atau deploy tanpa izin pemilik proyek.
-- Antislop mode DURING aktif: tanpa karakter em dash, tanpa CTA generik, wajib `docs/DESIGN.md` + Design Read sebelum UI, Delivery Gate mulai Sprint 3.
-- Listing tanpa `mapsUrl` terverifikasi tidak boleh `published` (D-009).
-- Filter lokasi hanya area populer, tanpa tanggal kunjungan (D-010, D-011).
-- Jangan simpan kredensial di file konteks.
+- Hanya listing `published` dengan `visited: true` dan `mapsUrl` terverifikasi yang boleh tampil di direktori publik (D-008, D-009).
+- Pemilik menginstruksikan untuk selalu push setiap perubahan ke GitHub (`origin/main`).
+- Antislop mode `DURING` aktif: tanpa karakter em dash, wajib mengacu ke `docs/DESIGN.md` (`ENERGY 2 / RHYTHM 2 / MOTION 1`), dan wajib menjalankan Delivery Gate pada setiap deliverable UI.
 
 ## 7. Next Action
-Setelah pemilik proyek menyetujui untuk memulai Sprint 1, baca persyaratan terbaru deploy Astro ke GitHub Pages (project site dengan base path `/kulinerikuy`), lalu kirimkan ringkasan pendek rencana perubahan sebelum membuat struktur proyek Astro.
+Tunggu konfirmasi pemilik proyek untuk memulai Sprint 2 (skema data Astro Content Layer dengan dukungan multi-cabang `mapsUrl` dan migrasi 74 entri inventaris).

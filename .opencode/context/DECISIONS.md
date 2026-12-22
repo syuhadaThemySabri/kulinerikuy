@@ -51,3 +51,9 @@ Keputusan: 70 entri diberi usulan `proposedArea` berdasarkan nama jalan/penanda 
 
 ## D-016 (2026-12-18): Taiyaki/Bungeoppang tanpa nama dagang
 Keputusan: listing tetap memakai nama produk (`Taiyaki/Bungeoppang`) karena tempat berjualan di Jl. Lengkong Kecil tersebut tidak memiliki nama dagang. Status: final.
+
+## D-017 (2026-12-22): Bolen Lilit Yogya dan Bolen Kartika Sari tetap dua entitas terpisah
+Keputusan: `bolen-lilit-yogya` dan `bolen-kartika-sari` adalah dua entitas usaha yang berbeda dan wajib dipertahankan sebagai dua listing terpisah di kategori `roti-kue-pastry` (tidak boleh digabung meskipun keduanya sama-sama produk bolen multi-cabang). Terverifikasi terpisah di `data/inventory.json` dan `data/inventory.csv`. Status: final.
+
+## D-018 (2026-12-22): Arah desain, aksesibilitas lintas usia, dan mode antislop DURING
+Keputusan: pemilik menetapkan karakter visual `minimalis, homey, open-minded, cheerful, trustworthy, culinary, appetizing` dengan keterbacaan tinggi dan kemudahan pemakaian untuk semua kalangan dan kelompok usia. Mode `antislop` ditetapkan `DURING` dan dituangkan ke `docs/DESIGN.md` dengan palet hangat terverifikasi WCAG AA/AAA (termasuk dukungan tema terang dan gelap) serta tiga dial `ENERGY 2 / RHYTHM 2 / MOTION 1`. Status: aktif, dapat dikalibrasi ulang pemilik sebelum Sprint 3.

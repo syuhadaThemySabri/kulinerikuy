@@ -1,0 +1,262 @@
+---
+import { siteConfig, withBase } from '../data/site';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+const homeHref = withBase();
+const prefix = isHome ? '' : homeHref;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-block">
+      <a href={homeHref} class="brand-link">
+        <span class="brand-title">{siteConfig.siteTitle}</span>
+      </a>
+      {siteConfig.isTemporaryTitle && (
+        <span class="tag tag-kunyit" title="Nama publik final akan ditetapkan sebelum peluncuran">
+          Nama sementara
+        </span>
+      )}
+    </div>
+
+    <div class="header-controls">
+      <button
+        type="button"
+        class="btn btn-secondary nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href={`${prefix}#kategori`} class="nav-link">9 Kategori</a></li>
+          <li><a href={`${prefix}#status`} class="nav-link">Status Data</a></li>
+          <li><a href={`${prefix}#prinsip`} class="nav-link">Prinsip Kurasi</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="btn btn-secondary theme-toggle"
+        id="theme-toggle"
+        aria-pressed="false"
+        aria-label="Ganti ke mode malam"
+      >
+        <svg
+          class="theme-glyph"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+        </svg>
+        <span class="theme-label" id="theme-label">Mode Malam</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const themeBtn = document.getElementById('theme-toggle');
+  const themeLabel = document.getElementById('theme-label');
+  const navToggle = document.getElementById('nav-toggle');
+  const primaryNav = document.getElementById('primary-nav');
+
+  function syncThemeControl() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(isDark));
+      themeBtn.setAttribute(
+        'aria-label',
+        isDark ? 'Ganti ke mode siang' : 'Ganti ke mode malam'
+      );
+    }
+    if (themeLabel) {
+      themeLabel.textContent = isDark ? 'Mode Siang' : 'Mode Malam';
+    }
+  }
+
+  syncThemeControl();
+
+  themeBtn?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('bfg-theme', next);
+    } catch {
+      // Abaikan bila penyimpanan browser dibatasi mode privat.
+    }
+    syncThemeControl();
+  });
+
+  function closeMobileMenu(returnFocus = false) {
+    if (!navToggle || !primaryNav) return;
+    navToggle.setAttribute('aria-expanded', 'false');
+    primaryNav.classList.remove('is-open');
+    if (returnFocus) navToggle.focus();
+  }
+
+  navToggle?.addEventListener('click', () => {
+    if (!primaryNav) return;
+    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+    primaryNav.classList.toggle('is-open', !expanded);
+  });
+
+  primaryNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => closeMobileMenu(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && primaryNav?.classList.contains('is-open')) {
+      closeMobileMenu(true);
+    }
+  });
+</script>
+
+<style>
+  .site-header {
+    background-color: var(--bg-surface);
+    border-bottom: 1.5px solid var(--border-subtle);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-block: 0.85rem;
+  }
+
+  .brand-block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-primary);
+    text-decoration: none;
+  }
+
+  .brand-link:hover .brand-title {
+    color: var(--brand-terracotta);
+  }
+
+  .brand-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .primary-nav {
+    display: block;
+    width: 100%;
+    order: 3;
+    padding-top: 0.5rem;
+  }
+
+  :global(html.js) .nav-toggle {
+    display: inline-flex;
+  }
+
+  :global(html.js) .primary-nav {
+    display: none;
+  }
+
+  :global(html.js) .primary-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-control);
+    color: var(--ink-primary);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+
+  .nav-link:hover {
+    background-color: var(--bg-card);
+    border-color: var(--border-interactive);
+  }
+
+  .nav-link:active {
+    transform: translateY(1px);
+  }
+
+  .theme-glyph {
+    flex-shrink: 0;
+    color: var(--brand-terracotta);
+  }
+
+  @media (min-width: 48rem) {
+    .nav-toggle,
+    :global(html.js) .nav-toggle {
+      display: none;
+    }
+
+    .primary-nav,
+    :global(html.js) .primary-nav {
+      display: block;
+      width: auto;
+      order: 0;
+      padding-top: 0;
+    }
+
+    .nav-list {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      width: auto;
+    }
+  }
+</style>

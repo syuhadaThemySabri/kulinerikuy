@@ -1147,8 +1147,7 @@ keterbacaan → estetika → fitur tambahan.
 
 Bagian ini ditambahkan setelah jawaban pemilik proyek pada Sprint 0. Isi di atas tidak diubah.
 
-- Setiap listing publik wajib memiliki tautan Google Maps yang sudah diperiksa. Ini menggantikan status opsional untuk mapsUrl di bagian 5.1. Listing tanpa tautan terverifikasi tetap 
-eeds_review.
+- Setiap listing publik wajib memiliki tautan Google Maps yang sudah diperiksa. Ini menggantikan status opsional untuk `mapsUrl` di bagian 5.1. Listing tanpa tautan terverifikasi tetap `needs_review`.
 - Navigasi lokasi memakai area populer saja. Filter kecamatan tidak dibuat.
 - Tanggal kunjungan tidak ditampilkan untuk sekarang.
 - Catatan personal direncanakan untuk semua listing, tetapi ditulis setelah kunjungan ulang.

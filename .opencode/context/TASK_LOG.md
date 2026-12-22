@@ -28,3 +28,18 @@ Aksi selesai:
 - Memperbarui `docs/DATA_AUDIT.md`, `docs/OPEN_QUESTIONS.md`, dan `.opencode/context/` (DECISIONS D-013 s.d. D-016, PROJECT_STATE, TASK_LOG, HANDOFF).
 - Siap commit lokal dan push ke `origin/main` sesuai izin pemilik.
 Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 1.
+
+## 2026-12-18 (penutup Sprint 0): Persetujuan Sprint 0 dan jeda sebelum Sprint 1
+Aksi selesai:
+- Mencatat persetujuan resmi Sprint 0 dan status jeda sebelum Sprint 1 di `PROJECT_STATE.md` dan `HANDOFF.md`.
+- Belum melakukan commit baru untuk catatan jeda ini dan belum memulai Sprint 1.
+
+## 2026-12-22: Sprint 1, arah desain awal, perbaikan typo addendum, dan push ke GitHub
+Aksi selesai:
+- Merapikan typo pemotongan baris `` `needs_review` `` pada addendum `docs/PROJECT_PLAN.md`.
+- Memverifikasi dan mengunci keputusan D-017 di `DECISIONS.md` serta `docs/OPEN_QUESTIONS.md` bahwa `bolen-lilit-yogya` dan `bolen-kartika-sari` tetap menjadi dua listing entitas berbeda di kategori `roti-kue-pastry`.
+- Menyusun `docs/DESIGN.md` (D-018) sesuai arahan pemilik (`minimalis, homey, open-minded, cheerful, trustworthy, culinary, appetizing`, ramah semua usia) beserta verifikasi rasio kontras WCAG AA/AAA memakai `contrast-check.py` untuk tema terang dan gelap serta penetapan dial `ENERGY 2 / RHYTHM 2 / MOTION 1`.
+- Membangun fondasi Astro (`package.json`, `package-lock.json`, `astro.config.mjs` dengan `base: '/kulinerikuy'`, `tsconfig.json`, `src/content.config.ts`, `src/data/`, `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `src/components/`, `src/pages/index.astro`, `src/pages/404.astro`, `public/favicon.svg`), workflow `.github/workflows/deploy.yml` (`withastro/action@v6` + `actions/deploy-pages@v4`), dan memperbarui `README.md`.
+- Menjalankan `npm run verify:inventory` (OK), `npm run build` (`astro check && astro build`: 0 error, 0 warning), dan verifikasi klik penuh di peramban (`1280x800`, `768x900`, `375x812`, tema terang/gelap, fokus keyboard, menu mobile + Escape, serta halaman 404).
+- Memperbarui `.opencode/context/`, melakukan commit, dan push ke `origin/main`.
+Sisa pekerjaan: menunggu tinjauan pemilik atas hasil Sprint 1 dan `docs/DESIGN.md` sebelum memulai Sprint 2 (skema data multi-cabang dan migrasi 74 entri).

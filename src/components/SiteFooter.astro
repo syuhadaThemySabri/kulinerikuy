@@ -1,0 +1,80 @@
+---
+import { siteConfig, withBase } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-note">
+      <p class="footer-title">{siteConfig.siteTitle}</p>
+      <p class="footer-copy">
+        Catatan kuliner personal Bandung Raya. Seluruh tempat yang nantinya diterbitkan berasal dari pengalaman makan langsung, tanpa rating bintang buatan atau konten bersponsor.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a href={`${withBase()}#pengantar`} class="footer-link">Kembali ke atas</a>
+      <a href={`${withBase()}#kategori`} class="footer-link">Daftar kategori</a>
+      <a href={`${withBase()}#prinsip`} class="footer-link">Prinsip kurasi</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    background-color: var(--bg-surface);
+    border-top: 2px solid var(--ink-primary);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .footer-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .footer-copy {
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.5rem;
+    color: var(--ink-primary);
+    font-weight: 600;
+    text-underline-offset: 0.22em;
+  }
+
+  .footer-link:hover {
+    color: var(--brand-terracotta);
+  }
+
+  @media (min-width: 52rem) {
+    .footer-inner {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      flex-shrink: 0;
+    }
+  }
+</style>

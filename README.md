@@ -2,20 +2,73 @@
 
 Repositori proyek pribadi untuk membangun situs web direktori kuliner Bandung Raya berisi tempat makan dan minum yang benar-benar pernah dikunjungi serta dicoba langsung oleh pemilik proyek.
 
-> Catatan: `kulinerikuy` hanyalah nama kerja internal dan nama repositori sementara. Nama publik situs belum diputuskan.
+> Catatan: `kulinerikuy` hanyalah nama kerja internal dan nama repositori sementara (`base: '/kulinerikuy'`). Nama publik sementara dikonfigurasi terpusat di `src/data/site.ts` sebagai `Bandung Food Guide` hingga nama final diputuskan.
 
 ## Ringkasan Proyek
 
-- **Konsep:** Panduan kuliner personal dengan penyajian editorial yang rapi, mobile-first, dan tetap nyaman di desktop.
-- **Cakupan awal:** Kota Bandung, Kabupaten Bandung, Kabupaten Bandung Barat, dan Kota Cimahi (cakupan Sumedang belum diputuskan).
+- **Konsep:** Panduan kuliner personal dengan penyajian editorial yang hangat, ramah lintas usia, mobile-first, dan tetap nyaman di desktop.
+- **Cakupan awal:** Kota Bandung, Kabupaten Bandung, Kabupaten Bandung Barat, dan Kota Cimahi (cakupan Sumedang masih ditunda).
 - **Pendekatan teknis:** Situs statis gratis menggunakan Astro dan GitHub Pages, tanpa backend, database berbayar, atau API berbayar.
 - **Prinsip data:** Hanya menampilkan tempat yang pernah dicoba dan tidak mengarang alamat, koordinat, jam buka, harga, foto, maupun ulasan.
 
-## Struktur Awal
+## Prasyarat Lokal
 
-- `PROJECT_PLAN_DIREKTORI_KULINER_BANDUNG_RAYA.md`: Rencana eksekusi bertahap per sprint (Sprint 0 sampai Sprint 9).
-- `KULINERIKUY.txt`: Daftar mentah awal berisi 72 entri tempat kuliner.
+- **Node.js:** v20.12+ atau v24+ (teruji pada Node.js v24.22.0 dan npm 12.x)
+- **Python:** 3.10+ (opsional, hanya untuk menjalankan skrip audit inventaris Sprint 0 di `scripts/`)
 
-## Status Saat Ini
+## Menjalankan Proyek Secara Lokal
 
-Repositori baru diinisialisasi dan siap masuk ke **Sprint 0** (audit data sumber, inventarisasi entri, pemetaan 9 kategori, dan pencatatan keputusan terbuka). Panduan instalasi, menjalankan server lokal, build, dan deployment akan ditambahkan pada **Sprint 1** setelah fondasi Astro disiapkan.
+1. Pasang dependensi:
+   ```bash
+   npm install
+   ```
+2. Jalankan server pengembangan lokal:
+   ```bash
+   npm run dev
+   ```
+   Buka `http://localhost:4321/kulinerikuy/` di peramban.
+3. Jalankan pemeriksaan tipe dan build produksi:
+   ```bash
+   npm run build
+   ```
+   Hasil build statis tersimpan di folder `dist/`.
+4. Pratinjau hasil build produksi secara lokal:
+   ```bash
+   npm run preview
+   ```
+5. Verifikasi keutuhan inventaris data awal (opsional):
+   ```bash
+   npm run verify:inventory
+   ```
+
+## Deployment ke GitHub Pages (Gratis)
+
+Workflow otomatis sudah disiapkan di `.github/workflows/deploy.yml` menggunakan `withastro/action@v6` dan `actions/deploy-pages@v4` tanpa memerlukan secret atau API key apa pun.
+
+Agar deployment aktif di GitHub:
+1. Buka repositori di GitHub, masuk ke **Settings > Pages**.
+2. Pada bagian **Build and deployment > Source**, pilih **GitHub Actions**.
+3. Setiap push ke branch `main` (atau pemicu manual lewat tab **Actions**) akan membangun situs dan mempublikasikannya ke `https://syuhadaThemySabri.github.io/kulinerikuy/`.
+
+Jika suatu saat nama repositori diganti mengikuti nama publik baru, cukup perbarui properti `base` di `astro.config.mjs` dan `siteTitle` di `src/data/site.ts`.
+
+## Daftar Dependensi dan Alasan Penggunaan
+
+Seluruh dependensi bersifat gratis dan *open-source*:
+- `astro`: generator situs statis utama yang menghasilkan HTML ringan tanpa beban JavaScript berlebih.
+- `@fontsource-variable/fraunces` & `@fontsource-variable/plus-jakarta-sans`: paket font lokal berlisensi OFL untuk tajuk editorial dan teks isi agar keterbacaan tinggi tanpa pemanggilan CDN eksternal.
+- `@astrojs/check` & `typescript`: pemeriksaan tipe statis saat proses build agar kesalahan konfigurasi maupun skema data tertangkap sebelum deploy.
+
+## Struktur Proyek
+
+- `astro.config.mjs`: konfigurasi situs statis Astro dan `base: '/kulinerikuy'`.
+- `.github/workflows/deploy.yml`: pipeline build dan deploy otomatis ke GitHub Pages.
+- `public/`: aset statis publik (`favicon.svg`, folder `images/`).
+- `src/components/`: komponen antarmuka (`SiteHeader.astro`, `SiteFooter.astro`).
+- `src/layouts/`: kerangka dokumen HTML semantik (`BaseLayout.astro`).
+- `src/pages/`: halaman situs (`index.astro`, `404.astro`).
+- `src/data/`: konfigurasi identitas situs (`site.ts`) dan 9 kategori utama (`categories.ts`).
+- `src/content/`: folder koleksi konten (`places/`, `stories/`) untuk migrasi data pada Sprint 2 dan Sprint 6.
+- `src/styles/`: token warna terang/gelap terverifikasi WCAG AA/AAA dan aturan CSS dasar (`global.css`).
+- `data/`: sumber mentah `KULINERIKUY.txt` (72 entri) dan inventaris hasil audit Sprint 0 (74 entri).
+- `docs/`: rencana proyek aktif beserta addendum (`PROJECT_PLAN.md`), arah desain (`DESIGN.md`), audit data (`DATA_AUDIT.md`), dan pertanyaan terbuka (`OPEN_QUESTIONS.md`).
