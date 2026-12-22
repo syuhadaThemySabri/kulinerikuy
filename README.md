@@ -36,9 +36,13 @@ Repositori proyek pribadi untuk membangun situs web direktori kuliner Bandung Ra
    ```bash
    npm run preview
    ```
-5. Verifikasi keutuhan inventaris data awal (opsional):
+5. Verifikasi keutuhan inventaris data awal (Sprint 0):
    ```bash
    npm run verify:inventory
+   ```
+6. Verifikasi hasil migrasi 74 listing dan aturan skema (Sprint 2):
+   ```bash
+   npm run verify:migration
    ```
 
 ## Deployment ke GitHub Pages (Gratis)
@@ -67,8 +71,8 @@ Seluruh dependensi bersifat gratis dan *open-source*:
 - `src/components/`: komponen antarmuka (`SiteHeader.astro`, `SiteFooter.astro`).
 - `src/layouts/`: kerangka dokumen HTML semantik (`BaseLayout.astro`).
 - `src/pages/`: halaman situs (`index.astro`, `404.astro`).
-- `src/data/`: konfigurasi identitas situs (`site.ts`) dan 9 kategori utama (`categories.ts`).
-- `src/content/`: folder koleksi konten (`places/`, `stories/`) untuk migrasi data pada Sprint 2 dan Sprint 6.
+- `src/data/`: konfigurasi identitas situs (`site.ts`), 9 kategori utama (`categories.ts`), daftar tag (`tags.ts`), skema Zod (`schemas.ts`), dan pemeriksa integritas koleksi (`validatePlaces.ts`).
+- `src/content/`: koleksi konten Astro berisi 74 file listing hasil migrasi Sprint 2 di `places/` (seluruhnya berstatus `needs_review` sampai lokasi diverifikasi) serta folder `stories/` untuk Sprint 6.
 - `src/styles/`: token warna terang/gelap terverifikasi WCAG AA/AAA dan aturan CSS dasar (`global.css`).
 - `data/`: sumber mentah `KULINERIKUY.txt` (72 entri) dan inventaris hasil audit Sprint 0 (74 entri).
 - `docs/`: rencana proyek aktif beserta addendum (`PROJECT_PLAN.md`), arah desain (`DESIGN.md`), audit data (`DATA_AUDIT.md`), dan pertanyaan terbuka (`OPEN_QUESTIONS.md`).

@@ -57,3 +57,9 @@ Keputusan: `bolen-lilit-yogya` dan `bolen-kartika-sari` adalah dua entitas usaha
 
 ## D-018 (2026-12-22): Arah desain, aksesibilitas lintas usia, dan mode antislop DURING
 Keputusan: pemilik menetapkan karakter visual `minimalis, homey, open-minded, cheerful, trustworthy, culinary, appetizing` dengan keterbacaan tinggi dan kemudahan pemakaian untuk semua kalangan dan kelompok usia. Mode `antislop` ditetapkan `DURING` dan dituangkan ke `docs/DESIGN.md` dengan palet hangat terverifikasi WCAG AA/AAA (termasuk dukungan tema terang dan gelap) serta tiga dial `ENERGY 2 / RHYTHM 2 / MOTION 1`. Status: aktif, dapat dikalibrasi ulang pemilik sebelum Sprint 3.
+
+## D-019 (2026-12-22): Kalibrasi gaya bahasa (Voice Calibration) dari Review panjang.txt
+Keputusan: pemilik meminta penulisan teks situs mengacu pada gaya bahasa asli di `Review panjang.txt` (sudut pandang orang pertama `gue`/`lu` yang santai, akrab, jujur apa adanya, tanpa istilah formal/brosur yang kaku, namun tetap rapi dan mudah dibaca semua umur) dengan saringan `antislop-copywriting`. Aturan suara dicatat pada bagian 6 `docs/DESIGN.md` dan diterapkan ke seluruh antarmuka. Status: final.
+
+## D-020 (2026-12-22): Skema data Sprint 2 dan migrasi 74 listing ke koleksi konten Astro
+Keputusan: memigrasikan 74 entri inventaris ke `src/content/places/<id>.md` dengan validasi Zod di `src/data/schemas.ts` dan `src/content.config.ts`. Skema menggunakan array `mapsLinks` (`{ label?, url, verified }`) untuk mendukung satu maupun banyak cabang (`D-014`), menolak build jika `contentStatus: 'published'` tidak memiliki tautan `https://` terverifikasi (`D-009`) atau `visited: false`, memisahkan `locationNoteRaw` dari `addressText` terverifikasi, mencatat lokasi pemilik dari `Review panjang.txt` pada `bakmi-aseu` serta `mie-baso-pangsit-miskam`, dan mengarsipkan salinan utuh `data/source/REVIEW_PANJANG.txt`. Status: final.

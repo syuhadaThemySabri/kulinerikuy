@@ -43,3 +43,13 @@ Aksi selesai:
 - Menjalankan `npm run verify:inventory` (OK), `npm run build` (`astro check && astro build`: 0 error, 0 warning), dan verifikasi klik penuh di peramban (`1280x800`, `768x900`, `375x812`, tema terang/gelap, fokus keyboard, menu mobile + Escape, serta halaman 404).
 - Memperbarui `.opencode/context/`, melakukan commit, dan push ke `origin/main`.
 Sisa pekerjaan: menunggu tinjauan pemilik atas hasil Sprint 1 dan `docs/DESIGN.md` sebelum memulai Sprint 2 (skema data multi-cabang dan migrasi 74 entri).
+
+## 2026-12-22 (lanjutan): Kalibrasi gaya bahasa Review panjang.txt dan Sprint 2 (skema + migrasi 74 tempat)
+Aksi selesai:
+- Membaca `Review panjang.txt` dan mengarsipkan salinan utuhnya ke `data/source/REVIEW_PANJANG.txt` (SHA-256 terverifikasi identik).
+- Menambahkan panduan kalibrasi suara (bagian 6) ke `docs/DESIGN.md` (`D-019`) dan menulis ulang seluruh teks antarmuka (`src/data/site.ts`, `src/data/categories.ts`, `src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`, `src/pages/index.astro`, `src/pages/404.astro`) memakai gaya percakapan santai pemilik proyek dengan saringan `antislop-copywriting`.
+- Menyelesaikan skema data Sprint 2 (`D-020`): membuat `src/data/tags.ts`, `src/data/schemas.ts`, `src/content.config.ts`, dan `src/data/validatePlaces.ts` dengan dukungan multi-cabang `mapsLinks`, `reference('places')` untuk `stories`, serta blokir build jika listing `published` belum memiliki `mapsLinks` terverifikasi (`D-009`).
+- Menulis dan menjalankan `scripts/sprint2_migrate_places.py` untuk memigrasikan 74 entri ke `src/content/places/*.md` (termasuk catatan lokasi pemilik dari `Review panjang.txt` untuk `bakmi-aseu` dan `mie-baso-pangsit-miskam` serta status `longReviewStatus: available_unformatted` pada 5 tempat).
+- Menulis dan menjalankan `scripts/sprint2_verify_migration.mjs` (`npm run verify:migration` -> OK), `npm run verify:inventory` (OK), `npm run build` (`0 errors, 0 warnings, 0 hints`), serta uji klik peramban pada 3 ukuran layar dan halaman 404.
+- Memperbarui `README.md`, `docs/OPEN_QUESTIONS.md`, dan `.opencode/context/`, lalu commit serta push ke `origin/main`.
+Sisa pekerjaan: menunggu persetujuan pemilik untuk memulai Sprint 3 (sistem desain dan komponen UI direktori).

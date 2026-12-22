@@ -1,56 +1,70 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { categories } from '../data/categories';
 import { siteConfig } from '../data/site';
+import { assertValidPlacesCollection, getPublishedPlaces } from '../data/validatePlaces';
 
-const { inventoryStats, regions, pendingRegionNote } = siteConfig;
+const allPlaces = await getCollection('places');
+assertValidPlacesCollection(allPlaces);
+
+const publishedPlaces = getPublishedPlaces(allPlaces);
+const longReviewCount = allPlaces.filter((p) => p.data.longReviewStatus !== 'none').length;
+
+const countByCategory = new Map<string, number>();
+for (const place of allPlaces) {
+  const prev = countByCategory.get(place.data.category) ?? 0;
+  countByCategory.set(place.data.category, prev + 1);
+}
+
+const { regions, pendingRegionNote } = siteConfig;
 ---
 
 <BaseLayout isHome={true}>
   <section id="pengantar" class="intro-section container">
     <div class="intro-grid">
       <div class="intro-main">
-        <h1>Catatan tempat makan di Bandung Raya yang benar-benar pernah dicoba.</h1>
+        <h1>Daftar tempat makan di Bandung yang udah beneran gue cobain.</h1>
         <p class="intro-lead">
-          Dari warung mie di dalam gang sampai kedai kopi pagi, daftar pribadi ini disusun sebagai panduan saku yang jujur, ringan dibuka dari ponsel saat di jalan, dan nyaman dibaca siapa saja.
+          Dari bakmi tendaan yang nyempil di dalam gang sampe tempat ngopi pagi, ini catatan makan pribadi gue biar lu punya patokan pas lagi main ke Bandung Raya.
         </p>
         <p class="intro-detail">
-          Tidak semua tempat memiliki ulasan panjang atau foto makanan, dan tidak ada satu pun alamat, jam buka, maupun cerita yang dikarang. Hanya tempat yang sudah dicoba langsung dan selesai diperiksa lokasinya yang akan naik tayang.
+          Jujur aja, ga semua tempat di sini punya review panjang atau foto makanan. Kebanyakan cuma nama usahanya sama patokan jalannya di mana, tapi ga ada satu pun cerita atau alamat yang dikarang.
         </p>
         <div class="intro-actions">
-          <a href="#kategori" class="btn btn-primary">Lihat 9 Kategori Kuliner</a>
-          <a href="#prinsip" class="btn btn-secondary">Baca Prinsip Kurasi</a>
+          <a href="#kategori" class="btn btn-primary">Liat 9 Kategori Makanan</a>
+          <a href="#prinsip" class="btn btn-secondary">Baca Soal Catatan Ini</a>
         </div>
       </div>
 
       <aside id="status" class="status-sheet" aria-labelledby="judul-status">
-        <h2 id="judul-status" class="status-heading">Status Direktori Saat Ini</h2>
+        <h2 id="judul-status" class="status-heading">Kondisi Daftar Sekarang</h2>
         <p class="status-sub">
-          Fondasi situs statis sudah aktif (Sprint 1). Daftar tempat makan sedang disiapkan untuk migrasi skema dan verifikasi lokasi.
+          Seluruh data catatan awal udah masuk ke sistem web ini, tinggal nunggu pengecekan titik lokasi sebelum dibuka satu-satu.
         </p>
 
         <dl class="status-list">
           <div class="status-row">
-            <dt>Tempat tercatat di inventaris</dt>
-            <dd>{inventoryStats.recordedEntries} tempat</dd>
+            <dt>Tempat di daftar catatan</dt>
+            <dd>{allPlaces.length} tempat</dd>
           </div>
           <div class="status-row">
-            <dt>Kategori kuliner</dt>
-            <dd>{inventoryStats.categoryCount} kategori</dd>
+            <dt>Pembagian kategori</dt>
+            <dd>{categories.length} kategori</dd>
           </div>
           <div class="status-row">
-            <dt>Cerita panjang dalam antrean teks</dt>
-            <dd>{inventoryStats.pendingLongReviews} cerita</dd>
+            <dt>Punya draf review panjang</dt>
+            <dd>{longReviewCount} tempat</dd>
           </div>
           <div class="status-row">
-            <dt>Tayang di direktori publik</dt>
-            <dd>{inventoryStats.publishedEntries} tempat</dd>
+            <dt>Udah tayang lengkap</dt>
+            <dd>{publishedPlaces.length} tempat</dd>
           </div>
         </dl>
 
         <div class="state-panel" role="status">
           <p>
-            <strong>Mengapa daftar tempat belum tampil?</strong> Seluruh {inventoryStats.recordedEntries} tempat yang sudah dicoba masih berstatus pemeriksaan tautan Google Maps agar pengunjung tidak diarahkan ke titik peta hasil tebakan.
+            <strong>Kenapa list tempatnya belum muncul?</strong> Ke-{allPlaces.length} tempat yang udah pernah gue makan ini lagi gue cek ulang link Google Maps-nya satu per satu, supaya lu ga nyasar ke titik peta hasil tebakan.
           </p>
         </div>
       </aside>
@@ -62,24 +76,28 @@ const { inventoryStats, regions, pendingRegionNote } = siteConfig;
   <section id="kategori" class="categories-section container" aria-labelledby="judul-kategori">
     <div class="section-head">
       <div>
-        <h2 id="judul-kategori">Sembilan Kategori Utama</h2>
+        <h2 id="judul-kategori">Sembilan Kategori Makanan & Minuman</h2>
         <p class="section-desc">
-          Pembagian jenis makanan dan minuman yang dipakai untuk mengelompokkan direktori nanti. Halaman per kategori dan filter pencarian akan dibuka setelah migrasi data selesai.
+          Daftar gue dibagi ke sembilan kelompok di bawah ini. Angka di tiap kartu nunjukin jumlah tempat di catatan gue yang lagi disiapin buat tayang.
         </p>
       </div>
-      <span class="tag tag-kemangi">{categories.length} kelompok kuliner</span>
+      <span class="tag tag-kemangi">{allPlaces.length} tempat tercatat</span>
     </div>
 
     <ol class="category-grid">
-      {categories.map((cat) => (
-        <li class="category-card">
-          <div class="category-top">
-            <span class="category-index" aria-hidden="true">{cat.indexLabel}</span>
-            <h3 class="category-name">{cat.name}</h3>
-          </div>
-          <p class="category-scope">{cat.scopeDescription}</p>
-        </li>
-      ))}
+      {categories.map((cat) => {
+        const recorded = countByCategory.get(cat.id) ?? 0;
+        return (
+          <li class="category-card">
+            <div class="category-top">
+              <span class="category-index" aria-hidden="true">{cat.indexLabel}</span>
+              <h3 class="category-name">{cat.name}</h3>
+            </div>
+            <p class="category-scope">{cat.scopeDescription}</p>
+            <p class="category-count">{recorded} tempat di catatan</p>
+          </li>
+        );
+      })}
     </ol>
 
     <hr class="menu-rule" />
@@ -88,35 +106,35 @@ const { inventoryStats, regions, pendingRegionNote } = siteConfig;
   <section id="prinsip" class="principles-section container" aria-labelledby="judul-prinsip">
     <div class="principles-layout">
       <div class="principles-intro">
-        <h2 id="judul-prinsip">Prinsip Kurasi & Cakupan Wilayah</h2>
+        <h2 id="judul-prinsip">Soal Catatan Ini & Area Cakupan</h2>
         <p>
-          Direktori ini mencakup tempat kuliner di <strong>{regions.join(', ')}</strong>. {pendingRegionNote}
+          Daftar ini fokus buat area <strong>{regions.join(', ')}</strong>. {pendingRegionNote}
         </p>
       </div>
 
       <dl class="principles-list">
         <div class="principle-item">
-          <dt>1. Pernah dicoba langsung</dt>
+          <dt>1. Murni yang udah pernah gue cobain</dt>
           <dd>
-            Setiap entri berasal dari kunjungan pribadi pemilik proyek, bukan hasil salin-tempel rekomendasi populer atau pengumpulan data otomatis.
+            Semua tempat yang masuk ke sini beneran udah pernah gue datengin atau pesen sendiri (dine in maupun delivery), bukan hasil copas list viral di internet.
           </dd>
         </div>
         <div class="principle-item">
-          <dt>2. Listing ringkas tetap utuh</dt>
+          <dt>2. Catatan singkat itu wajar</dt>
           <dd>
-            Nama usaha, jenis kuliner, dan patokan jalan yang jelas sudah cukup berguna di lapangan tanpa harus memaksakan artikel panjang atau foto stok.
+            Ga semua tempat sempet gue foto atau gue tulisin review panjang. Kadang cuma nama tempat sama patokan jalannya aja, yang penting jelas jualannya di mana.
           </dd>
         </div>
         <div class="principle-item">
-          <dt>3. Jujur soal kelengkapan data</dt>
+          <dt>3. Titik Google Maps dicek manual</dt>
           <dd>
-            Tautan Google Maps wajib diperiksa sebelum tempat diterbitkan, termasuk untuk usaha yang memiliki beberapa cabang berbeda.
+            Sebelum sebuah tempat gue tayangin ke halaman publik, link petanya gue pastiin dulu bener, termasuk buat tempat yang cabangnya ada di beberapa titik.
           </dd>
         </div>
         <div class="principle-item">
-          <dt>4. Ramah dibaca semua kalangan</dt>
+          <dt>4. Dibikin nyaman buat semua orang</dt>
           <dd>
-            Kontras huruf tinggi, ukuran teks lega, dan tombol yang mudah disentuh dirancang agar nyaman dipakai pembaca muda hingga orang tua.
+            Tampilannya sengaja dibikin bersih, ringan dibuka dari HP pas lagi di jalan, dan ukuran tulisannya jelas dibaca dari anak muda sampe orang tua.
           </dd>
         </div>
       </dl>
@@ -221,6 +239,8 @@ const { inventoryStats, regions, pendingRegionNote } = siteConfig;
   }
 
   .category-card {
+    display: flex;
+    flex-direction: column;
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-top: 2px solid var(--ink-primary);
@@ -250,7 +270,18 @@ const { inventoryStats, regions, pendingRegionNote } = siteConfig;
   .category-scope {
     color: var(--ink-secondary);
     font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    flex: 1;
+  }
+
+  .category-count {
     margin-bottom: 0;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-kemangi);
   }
 
   .principles-section {
@@ -296,14 +327,12 @@ const { inventoryStats, regions, pendingRegionNote } = siteConfig;
     max-width: 62ch;
   }
 
-  /* Tahap menengah (tablet & ponsel lebar): 2 kolom agar kartu tidak melar satu kolom penuh. */
   @media (min-width: 40rem) {
     .category-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  /* Tahap layar lebar (desktop): pengantar asimetris dan indeks kategori 3 kolom. */
   @media (min-width: 64rem) {
     .intro-grid {
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);

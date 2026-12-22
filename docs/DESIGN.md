@@ -82,3 +82,13 @@ Menggunakan paket font lokal *open-source* (OFL) melalui Fontsource agar situs *
   2. **Tablet & ponsel lebar (`640px` s.d. `1023px`):** kisi 2 kolom proporsional agar kartu tidak melar berlebihan seperti satu kolom yang ditarik lebar.
   3. **Desktop (`>= 1024px`):** kontainer terpusat maksimal `72rem` (1152px) dengan kisi 3 kolom untuk daftar kategori/listing serta komposisi pengantar 2 kolom asimetris.
 - **Kartu Tanpa Foto:** dirancang utuh sejak awal mengandalkan hierarki nama tempat, label kategori, dan petunjuk jalan, tanpa kotak gambar kosong atau ilustrasi tempelan (`R-22`, `R-38`).
+
+## 6. Suara dan Gaya Bahasa (Voice Calibration dari `Review panjang.txt`)
+
+Acuan utama gaya tulisan situs berasal dari sampel asli pemilik proyek di `Review panjang.txt` dan `KULINERIKUY.txt`, disaring dengan `antislop-copywriting`:
+
+- **Sudut pandang orang pertama yang akrab:** gunakan sapaan percakapan sehari-hari (`gue` dan `lu`, kata sambung natural seperti `udah`, `ga`, `kalo`, `sampe`, `cobain`, `patokan`, `nyempil`, `tendaan`) layaknya memberi rekomendasi langsung ke teman yang mau main ke Bandung.
+- **Jujur apa adanya, tanpa bahasa brosur:** hindari istilah kaku atau birokratis (seperti *boga bahari*, *kudapan*, *pemilik proyek*, *dalam antrean teks*, *naik tayang*, *sajian internasional*) maupun pujian berlebihan. Kalau data lokasi belum lengkap atau review panjang baru ada lima, sebutkan secara terus terang.
+- **Tetap ramah dan jelas untuk semua umur:** kalimat percakapan tetap harus rapi tanda bacanya, mudah ditangkap maksudnya oleh pembaca muda maupun orang tua, serta tidak memakai singkatan yang membingungkan pada tombol navigasi dan label utama.
+- **Variasi panjang kalimat & catatan kurung seperlunya:** kombinasikan kalimat pendek yang langsung ke poin dengan kalimat penjelas praktis, tanpa karakter em dash (`R-02`) dan tanpa pola klise AI (*"bukan sekadar X, melainkan Y"*).
+

@@ -3,14 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig, withBase } from '../data/site';
 ---
 
-<BaseLayout title={`Halaman Tidak Ditemukan | ${siteConfig.siteTitle}`}>
+<BaseLayout title={`Halamannya Ga Ketemu | ${siteConfig.siteTitle}`}>
   <section class="not-found container">
     <div class="state-panel">
-      <h1>Halaman tidak ditemukan</h1>
+      <h1>Halamannya ga ketemu</h1>
       <p>
-        Alamat yang kamu buka tidak tersedia atau mungkin sudah berubah. Kamu bisa kembali ke halaman utama untuk melihat daftar kategori kuliner Bandung Raya.
+        Kayanya link yang lu buka salah ketik atau halamannya udah pindah. Balik ke halaman depan aja buat liat daftar kategori makanannya.
       </p>
-      <a href={withBase()} class="btn btn-primary">Kembali ke Beranda</a>
+      <a href={withBase()} class="btn btn-primary">Balik ke Halaman Depan</a>
     </div>
   </section>
 </BaseLayout>

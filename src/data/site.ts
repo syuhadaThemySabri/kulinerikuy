@@ -2,9 +2,9 @@ export const siteConfig = {
   // Nama sementara sesuai keputusan D-001; ganti di satu tempat ini saat nama publik ditetapkan.
   siteTitle: 'Bandung Food Guide',
   isTemporaryTitle: true,
-  tagline: 'Catatan tempat makan dan minum di Bandung Raya yang benar-benar pernah dicoba langsung.',
+  tagline: 'Daftar tempat makan dan ngopi di Bandung Raya yang udah beneran gue cobain sendiri.',
   description:
-    'Panduan kuliner personal Bandung Raya berisi daftar tempat makan dan minum berdasarkan kunjungan nyata, disajikan ringkas tanpa ulasan atau data lokasi karangan.',
+    'Catatan pribadi tempat makan, jajanan, dan kopi di Bandung Raya yang udah pernah gue datengin atau pesen sendiri, lengkap dengan patokan jalan apa adanya.',
   language: 'id',
   regions: [
     'Kota Bandung',
@@ -12,14 +12,7 @@ export const siteConfig = {
     'Kabupaten Bandung Barat',
     'Kota Cimahi',
   ],
-  pendingRegionNote: 'Cakupan wilayah Sumedang masih ditunda menunggu keputusan kurasi berikutnya.',
-  // Angka faktual dari data/inventory.json hasil audit Sprint 0.
-  inventoryStats: {
-    recordedEntries: 74,
-    categoryCount: 9,
-    publishedEntries: 0,
-    pendingLongReviews: 5,
-  },
+  pendingRegionNote: 'Buat daerah Sumedang sementara ini belum gue masukin dulu.',
 } as const;
 
 export function withBase(path = ''): string {

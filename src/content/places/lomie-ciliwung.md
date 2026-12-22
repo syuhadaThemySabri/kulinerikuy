@@ -1,0 +1,27 @@
+---
+id: "lomie-ciliwung"
+name: "Lomie Ciliwung"
+category: "mie-miean"
+classificationStatus: "proposed"
+foodTypes: []
+tags: []
+area: []
+proposedArea: 
+  - "Ciliwung"
+locationNoteRaw: "Jl. Ciliwung, deket perempatan yang ada wings o wings dan kimia farma"
+hasMultipleBranches: false
+mapsLinks: []
+locationStatus: "unverified"
+visited: true
+longReviewStatus: "none"
+photos: []
+featured: false
+contentStatus: "needs_review"
+sourceTrace:
+  sourceFile: "KULINERIKUY.txt"
+  sourceSection: "Soal Mie dan Baso"
+  sourceIndex: 12
+  sourceLine: 15
+  rawLine: "12. Lomie Ciliwung (Jl. Ciliwung, deket perempatan yang ada wings o wings dan kimia farma)"
+sourceNotes: []
+---

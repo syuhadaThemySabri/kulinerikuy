@@ -9,7 +9,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "verify:inventory": "python scripts/sprint0_verify_inventory.py"
+    "verify:inventory": "python scripts/sprint0_verify_inventory.py",
+    "verify:migration": "node scripts/sprint2_verify_migration.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.2.5",
