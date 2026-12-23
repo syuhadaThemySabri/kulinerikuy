@@ -6,23 +6,25 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Paskal"
 locationNoteRaw: "Di komplek ruko paskal hypersquare"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/Gthn78awwroD3GhF6"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Western"
   sourceIndex: 1
   sourceLine: 54
   rawLine: "1. BBQ Mountain Boys Burger (Di komplek ruko paskal hypersquare)"
-sourceNotes: 
+sourceNotes:
   - "Verifikasi wilayah: Paskal Hypersquare: cek kota/kabupaten bila perlu"
 ---

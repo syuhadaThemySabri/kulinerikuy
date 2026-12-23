@@ -6,23 +6,25 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Buah Batu"
 locationNoteRaw: "Jl. Pasir Salam, Buah Batu"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/3ALieMiPaZp33Mym7"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Kopi dan Teh"
   sourceIndex: 4
   sourceLine: 72
   rawLine: "4. Fugol Coffee Roasters (Jl. Pasir Salam, Buah Batu)"
-sourceNotes: 
+sourceNotes:
   - "Verifikasi wilayah: Jl. Pasir Salam, Buah Batu: cek kota/kabupaten"
 ---

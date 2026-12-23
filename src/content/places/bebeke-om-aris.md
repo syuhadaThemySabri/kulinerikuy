@@ -6,17 +6,19 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Dipatiukur"
 locationNoteRaw: "Jl. Dipatiukur"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/NDAMpUr1XgS6iZ6Q9"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Ayam, Bebek, Pecel, dan kawan-kawan"

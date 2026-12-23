@@ -4,27 +4,29 @@ name: "Kozi Coffee"
 category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
-tags: 
+tags:
   - "multi-cabang"
 area: []
-proposedArea: 
+proposedArea:
   - "Dago"
 locationNoteRaw: "Jl. Bukit Dago Selatan; ada beberapa cabang lain"
 hasMultipleBranches: true
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/CJTxp9Y7a6LBjpSk6"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Kopi dan Teh"
   sourceIndex: 8
   sourceLine: 76
   rawLine: "8. Kozi Coffee (Jl. Bukit Dago Selatan; ada beberapa cabang lain)"
-sourceNotes: 
+sourceNotes:
   - "sumber: ada beberapa cabang lain"
   - "Sumber: Jl. Bukit Dago Selatan. Digabung ke Dago, mohon koreksi."
 ---

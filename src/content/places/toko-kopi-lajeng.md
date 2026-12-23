@@ -6,23 +6,25 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Dago"
 locationNoteRaw: "Jl. Bukit Dago Selatan"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/4ADA4fYCtGpa2NrB6"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Kopi dan Teh"
   sourceIndex: 16
   sourceLine: 84
   rawLine: "16. Toko Kopi Lajeng (Jl. Bukit Dago Selatan)"
-sourceNotes: 
+sourceNotes:
   - "Sumber: Jl. Bukit Dago Selatan. Digabung ke Dago, mohon koreksi."
 ---

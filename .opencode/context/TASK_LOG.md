@@ -108,3 +108,12 @@ Aksi selesai:
 - Menambahkan `src/pages/sitemap.xml.ts` (menghasilkan 18 URL publik tanpa `noindex`) dan `public/robots.txt`.
 - Membuat dan menjalankan skrip audit `scripts/sprint7_audit.mjs` (`npm run audit:site`) bersama `npm run verify:migration` dan `npm run build`: 0 error/warning pada 30 file, 20 halaman HTML valid, 467 tautan/aset internal utuh, 0 broken link, 0 em dash, dan HTTP 200 pada seluruh rute baru di `astro preview`.
 Sisa pekerjaan: menunggu pemilik mengganti Source GitHub Pages ke `GitHub Actions` dan mencicil pengisian `data/kuliner_bandung_maps_crosscheck.xlsx` untuk masuk ke tahap sinkronisasi data & peluncuran Sprint 8.
+
+
+## 2026-12-23: Sinkronisasi Excel -> 68 tempat resmi tayang (published)
+Aksi selesai:
+- Memeriksa isian pemilik di `data/kuliner_bandung_maps_crosscheck.xlsx`: 68 URL Google Maps valid & unik, 6 tempat masih kosong sementara, dan 8 koreksi nama usaha.
+- Membuat `scripts/sync_from_excel.py` (`npm run sync:excel`) dan `scripts/verify_places.mjs` (`npm run verify:places`) tanpa dependensi eksternal.
+- Menjalankan `npm run sync:excel` dan `npm run verify:places`: 68 tempat menjadi `locationStatus: "verified"` & `contentStatus: "published"`, 8 nama usaha dikoreksi, 6 tempat kosong (`lomie-telkom`, `mie-baso-pangsit-miskam`, `baso-tahu-pak-ade`, `d-okeh`, `reds-dipo-seafood`, `taiyaki-bungeoppang`) tetap di `needs_review`, dan `area` dibiarkan kosong sesuai arahan pemilik untuk ditelusuri dari link Maps pada langkah berikutnya.
+- Menjalankan `npm run build` dan `npm run audit:site`: 88 halaman HTML terbangun (termasuk 68 halaman `/tempat/<slug>/`), 2.519 tautan/aset internal utuh, 86 URL di `sitemap.xml`, 0 error, 0 em dash, 0 broken link.
+Sisa pekerjaan: menelusuri link Google Maps 68 tempat untuk mengisi `area` populer yang akurat, lalu melengkapi data opsional (cabang tambahan, rating/repeat order, 6 tempat kosong, nama publik final).

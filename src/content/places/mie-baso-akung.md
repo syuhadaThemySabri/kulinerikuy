@@ -6,17 +6,19 @@ classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Lodaya"
 locationNoteRaw: "Jl. Lodaya"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/Ls7gd2LMeLVn5asP6"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Soal Mie dan Baso"

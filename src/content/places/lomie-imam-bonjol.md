@@ -4,26 +4,28 @@ name: "Lomie Imam Bonjol"
 category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
-tags: 
+tags:
   - "pujasera"
 area: []
-proposedArea: 
+proposedArea:
   - "Imam Bonjol"
 locationNoteRaw: "Jl. Imam Bonjol, di pujasera gitu tempatnya"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/yt41Txr9yYLy2xiL9"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Soal Mie dan Baso"
   sourceIndex: 11
   sourceLine: 14
   rawLine: "11. Lomie Imam Bonjol (Jl. Imam Bonjol, di pujasera gitu tempatnya)"
-sourceNotes: 
+sourceNotes:
   - "berada di pujasera"
 ---

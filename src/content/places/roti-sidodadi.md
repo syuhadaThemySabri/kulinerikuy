@@ -6,17 +6,19 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Otista"
 locationNoteRaw: "Jl. Otista, pasar baru ke sana dikit"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/GpyyEPmpbztv6aTP6"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Bakery, Pastry, and Dessert"

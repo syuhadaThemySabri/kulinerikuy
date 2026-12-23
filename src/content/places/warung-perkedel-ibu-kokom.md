@@ -6,24 +6,26 @@ classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Sekejolang"
 locationNoteRaw: "Jl. Sekejolang; Tahura ke atas lagi, malah lebih deket ke Tebing Keraton"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/LA9BGc3U3mtHaEXN9"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Ayam, Bebek, Pecel, dan kawan-kawan"
   sourceIndex: 5
   sourceLine: 51
   rawLine: "5. Warung Perkedel Ibu Kokom (Jl. Sekejolang; Tahura ke atas lagi, malah lebih deket ke Tebing Keraton)"
-sourceNotes: 
+sourceNotes:
   - "lokasi dekat Tahura dan Tebing Keraton menurut sumber, wilayah administratif perlu dicek"
   - "Verifikasi wilayah: Jl. Sekejolang, dekat Tahura dan Tebing Keraton: cek kota/kabupaten"
 ---

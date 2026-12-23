@@ -6,7 +6,7 @@ classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Dipatiukur"
 locationNoteRaw: "Jl. Dipatiukur"
 hasMultipleBranches: false

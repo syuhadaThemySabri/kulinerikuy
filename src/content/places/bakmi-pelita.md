@@ -4,20 +4,22 @@ name: "Bakmi Pelita"
 category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
-tags: 
+tags:
   - "masuk-gang"
 area: []
-proposedArea: 
+proposedArea:
   - "Hasan Mustopa"
 locationNoteRaw: "Jl. Khp Hasan Mustopa Gg. Pelita II, rada masuk ke gang"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/ccxWHo3iSQmSbjd28"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Soal Mie dan Baso"

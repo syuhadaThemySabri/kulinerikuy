@@ -1,27 +1,30 @@
 ---
 id: "wheels-coffee-roastery"
-name: "Wheels Coffee Roastery"
+name: "Wheels Coffee Roasters"
 category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Riau"
 locationNoteRaw: "Jl. Riau, di The Heritage Riau yang ada Uniqlo, lantai 2"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/pR6oopbuqCLr1s7q9"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Kopi dan Teh"
   sourceIndex: 14
   sourceLine: 82
   rawLine: "14. Wheels Coffee Roastery (Jl. Riau, di The Heritage Riau yang ada Uniqlo, lantai 2)"
-sourceNotes: []
+sourceNotes:
+  - "Koreksi nama oleh pemilik di Excel: \"Wheels Coffee Roastery\" -> \"Wheels Coffee Roasters\"."
 ---

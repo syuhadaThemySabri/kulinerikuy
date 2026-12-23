@@ -6,23 +6,25 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Dipatiukur"
 locationNoteRaw: "Jl. Pager Gunung, deket DU"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/BGUsw2VubuiCfgxu8"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Bakery, Pastry, and Dessert"
   sourceIndex: 2
   sourceLine: 59
   rawLine: "2. Madalangu Bakehouse (Jl. Pager Gunung, deket DU)"
-sourceNotes: 
+sourceNotes:
   - "Sumber: 'Jl. Pager Gunung, deket DU'. DU ditafsirkan Dipatiukur, mohon koreksi."
 ---

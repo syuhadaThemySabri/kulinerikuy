@@ -6,17 +6,19 @@ classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Bengawan"
 locationNoteRaw: "Jl. Bengawan"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/nmTho8d9t9kybuPcA"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Honorable Mention (nyampur-nyampur)"

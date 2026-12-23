@@ -4,20 +4,22 @@ name: "Soto Karapitan"
 category: "soto-sop"
 classificationStatus: "proposed"
 foodTypes: []
-tags: 
+tags:
   - "tendaan"
 area: []
-proposedArea: 
+proposedArea:
   - "Karapitan"
 locationNoteRaw: "Jl. Karapitan, tendaan begitu dia"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/P2AM3ykX7MwNstJk8"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Soto dan Sop"

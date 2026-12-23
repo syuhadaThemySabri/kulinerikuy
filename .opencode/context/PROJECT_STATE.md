@@ -21,14 +21,15 @@ Terakhir diperbarui: 2026-12-22
 - Sprint 4: selesai dan disetujui (`0edf7af`, plus perbaikan top bar 1 baris di Mode Siang/Malam pada `7cc814c`).
 - Sprint 5: selesai dan disetujui (`592a4c1`).
 - Sprint 6: selesai dan disetujui (`db77240`).
-- Sprint 7: selesai pada 2026-12-22 (halaman informasi `/kulinerikuy/tentang/` lengkap dengan panduan status lokasi & penilaian pribadi, metadata SEO/Open Graph/Twitter Card & `theme-color` di `BaseLayout.astro`, `src/pages/sitemap.xml.ts`, `public/robots.txt`, `public/.nojekyll`, diagnosis kegagalan workflow Jekyll bawaan GitHub Pages, serta skrip audit otomatis `scripts/sprint7_audit.mjs`).
-- Sprint 8: siap dimulai setelah pemilik menyelesaikan pengisian data/tautan Google Maps dan keputusan peluncuran (nama publik, dll.).
+- Sprint 7: selesai (`22e4b28`).
+- Sprint 8 (Tahap 1 — Sinkronisasi Data): selesai pada 2026-12-23 (`scripts/sync_from_excel.py` & `scripts/verify_places.mjs` dibangun; 68 dari 74 tempat sudah tersinkron dari Excel dengan tautan Google Maps valid ke status `published` & `verified`, 8 nama tempat dikoreksi, 6 tempat tanpa link Maps tetap aman di `needs_review`).
+- Sprint 8 (Tahap 2 — Penelusuran Area & Peluncuran): berikutnya menelusuri tautan Google Maps untuk mengisi `area` populer terverifikasi, lalu keputusan akhir peluncuran (nama publik, 6 tempat tersisa, cabang tambahan, rating/repeat order).
 
 ## Struktur saat ini
 - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `.github/workflows/deploy.yml`.
 - `src/content.config.ts`: definisi koleksi `places` dan `stories`.
 - `src/data/`: `site.ts`, `categories.ts`, `tags.ts`, `schemas.ts`, `validatePlaces.ts`.
-- `src/content/places/`: 74 file Markdown hasil migrasi (`<id>.md`), seluruhnya `visited: true`, `locationStatus: unverified`, `contentStatus: needs_review`, `mapsLinks: []` (5 tempat sudah tertaut ke `storySlug` dan 4 di antaranya memuat `personalRating` eksplisit dari `REVIEW_PANJANG.txt`).
+- `src/content/places/`: 74 file Markdown (`<id>.md`): **68 `published` (`locationStatus: verified`, `mapsLinks` terverifikasi)** + **6 `needs_review` (`unverified`, `mapsLinks: []`)**, seluruhnya `visited: true`, 5 tertaut ke `storySlug`, 4 memuat `personalRating` eksplisit.
 - `src/content/stories/`: 5 artikel cerita panjang (`mie-123.md`, `bakmi-aseu.md`, `tsukamie-noodle-bar.md`, `mie-baso-pangsit-miskam.md`, `mie-baso-bintang-avon.md`) berstatus `published`.
 - `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`.
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.
@@ -38,10 +39,10 @@ Terakhir diperbarui: 2026-12-22
 - `docs/`: `PROJECT_PLAN.md`, `DESIGN.md`, `DATA_AUDIT.md`, `OPEN_QUESTIONS.md`.
 
 ## Fakta terverifikasi
-- `npm run verify:migration` -> OK.
-- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` pada 30 file Astro/TS; membangun 20 halaman HTML + `/sitemap.xml`.
-- `npm run audit:site` -> `Audit Sprint 7 OK`: 20 halaman HTML valid, 467 tautan/aset internal utuh, 18 URL di `sitemap.xml`, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link.
-- Diagnosis GitHub Actions: workflow Astro `.github/workflows/deploy.yml` **berhasil** (`success`), sedangkan notifikasi gagal berasal dari workflow Jekyll bawaan (`pages build and deployment`) karena Settings > Pages > Source masih di mode *Deploy from a branch* bukan *GitHub Actions*.
+- `npm run sync:excel` -> 68 tempat `published (verified)`, 6 tempat `needs_review`, 8 nama tempat dikoreksi.
+- `npm run verify:places` -> OK (74 file valid, 68 published, 6 needs_review, 68 URL Google Maps unik).
+- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` pada 30 file Astro/TS; membangun **88 halaman HTML** + `/sitemap.xml`.
+- `npm run audit:site` -> `Audit Sprint 7 OK`: **88 halaman HTML valid**, **2.519 tautan/aset internal utuh**, **86 URL di `sitemap.xml`**, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link.
 
 ## Isu dan pertanyaan terbuka
 - Lihat `docs/OPEN_QUESTIONS.md` bagian Masih terbuka (4 butir, tidak memblokir Sprint 4). Pengisian `mapsLinks` dapat ditahan sementara dan dicicil saat pemilik siap mempublikasikan listing (`D-021`).

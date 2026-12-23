@@ -6,23 +6,25 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Pondok Hijau"
 locationNoteRaw: "Komp. Pondok Hijau Indah"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/rMf3jRXfZesm4vHk7"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Bakery, Pastry, and Dessert"
   sourceIndex: 1
   sourceLine: 58
   rawLine: "1. Waroeng Snoepen (Komp. Pondok Hijau Indah)"
-sourceNotes: 
+sourceNotes:
   - "lokasi hanya nama kompleks"
 ---

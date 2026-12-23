@@ -11,6 +11,8 @@
     "astro": "astro",
     "verify:inventory": "python scripts/sprint0_verify_inventory.py",
     "verify:migration": "node scripts/sprint2_verify_migration.mjs",
+    "sync:excel": "python scripts/sync_from_excel.py",
+    "verify:places": "node scripts/verify_places.mjs",
     "audit:site": "node scripts/sprint7_audit.mjs"
   },
   "dependencies": {

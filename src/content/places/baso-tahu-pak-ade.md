@@ -1,12 +1,12 @@
 ---
 id: "baso-tahu-pak-ade"
-name: "Baso Tahu Pak Ade"
+name: "Baso Tahu Abah"
 category: "bakso-baso-tahu"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Saparua"
 locationNoteRaw: "Jl. Ternate, deket saparua"
 hasMultipleBranches: false
@@ -23,5 +23,6 @@ sourceTrace:
   sourceIndex: 1
   sourceLine: 28
   rawLine: "1. Baso Tahu Pak Ade (Jl. Ternate, deket saparua)"
-sourceNotes: []
+sourceNotes:
+  - "Koreksi nama oleh pemilik di Excel: \"Baso Tahu Pak Ade\" -> \"Baso Tahu Abah\"."
 ---

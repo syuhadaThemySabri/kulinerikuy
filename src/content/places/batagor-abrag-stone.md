@@ -6,23 +6,25 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Cihanjuang"
 locationNoteRaw: "Jl. Cihanjuang"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/WnQEE2yn9k1o6ADN7"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Baso tahu dan Batagor"
   sourceIndex: 5
   sourceLine: 32
   rawLine: "5. Batagor Abrag Stone (Jl. Cihanjuang)"
-sourceNotes: 
+sourceNotes:
   - "Verifikasi wilayah: Jl. Cihanjuang: cek kota/kabupaten"
 ---

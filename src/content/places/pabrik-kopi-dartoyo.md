@@ -6,23 +6,25 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Simpang Lima"
 locationNoteRaw: "Jl. Ahmad Yani, deket simpang lima, sebelahan sama baso avon"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/1eKsQp6MSZEWUqTh8"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Kopi dan Teh"
   sourceIndex: 13
   sourceLine: 81
   rawLine: "13. Pabrik Kopi Dartoyo (Jl. Ahmad Yani, deket simpang lima, sebelahan sama baso avon)"
-sourceNotes: 
+sourceNotes:
   - "bersebelahan dengan Mie Baso Bintang Avon menurut sumber"
 ---

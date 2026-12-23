@@ -4,26 +4,28 @@ name: "Kopi Toko Djawa"
 category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
-tags: 
+tags:
   - "multi-cabang"
 area: []
-proposedArea: 
+proposedArea:
   - "Braga"
 locationNoteRaw: "Jl. Braga, cuma ada cabangnya di tempat lain"
 hasMultipleBranches: true
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/MY79x82YfCoNQNeC6"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Kopi dan Teh"
   sourceIndex: 3
   sourceLine: 71
   rawLine: "3. Kopi Toko Djawa (Jl. Braga, cuma ada cabangnya di tempat lain)"
-sourceNotes: 
+sourceNotes:
   - "sumber: cuma ada cabangnya di tempat lain"
 ---

@@ -4,26 +4,28 @@ name: "Bolen Lilit Yogya"
 category: "roti-kue-pastry"
 classificationStatus: "proposed"
 foodTypes: []
-tags: 
+tags:
   - "multi-cabang"
 area: []
 proposedArea: []
 locationNoteRaw: ""
 hasMultipleBranches: true
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/g1wSSXUCYnoJi1tEA"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Bakery, Pastry, and Dessert"
   sourceIndex: 7
   sourceLine: 64
   rawLine: "7. Bolen Lilit Yogya"
-sourceNotes: 
+sourceNotes:
   - "tidak ada catatan lokasi di sumber"
   - "banyak cabang (konfirmasi pemilik), beberapa cabang akan dicantumkan lewat Google Maps"
 ---

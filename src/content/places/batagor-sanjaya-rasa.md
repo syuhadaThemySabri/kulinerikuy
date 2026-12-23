@@ -6,23 +6,25 @@ classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Cibadak"
 locationNoteRaw: "di persimpangan Jl. Cibadak-Jl. Pajagalan; sebrang CBA stationery"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/qdC8EAo1jqFgsHs86"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Baso tahu dan Batagor"
   sourceIndex: 6
   sourceLine: 33
   rawLine: "6. Batagor Sanjaya Rasa (di persimpangan Jl. Cibadak-Jl. Pajagalan; sebrang CBA stationery)"
-sourceNotes: 
+sourceNotes:
   - "lokasi berupa persimpangan, bukan satu nama jalan"
 ---

@@ -6,7 +6,7 @@ classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Lengkong"
 locationNoteRaw: "Jl. Lengkong Kecil"
 hasMultipleBranches: false
@@ -23,6 +23,6 @@ sourceTrace:
   sourceIndex: 9
   sourceLine: 66
   rawLine: "9. Taiyaki/Bungeoppang (Jl. Lengkong Kecil)"
-sourceNotes: 
+sourceNotes:
   - "tidak punya nama dagang, listing memakai nama produk; berjualan di Jl. Lengkong Kecil (konfirmasi pemilik)"
 ---

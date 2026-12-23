@@ -1,27 +1,30 @@
 ---
 id: "mie-ayam-pakde"
-name: "Mie Ayam Pakde"
+name: "Mie Ayam Baso Pakde"
 category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Pahlawan"
 locationNoteRaw: "Jl. Pahlawan, jalur kiri, samping SMP Istiqomah"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/WwjvbpMypqeCANJU8"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Soal Mie dan Baso"
   sourceIndex: 7
   sourceLine: 10
   rawLine: "7. Mie Ayam Pakde (Jl. Pahlawan, jalur kiri, samping SMP Istiqomah)"
-sourceNotes: []
+sourceNotes:
+  - "Koreksi nama oleh pemilik di Excel: \"Mie Ayam Pakde\" -> \"Mie Ayam Baso Pakde\"."
 ---

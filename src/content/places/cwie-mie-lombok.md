@@ -1,27 +1,30 @@
 ---
 id: "cwie-mie-lombok"
-name: "Cwie Mie Lombok"
+name: "Cwie Mie 87 (Bunderan Lombok)"
 category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Lombok"
 locationNoteRaw: "Jl. Lombok"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/Bm3NpnDQQ2UWRiiQ9"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Soal Mie dan Baso"
   sourceIndex: 8
   sourceLine: 11
   rawLine: "8. Cwie Mie Lombok (Jl. Lombok)"
-sourceNotes: []
+sourceNotes:
+  - "Koreksi nama oleh pemilik di Excel: \"Cwie Mie Lombok\" -> \"Cwie Mie 87 (Bunderan Lombok)\"."
 ---

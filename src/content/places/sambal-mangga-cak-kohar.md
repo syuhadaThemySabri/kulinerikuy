@@ -3,21 +3,23 @@ id: "sambal-mangga-cak-kohar"
 name: "Sambal Mangga Cak Kohar"
 category: "nasi-teman"
 classificationStatus: "owner_confirmed"
-foodTypes: 
+foodTypes:
   - "pecel ayam sambal mangga"
 tags: []
 area: []
-proposedArea: 
+proposedArea:
   - "Dipatiukur"
 locationNoteRaw: "Jl. Dipatiukur"
 hasMultipleBranches: false
-mapsLinks: []
-locationStatus: "unverified"
+mapsLinks:
+  - url: "https://maps.app.goo.gl/7Ac7pofmNm8qmSUh9"
+    verified: true
+locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Ayam, Bebek, Pecel, dan kawan-kawan"
