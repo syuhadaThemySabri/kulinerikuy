@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Sawunggaling"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Sawunggaling"
 hasMultipleBranches: false
 mapsLinks:

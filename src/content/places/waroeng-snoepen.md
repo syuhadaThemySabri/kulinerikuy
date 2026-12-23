@@ -5,9 +5,11 @@ category: "roti-kue-pastry"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Gegerkalong & Setiabudi"
 proposedArea:
   - "Pondok Hijau"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Komp. Pondok Hijau Indah"
 hasMultipleBranches: false
 mapsLinks:

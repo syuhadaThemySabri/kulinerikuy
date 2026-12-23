@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Bengawan"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Bengawan"
 hasMultipleBranches: false
 mapsLinks:

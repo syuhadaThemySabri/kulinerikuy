@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Braga & Alun-Alun"
 proposedArea:
   - "Alkateri"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Alkateri"
 hasMultipleBranches: false
 mapsLinks:

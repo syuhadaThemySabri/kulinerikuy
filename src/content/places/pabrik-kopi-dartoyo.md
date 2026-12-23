@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Kosambi & Simpang Lima"
 proposedArea:
   - "Simpang Lima"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Ahmad Yani, deket simpang lima, sebelahan sama baso avon"
 hasMultipleBranches: false
 mapsLinks:

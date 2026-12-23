@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Sarijadi & Pasteur"
 proposedArea:
   - "Sarimadu"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Sarimadu"
 hasMultipleBranches: false
 mapsLinks:

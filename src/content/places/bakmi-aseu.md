@@ -8,9 +8,11 @@ tags:
   - "masuk-gang"
   - "tendaan"
   - "ada-cerita"
-area: []
+area:
+  - "Astana Anyar & Cibadak"
 proposedArea:
   - "Astana Anyar"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Gg. Siti, Karanganyar, Astanaanyar"
 hasMultipleBranches: false
 mapsLinks:

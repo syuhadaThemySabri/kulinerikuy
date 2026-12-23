@@ -5,9 +5,11 @@ category: "soto-sop"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Riau"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Riau"
 hasMultipleBranches: false
 mapsLinks:

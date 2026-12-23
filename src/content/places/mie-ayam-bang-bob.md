@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Tubagus Ismail"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Tubagus Ismail"
 hasMultipleBranches: false
 mapsLinks:

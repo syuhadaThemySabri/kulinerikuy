@@ -6,9 +6,11 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "pujasera"
-area: []
+area:
+  - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Imam Bonjol"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Imam Bonjol, di pujasera gitu tempatnya"
 hasMultipleBranches: false
 mapsLinks:

@@ -6,9 +6,11 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "multi-cabang"
-area: []
+area:
+  - "Dago"
 proposedArea:
   - "Dago"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Bukit Dago Selatan; ada beberapa cabang lain"
 hasMultipleBranches: true
 mapsLinks:

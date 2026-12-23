@@ -6,9 +6,11 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "multi-cabang"
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Braga"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Braga, cuma ada cabangnya di tempat lain"
 hasMultipleBranches: true
 mapsLinks:

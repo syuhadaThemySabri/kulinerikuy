@@ -5,9 +5,11 @@ category: "western-mancanegara"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Lengkong & Burangrang"
 proposedArea:
   - "Lengkong"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Lengkong Kecil"
 hasMultipleBranches: false
 mapsLinks:

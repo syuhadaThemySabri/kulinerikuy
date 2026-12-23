@@ -5,9 +5,11 @@ category: "jajanan-cemilan"
 classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Bengawan"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Bengawan"
 hasMultipleBranches: false
 mapsLinks:

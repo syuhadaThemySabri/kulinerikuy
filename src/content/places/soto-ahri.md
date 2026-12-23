@@ -5,9 +5,11 @@ category: "soto-sop"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Buah Batu & Turangga"
 proposedArea:
   - "Buah Batu"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Kayuagung II, Buah Batu"
 hasMultipleBranches: false
 mapsLinks:

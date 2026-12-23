@@ -6,9 +6,11 @@ classificationStatus: "owner_confirmed"
 foodTypes: []
 tags:
   - "ada-cerita"
-area: []
+area:
+  - "Kosambi & Simpang Lima"
 proposedArea:
   - "Simpang Lima"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. A. Yani, deket simpang lima"
 hasMultipleBranches: false
 mapsLinks:

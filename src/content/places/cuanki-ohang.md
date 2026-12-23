@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Saninten"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Saninten, depan masjid Al-Lathiif"
 hasMultipleBranches: false
 mapsLinks:

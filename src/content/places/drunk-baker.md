@@ -5,9 +5,11 @@ category: "roti-kue-pastry"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Cihapit"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Cihapit"
 hasMultipleBranches: false
 mapsLinks:

@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Braga & Alun-Alun"
 proposedArea:
   - "Banceuy"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Banceuy"
 hasMultipleBranches: false
 mapsLinks:

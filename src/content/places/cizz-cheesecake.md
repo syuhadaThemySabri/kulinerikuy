@@ -5,9 +5,11 @@ category: "roti-kue-pastry"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Lengkong & Burangrang"
 proposedArea:
   - "Laswi"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Laswi"
 hasMultipleBranches: false
 mapsLinks:

@@ -6,9 +6,11 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "masuk-gang"
-area: []
+area:
+  - "Pahlawan & Suci"
 proposedArea:
   - "Hasan Mustopa"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Khp Hasan Mustopa Gg. Pelita II, rada masuk ke gang"
 hasMultipleBranches: false
 mapsLinks:

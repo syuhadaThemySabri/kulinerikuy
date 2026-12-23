@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Buah Batu & Turangga"
 proposedArea:
   - "Buah Batu"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Pasir Salam, Buah Batu"
 hasMultipleBranches: false
 mapsLinks:

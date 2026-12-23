@@ -5,9 +5,11 @@ category: "nasi-teman"
 classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Dago"
 proposedArea:
   - "Sekejolang"
+cityOrRegency: "Kabupaten Bandung"
 locationNoteRaw: "Jl. Sekejolang; Tahura ke atas lagi, malah lebih deket ke Tebing Keraton"
 hasMultipleBranches: false
 mapsLinks:

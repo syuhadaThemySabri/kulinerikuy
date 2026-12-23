@@ -5,9 +5,11 @@ category: "bakso-baso-tahu"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Astana Anyar & Cibadak"
 proposedArea:
   - "Cibadak"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "di persimpangan Jl. Cibadak-Jl. Pajagalan; sebrang CBA stationery"
 hasMultipleBranches: false
 mapsLinks:

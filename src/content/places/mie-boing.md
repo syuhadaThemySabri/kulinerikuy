@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Lengkong & Burangrang"
 proposedArea:
   - "Lengkong"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Jati, masuknya dari jalan Lengkong Besar"
 hasMultipleBranches: false
 mapsLinks:

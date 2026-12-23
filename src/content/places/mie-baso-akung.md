@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Lengkong & Burangrang"
 proposedArea:
   - "Lodaya"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Lodaya"
 hasMultipleBranches: false
 mapsLinks:

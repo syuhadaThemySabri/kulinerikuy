@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Paskal & Pajajaran"
 proposedArea:
   - "Arjuna"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Arjuna"
 hasMultipleBranches: false
 mapsLinks:

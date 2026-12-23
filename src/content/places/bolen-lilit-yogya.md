@@ -6,8 +6,10 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "multi-cabang"
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea: []
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: ""
 hasMultipleBranches: true
 mapsLinks:

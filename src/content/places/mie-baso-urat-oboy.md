@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Ciateul & Sawah Kurung"
 proposedArea:
   - "Sawahkurung"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Sawahkurung; deket peetigaan Jl. Ciateul"
 hasMultipleBranches: false
 mapsLinks:

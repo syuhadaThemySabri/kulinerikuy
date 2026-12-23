@@ -5,9 +5,11 @@ category: "bakso-baso-tahu"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihanjuang"
 proposedArea:
   - "Cihanjuang"
+cityOrRegency: "Kabupaten Bandung Barat"
 locationNoteRaw: "Jl. Cihanjuang"
 hasMultipleBranches: false
 mapsLinks:

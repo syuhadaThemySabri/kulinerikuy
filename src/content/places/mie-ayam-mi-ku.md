@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Kibagus Rangin"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Kibagus Rangin; belakang PGII 1"
 hasMultipleBranches: false
 mapsLinks:

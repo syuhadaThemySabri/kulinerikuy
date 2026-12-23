@@ -6,9 +6,11 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "multi-cabang"
-area: []
+area:
+  - "Lengkong & Burangrang"
 proposedArea:
   - "Tubagus Ismail"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Tubagus Ismail, cuma dia banyak cabangnya, cek aja"
 hasMultipleBranches: true
 mapsLinks:

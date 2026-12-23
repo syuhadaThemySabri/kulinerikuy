@@ -6,9 +6,11 @@ classificationStatus: "owner_confirmed"
 foodTypes:
   - "pecel ayam sambal mangga"
 tags: []
-area: []
+area:
+  - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Dipatiukur"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Dipatiukur"
 hasMultipleBranches: false
 mapsLinks:

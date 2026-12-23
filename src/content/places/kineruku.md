@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Gegerkalong & Setiabudi"
 proposedArea:
   - "Hegarmanah"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Hegarmanah"
 hasMultipleBranches: false
 mapsLinks:

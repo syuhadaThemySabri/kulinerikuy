@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Lengkong & Burangrang"
 proposedArea:
   - "Talaga Bodas"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Talaga Bodas"
 hasMultipleBranches: false
 mapsLinks:

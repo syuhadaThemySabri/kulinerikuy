@@ -5,9 +5,11 @@ category: "bakso-baso-tahu"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Ciateul & Sawah Kurung"
 proposedArea:
   - "Ciateul"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Ciateul"
 hasMultipleBranches: false
 mapsLinks:

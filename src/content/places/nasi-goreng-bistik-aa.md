@@ -5,9 +5,11 @@ category: "nasi-teman"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Astana Anyar & Cibadak"
 proposedArea:
   - "Astana Anyar"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Astana Anyar"
 hasMultipleBranches: false
 mapsLinks:

@@ -5,9 +5,11 @@ category: "sate-satean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Pahlawan & Suci"
 proposedArea:
   - "Sukaluyu"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. PHH. Mustofa, deket jalan masuk komplek Sukaluyu"
 hasMultipleBranches: false
 mapsLinks:

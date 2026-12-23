@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Dipatiukur"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. DIpatiukur"
 hasMultipleBranches: false
 mapsLinks:

@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Antapani"
 proposedArea:
   - "Gelap Nyawang"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Gelap Nyawang, deket masjid Salman ITB"
 hasMultipleBranches: false
 mapsLinks:

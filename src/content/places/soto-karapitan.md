@@ -6,9 +6,11 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "tendaan"
-area: []
+area:
+  - "Lengkong & Burangrang"
 proposedArea:
   - "Karapitan"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Karapitan, tendaan begitu dia"
 hasMultipleBranches: false
 mapsLinks:

@@ -117,3 +117,12 @@ Aksi selesai:
 - Menjalankan `npm run sync:excel` dan `npm run verify:places`: 68 tempat menjadi `locationStatus: "verified"` & `contentStatus: "published"`, 8 nama usaha dikoreksi, 6 tempat kosong (`lomie-telkom`, `mie-baso-pangsit-miskam`, `baso-tahu-pak-ade`, `d-okeh`, `reds-dipo-seafood`, `taiyaki-bungeoppang`) tetap di `needs_review`, dan `area` dibiarkan kosong sesuai arahan pemilik untuk ditelusuri dari link Maps pada langkah berikutnya.
 - Menjalankan `npm run build` dan `npm run audit:site`: 88 halaman HTML terbangun (termasuk 68 halaman `/tempat/<slug>/`), 2.519 tautan/aset internal utuh, 86 URL di `sitemap.xml`, 0 error, 0 em dash, 0 broken link.
 Sisa pekerjaan: menelusuri link Google Maps 68 tempat untuk mengisi `area` populer yang akurat, lalu melengkapi data opsional (cabang tambahan, rating/repeat order, 6 tempat kosong, nama publik final).
+
+
+## 2026-12-23 (lanjutan): Penelusuran 68 tautan Google Maps -> 16 area populer & wilayah (cityOrRegency)
+Aksi selesai:
+- Menelusuri redirect dan koordinat seluruh 68 tautan Google Maps yang diisi pemilik serta reverse-geocode alamat (jalan, kelurahan, kota/kabupaten) via OpenStreetMap Nominatim.
+- Menemukan dan menyelaraskan beberapa perbedaan antara catatan awal dan titik Google Maps aktual (mis. `ojiisan-ramen` di Antapani, `wheels-coffee-roastery` & `tsukamie-noodle-bar` & `bolen-kartika-sari` di Dago, `kopi-toko-djawa` & `bolen-lilit-yogya` di Cihapit & Riau, `batagor-h-isan` di Lengkong & Burangrang, serta wilayah Kabupaten Bandung untuk `mie-ayam-tulus` & `warung-perkedel-ibu-kokom` dan Kabupaten Bandung Barat untuk `batagor-abrag-stone`).
+- Membuat dan menjalankan `scripts/apply_resolved_areas.py` untuk mengisi `area` (16 area populer Bandung Raya) dan `cityOrRegency` pada seluruh 68 tempat `published`, sehingga dropdown filter **Area Populer** di `/direktori/` resmi aktif.
+- Menjalankan `npm run verify:places`, `npm run build`, dan `npm run audit:site`: 88 halaman HTML valid, 0 error, 0 broken link, lalu commit & push ke `origin/main`.
+Sisa pekerjaan: keputusan akhir peluncuran Sprint 8 (nama publik final, 6 tempat tersisa, cabang tambahan, dan cicil rating/repeat order).

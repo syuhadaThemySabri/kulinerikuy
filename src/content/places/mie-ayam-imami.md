@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Buah Batu & Turangga"
 proposedArea:
   - "Turangga"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Turangga"
 hasMultipleBranches: false
 mapsLinks:

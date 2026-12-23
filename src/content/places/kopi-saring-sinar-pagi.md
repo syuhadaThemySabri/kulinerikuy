@@ -6,9 +6,11 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "sarapan-pagi"
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Lombok"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Lombok, cuma buka pagi sampe agak siang buat sarapan"
 hasMultipleBranches: false
 mapsLinks:

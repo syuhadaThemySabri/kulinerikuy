@@ -23,13 +23,14 @@ Terakhir diperbarui: 2026-12-22
 - Sprint 6: selesai dan disetujui (`db77240`).
 - Sprint 7: selesai (`22e4b28`).
 - Sprint 8 (Tahap 1 — Sinkronisasi Data): selesai pada 2026-12-23 (`scripts/sync_from_excel.py` & `scripts/verify_places.mjs` dibangun; 68 dari 74 tempat sudah tersinkron dari Excel dengan tautan Google Maps valid ke status `published` & `verified`, 8 nama tempat dikoreksi, 6 tempat tanpa link Maps tetap aman di `needs_review`).
-- Sprint 8 (Tahap 2 — Penelusuran Area & Peluncuran): berikutnya menelusuri tautan Google Maps untuk mengisi `area` populer terverifikasi, lalu keputusan akhir peluncuran (nama publik, 6 tempat tersisa, cabang tambahan, rating/repeat order).
+- Sprint 8 (Tahap 2 — Penelusuran Area): selesai pada 2026-12-23 (seluruh 68 tautan Google Maps ditelusuri koordinat & alamatnya via redirect + reverse geocode OSM; 68 tempat `published` kini memiliki `area` terverifikasi dalam 16 area populer dan `cityOrRegency` akurat sehingga filter Area di `/direktori/` resmi aktif).
+- Sprint 8 (Peluncuran Final): tinggal menunggu keputusan akhir pemilik (nama publik final, status 6 tempat tersisa, cabang tambahan, serta rating/repeat order bertahap).
 
 ## Struktur saat ini
 - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `.github/workflows/deploy.yml`.
 - `src/content.config.ts`: definisi koleksi `places` dan `stories`.
 - `src/data/`: `site.ts`, `categories.ts`, `tags.ts`, `schemas.ts`, `validatePlaces.ts`.
-- `src/content/places/`: 74 file Markdown (`<id>.md`): **68 `published` (`locationStatus: verified`, `mapsLinks` terverifikasi)** + **6 `needs_review` (`unverified`, `mapsLinks: []`)**, seluruhnya `visited: true`, 5 tertaut ke `storySlug`, 4 memuat `personalRating` eksplisit.
+- `src/content/places/`: 74 file Markdown (`<id>.md`): **68 `published` (`locationStatus: verified`, `mapsLinks` terverifikasi, `area` dalam 16 area populer, `cityOrRegency` terisi)** + **6 `needs_review` (`unverified`, `mapsLinks: []`)**, seluruhnya `visited: true`, 5 tertaut ke `storySlug`, 4 memuat `personalRating` eksplisit.
 - `src/content/stories/`: 5 artikel cerita panjang (`mie-123.md`, `bakmi-aseu.md`, `tsukamie-noodle-bar.md`, `mie-baso-pangsit-miskam.md`, `mie-baso-bintang-avon.md`) berstatus `published`.
 - `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`.
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.

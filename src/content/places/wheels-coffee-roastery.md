@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Dago"
 proposedArea:
   - "Riau"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Riau, di The Heritage Riau yang ada Uniqlo, lantai 2"
 hasMultipleBranches: false
 mapsLinks:

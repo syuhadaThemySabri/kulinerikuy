@@ -5,9 +5,11 @@ category: "jajanan-cemilan"
 classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Lengkong & Burangrang"
 proposedArea:
   - "Gatot Subroto"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Gatot Subroto"
 hasMultipleBranches: false
 mapsLinks:

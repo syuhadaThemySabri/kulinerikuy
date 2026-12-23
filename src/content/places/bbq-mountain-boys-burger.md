@@ -5,9 +5,11 @@ category: "western-mancanegara"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Paskal & Pajajaran"
 proposedArea:
   - "Paskal"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Di komplek ruko paskal hypersquare"
 hasMultipleBranches: false
 mapsLinks:

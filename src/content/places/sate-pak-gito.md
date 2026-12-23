@@ -5,9 +5,11 @@ category: "sate-satean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Cihapit"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Taman Cibeunying Utara, deket Cihapit"
 hasMultipleBranches: false
 mapsLinks:

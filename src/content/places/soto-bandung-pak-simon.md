@@ -5,9 +5,11 @@ category: "soto-sop"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Astana Anyar & Cibadak"
 proposedArea:
   - "Cibadak"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Cibadak"
 hasMultipleBranches: false
 mapsLinks:

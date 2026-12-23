@@ -5,9 +5,11 @@ category: "jajanan-cemilan"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Sekeloa"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Sekeloa, deket DU"
 hasMultipleBranches: false
 mapsLinks:

@@ -5,9 +5,11 @@ category: "sate-satean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Gandapura"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Gandapura"
 hasMultipleBranches: false
 mapsLinks:

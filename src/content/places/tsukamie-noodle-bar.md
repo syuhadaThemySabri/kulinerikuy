@@ -6,9 +6,11 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "ada-cerita"
-area: []
+area:
+  - "Dago"
 proposedArea:
   - "Dipatiukur"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. H. Wasid, dari DU agak masuk-masuk dikit"
 hasMultipleBranches: false
 mapsLinks:

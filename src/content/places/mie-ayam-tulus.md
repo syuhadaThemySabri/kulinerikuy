@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Kopo"
 proposedArea:
   - "Kopo"
+cityOrRegency: "Kabupaten Bandung"
 locationNoteRaw: "Kopo Permai; rada jauh, tapi kalo ke Kopo, sekalian hunting ke tempat di Kopo juga biar ga bolak-balik"
 hasMultipleBranches: false
 mapsLinks:

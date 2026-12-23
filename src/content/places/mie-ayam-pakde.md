@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Pahlawan & Suci"
 proposedArea:
   - "Pahlawan"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Pahlawan, jalur kiri, samping SMP Istiqomah"
 hasMultipleBranches: false
 mapsLinks:

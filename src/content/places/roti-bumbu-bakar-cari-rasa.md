@@ -5,9 +5,11 @@ category: "roti-kue-pastry"
 classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Kosambi & Simpang Lima"
 proposedArea:
   - "Kosambi"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. A. Yani, deket pasar kosambi"
 hasMultipleBranches: false
 mapsLinks:

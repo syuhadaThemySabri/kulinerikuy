@@ -5,9 +5,11 @@ category: "roti-kue-pastry"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Dipatiukur"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Pager Gunung, deket DU"
 hasMultipleBranches: false
 mapsLinks:

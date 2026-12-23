@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Ciliwung"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Ciliwung, deket perempatan yang ada wings o wings dan kimia farma"
 hasMultipleBranches: false
 mapsLinks:

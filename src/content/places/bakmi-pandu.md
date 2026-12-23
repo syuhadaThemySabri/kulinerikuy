@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Paskal & Pajajaran"
 proposedArea:
   - "Pandu"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Pandu, depan gereja"
 hasMultipleBranches: false
 mapsLinks:

@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "owner_confirmed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Kosambi & Simpang Lima"
 proposedArea:
   - "Naripan"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Naripan"
 hasMultipleBranches: false
 mapsLinks:

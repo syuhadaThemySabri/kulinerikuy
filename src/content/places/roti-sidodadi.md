@@ -5,9 +5,11 @@ category: "roti-kue-pastry"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Braga & Alun-Alun"
 proposedArea:
   - "Otista"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Otista, pasar baru ke sana dikit"
 hasMultipleBranches: false
 mapsLinks:

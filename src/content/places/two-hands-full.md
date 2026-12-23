@@ -5,9 +5,11 @@ category: "kopi-teh"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Dago"
 proposedArea:
   - "Dago"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Dago"
 hasMultipleBranches: false
 mapsLinks:

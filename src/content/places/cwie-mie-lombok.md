@@ -5,9 +5,11 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Lombok"
+cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Lombok"
 hasMultipleBranches: false
 mapsLinks:
