@@ -10,8 +10,10 @@ area:
   - "Lengkong & Burangrang"
 proposedArea:
   - "Tubagus Ismail"
+district: "Lengkong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Tubagus Ismail, cuma dia banyak cabangnya, cek aja"
+addressText: "Jalan Lodaya, Lingkar Selatan, Lengkong, Kota Bandung"
 hasMultipleBranches: true
 mapsLinks:
   - url: "https://maps.app.goo.gl/yAk7QJ5YuzqSb4Uo7"

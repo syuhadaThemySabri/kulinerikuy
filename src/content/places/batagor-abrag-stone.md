@@ -11,6 +11,7 @@ proposedArea:
   - "Cihanjuang"
 cityOrRegency: "Kabupaten Bandung Barat"
 locationNoteRaw: "Jl. Cihanjuang"
+addressText: "Jalan Cihanjuang, Cihanjuang, Kabupaten Bandung Barat"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/WnQEE2yn9k1o6ADN7"

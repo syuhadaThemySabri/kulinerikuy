@@ -9,8 +9,10 @@ area:
   - "Paskal & Pajajaran"
 proposedArea:
   - "Pandu"
+district: "Cicendo"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Pandu, depan gereja"
+addressText: "Jalan Pandu, Pamoyanan, Cicendo, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/UfdvK1oBenQwbKTV7"

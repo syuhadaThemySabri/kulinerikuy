@@ -9,8 +9,10 @@ area:
   - "Buah Batu & Turangga"
 proposedArea:
   - "Buah Batu"
+district: "Lengkong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Kayuagung II, Buah Batu"
+addressText: "Jalan Kayuagung II, Turangga, Lengkong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/LMEM69cDDrvgBhRS7"

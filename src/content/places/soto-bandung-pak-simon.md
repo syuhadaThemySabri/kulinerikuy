@@ -9,8 +9,10 @@ area:
   - "Astana Anyar & Cibadak"
 proposedArea:
   - "Cibadak"
+district: "Astanaanyar"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Cibadak"
+addressText: "Jalan Cibadak, Karanganyar, Astanaanyar, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/7uMuBJ7xh9y8NPbj6"

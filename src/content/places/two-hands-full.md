@@ -9,8 +9,10 @@ area:
   - "Dago"
 proposedArea:
   - "Dago"
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Dago"
+addressText: "Jalan Ir. H. Djuanda, Lebak Gede, Coblong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/EP9GrevXBS4Pf6UX8"

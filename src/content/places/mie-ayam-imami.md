@@ -9,8 +9,10 @@ area:
   - "Buah Batu & Turangga"
 proposedArea:
   - "Turangga"
+district: "Lengkong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Turangga"
+addressText: "Jalan Turangga, Lingkar Selatan, Lengkong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/7Ur9XBtTfvgTCDms6"

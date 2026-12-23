@@ -9,8 +9,10 @@ tags:
 area:
   - "Dago"
 proposedArea: []
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: ""
+addressText: "Jalan Ir. H. Djuanda, Lebak Siliwangi, Coblong, Kota Bandung"
 hasMultipleBranches: true
 mapsLinks:
   - url: "https://maps.app.goo.gl/JYm6sXe2XQDwJ5MG7"

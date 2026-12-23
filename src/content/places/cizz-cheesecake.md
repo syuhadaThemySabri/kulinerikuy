@@ -9,8 +9,10 @@ area:
   - "Lengkong & Burangrang"
 proposedArea:
   - "Laswi"
+district: "Batununggal"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Laswi"
+addressText: "Jalan Laswi, Kacapiring, Batununggal, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/QopnJXLoxCBnT6yw9"

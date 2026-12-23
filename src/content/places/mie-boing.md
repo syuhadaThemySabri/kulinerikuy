@@ -9,8 +9,10 @@ area:
   - "Lengkong & Burangrang"
 proposedArea:
   - "Lengkong"
+district: "Lengkong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Jati, masuknya dari jalan Lengkong Besar"
+addressText: "Jalan Jati, Paledang, Lengkong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/BwryM86AN3tZocQRA"

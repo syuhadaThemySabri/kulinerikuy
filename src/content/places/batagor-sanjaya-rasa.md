@@ -9,8 +9,10 @@ area:
   - "Astana Anyar & Cibadak"
 proposedArea:
   - "Cibadak"
+district: "Astanaanyar"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "di persimpangan Jl. Cibadak-Jl. Pajagalan; sebrang CBA stationery"
+addressText: "Jalan Cibadak, Karanganyar, Astanaanyar, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/qdC8EAo1jqFgsHs86"

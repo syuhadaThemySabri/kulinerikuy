@@ -9,8 +9,10 @@ area:
   - "Lengkong & Burangrang"
 proposedArea:
   - "Gatot Subroto"
+district: "Lengkong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Gatot Subroto"
+addressText: "Jalan Jenderal Gatot Subroto, Malabar, Lengkong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/URrR33dNwX88ZhFn7"

@@ -10,8 +10,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Lombok"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Lombok, cuma buka pagi sampe agak siang buat sarapan"
+addressText: "Jalan Mataram, Cihapit, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/txcwYtU1MCxPTCzLA"

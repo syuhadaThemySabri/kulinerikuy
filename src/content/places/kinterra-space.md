@@ -9,8 +9,10 @@ area:
   - "Lengkong & Burangrang"
 proposedArea:
   - "Talaga Bodas"
+district: "Lengkong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Talaga Bodas"
+addressText: "Jalan Talaga Bodas, Malabar, Lengkong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/xCh1jRrDcduM5k168"

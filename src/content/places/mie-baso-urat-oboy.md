@@ -9,8 +9,10 @@ area:
   - "Ciateul & Sawah Kurung"
 proposedArea:
   - "Sawahkurung"
+district: "Regol"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Sawahkurung; deket peetigaan Jl. Ciateul"
+addressText: "Jalan Sawah Kurung Raya, Ciateul, Regol, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/e2xDxj7wmLGXDrC78"

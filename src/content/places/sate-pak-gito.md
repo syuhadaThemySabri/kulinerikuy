@@ -9,8 +9,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Cihapit"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Taman Cibeunying Utara, deket Cihapit"
+addressText: "Jalan Lombok, Citarum, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/cajbyFQwKkvkXsoG6"

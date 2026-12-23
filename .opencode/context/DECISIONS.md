@@ -73,3 +73,7 @@ Keputusan:
 
 ## D-022 (2026-12-22): Penilaian pribadi (Rating Overall & Dateng Lagi / Repeat Order) pada listing dan cerita
 Keputusan: atas permintaan pemilik proyek (mengacu gaya ringkasan penilaian seperti Female Daily), setiap listing (`places`) dan cerita (`stories`) mendukung dua field opsional: `personalRating` (`1` sampai `5`) dan `wouldRevisit` (`boolean`: `Ya, mau balik lagi` / `Tidak, cukup sekali`). Ditampilkan lewat komponen `VerdictStrip.astro` di bagian bawah `PlaceCard`, halaman detail tempat, dan halaman cerita, **hanya jika nilainya benar-benar diisi pemilik** (tidak pernah mengarang skor atau keputusan dateng lagi). Status: final.
+
+
+## D-023 (2026-12-23): Titik Google Maps sebagai acuan tunggal lokasi publik (menggantikan catatan awal .txt yang usang)
+Keputusan: untuk seluruh listing `published`, alamat dan area yang tampil ke publik (`addressText`, `area`, `cityOrRegency`) diambil sepenuhnya dari titik Google Maps yang diisi pemilik, **bukan** dari catatan lama di `KULINERIKUY.txt` (karena sebagian cabang di catatan lama sudah tutup atau tidak relevan, mis. Batagor H. Isan di Tubagus Ismail). Untuk usaha multi-cabang, link Google Maps yang tercantum adalah cabang spesifik yang pernah didatangi langsung oleh pemilik. Catatan mentah `locationNoteRaw` tetap disimpan di frontmatter sebagai jejak audit historis, tetapi tidak ditampilkan maupun diindeks pencarian saat `addressText` terverifikasi tersedia. Status: final.

@@ -9,8 +9,10 @@ area:
   - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Sawunggaling"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Sawunggaling"
+addressText: "Jalan Sawunggaling, Tamansari, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/b92dRP6Qq7iEMfQm7"

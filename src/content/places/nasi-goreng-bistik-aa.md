@@ -9,8 +9,10 @@ area:
   - "Astana Anyar & Cibadak"
 proposedArea:
   - "Astana Anyar"
+district: "Astanaanyar"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Astana Anyar"
+addressText: "Jalan Astana Anyar, Nyengseret, Astanaanyar, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/UeY4NzCro2XxSZQEA"

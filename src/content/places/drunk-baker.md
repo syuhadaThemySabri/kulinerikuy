@@ -9,8 +9,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Cihapit"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Cihapit"
+addressText: "Jalan Cihapit, Cihapit, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/eo6sJixjs9zKzebe8"

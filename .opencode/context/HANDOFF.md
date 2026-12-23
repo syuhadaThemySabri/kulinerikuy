@@ -4,7 +4,7 @@
 Direktori kuliner personal Bandung Raya. Astro 5 + Content Layer + GitHub Pages (`base: '/kulinerikuy'`), statis, gratis, mobile-first, ramah lintas usia. Root `D:\Project\Kuliner`. Rencana di `docs/PROJECT_PLAN.md`, arah desain & suara tulisan di `docs/DESIGN.md`.
 
 ## 2. Current Status
-Sprint 0 sampai Sprint 7 tuntas, 68 tempat sudah `published` dengan link Google Maps terverifikasi, dan seluruh 68 tempat tersebut kini juga memiliki `area` (16 area populer Bandung Raya) serta `cityOrRegency` hasil penelusuran langsung dari koordinat link Google Maps sehingga filter Area di `/direktori/` resmi aktif.
+Sprint 0 sampai Sprint 7 tuntas. Seluruh **68 tempat `published`** kini menggunakan titik Google Maps sebagai acuan tunggal lokasi publik (`D-023`: `addressText`, `area` dalam 16 area populer, `cityOrRegency`, dan tombol Google Maps untuk cabang yang didatangi langsung; catatan `.txt` lama yang usang tidak ditampilkan ke publik). Enam tempat tanpa link Maps tetap aman di `needs_review`.
 
 ## 3. Verified Findings
 - `python scripts/apply_resolved_areas.py` & `npm run verify:places` -> OK (74 file valid: 68 published dengan `area` + `cityOrRegency` + 68 URL Maps unik, 6 needs_review).

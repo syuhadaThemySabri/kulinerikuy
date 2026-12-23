@@ -9,8 +9,10 @@ area:
   - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Tubagus Ismail"
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Tubagus Ismail"
+addressText: "Jalan Sadang Luhur, Sekeloa, Coblong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/vmLgVLBC7N4B1PEE8"

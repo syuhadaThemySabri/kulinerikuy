@@ -9,8 +9,10 @@ area:
   - "Sarijadi & Pasteur"
 proposedArea:
   - "Sarimadu"
+district: "Sukajadi"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Sarimadu"
+addressText: "Griya Mas, Sukawarna, Sukajadi, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/dxHhUow81mwT6jFh8"

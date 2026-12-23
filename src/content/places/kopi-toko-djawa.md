@@ -10,8 +10,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Braga"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Braga, cuma ada cabangnya di tempat lain"
+addressText: "Jalan L.L. RE. Martadinata, Cihapit, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: true
 mapsLinks:
   - url: "https://maps.app.goo.gl/MY79x82YfCoNQNeC6"

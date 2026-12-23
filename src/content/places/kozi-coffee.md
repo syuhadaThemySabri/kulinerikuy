@@ -10,8 +10,10 @@ area:
   - "Dago"
 proposedArea:
   - "Dago"
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Bukit Dago Selatan; ada beberapa cabang lain"
+addressText: "Jalan Bukit Dago Utara, Dago, Coblong, Kota Bandung"
 hasMultipleBranches: true
 mapsLinks:
   - url: "https://maps.app.goo.gl/CJTxp9Y7a6LBjpSk6"

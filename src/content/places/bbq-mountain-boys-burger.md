@@ -9,8 +9,10 @@ area:
   - "Paskal & Pajajaran"
 proposedArea:
   - "Paskal"
+district: "Cicendo"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Di komplek ruko paskal hypersquare"
+addressText: "Jalan Industri, Arjuna, Cicendo, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/Gthn78awwroD3GhF6"

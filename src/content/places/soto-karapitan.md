@@ -10,8 +10,10 @@ area:
   - "Lengkong & Burangrang"
 proposedArea:
   - "Karapitan"
+district: "Lengkong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Karapitan, tendaan begitu dia"
+addressText: "Jalan Karapitan, Paledang, Lengkong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/P2AM3ykX7MwNstJk8"

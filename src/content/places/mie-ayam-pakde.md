@@ -9,8 +9,10 @@ area:
   - "Pahlawan & Suci"
 proposedArea:
   - "Pahlawan"
+district: "Cibeunying Kaler"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Pahlawan, jalur kiri, samping SMP Istiqomah"
+addressText: "Jalan Pahlawan, Sukaluyu, Cibeunying Kaler, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/WwjvbpMypqeCANJU8"

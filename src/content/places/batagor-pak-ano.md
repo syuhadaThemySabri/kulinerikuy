@@ -9,8 +9,10 @@ area:
   - "Ciateul & Sawah Kurung"
 proposedArea:
   - "Ciateul"
+district: "Regol"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Ciateul"
+addressText: "Jalan Ibu Inggit Ganarsih, Ciateul, Regol, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/sFKpMHwgVrbQiw3v7"

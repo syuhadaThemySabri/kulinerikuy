@@ -9,8 +9,10 @@ area:
   - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Dipatiukur"
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Dipatiukur"
+addressText: "Jalan Hasanudin, Lebak Gede, Coblong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/NDAMpUr1XgS6iZ6Q9"

@@ -9,8 +9,10 @@ area:
   - "Braga & Alun-Alun"
 proposedArea:
   - "Banceuy"
+district: "Sumur Bandung"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Banceuy"
+addressText: "Jalan Pecinan Lama, Braga, Sumur Bandung, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/wHw27W7pNRCGV2YC6"

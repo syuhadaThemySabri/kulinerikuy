@@ -9,8 +9,10 @@ area:
   - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Dipatiukur"
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Pager Gunung, deket DU"
+addressText: "Jalan Pagergunung, Lebak Gede, Coblong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/BGUsw2VubuiCfgxu8"

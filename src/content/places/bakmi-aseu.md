@@ -12,8 +12,10 @@ area:
   - "Astana Anyar & Cibadak"
 proposedArea:
   - "Astana Anyar"
+district: "Astanaanyar"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Gg. Siti, Karanganyar, Astanaanyar"
+addressText: "Gang Siti, Karanganyar, Astanaanyar, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/4DHpu51f5SpLeQxi8"

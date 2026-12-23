@@ -9,8 +9,10 @@ area:
   - "Gegerkalong & Setiabudi"
 proposedArea:
   - "Pondok Hijau"
+district: "Sukasari"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Komp. Pondok Hijau Indah"
+addressText: "Jalan Abadi II, Gegerkalong, Sukasari, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/rMf3jRXfZesm4vHk7"

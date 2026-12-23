@@ -9,8 +9,10 @@ area:
   - "Braga & Alun-Alun"
 proposedArea:
   - "Otista"
+district: "Regol"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Otista, pasar baru ke sana dikit"
+addressText: "Jalan Otto Iskandardinata, Balonggede, Regol, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/GpyyEPmpbztv6aTP6"

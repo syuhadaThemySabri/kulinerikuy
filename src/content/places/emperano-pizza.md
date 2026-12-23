@@ -9,8 +9,10 @@ area:
   - "Lengkong & Burangrang"
 proposedArea:
   - "Lengkong"
+district: "Lengkong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Lengkong Kecil"
+addressText: "Jalan Cikuray, Lingkar Selatan, Lengkong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/dY4CEBBeJnfDnZqYA"

@@ -9,8 +9,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Bengawan"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Bengawan"
+addressText: "Jalan Bengawan, Cihapit, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/nmTho8d9t9kybuPcA"

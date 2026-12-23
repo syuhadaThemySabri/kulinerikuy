@@ -9,8 +9,10 @@ area:
   - "Kosambi & Simpang Lima"
 proposedArea:
   - "Simpang Lima"
+district: "Sumur Bandung"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Ahmad Yani, deket simpang lima, sebelahan sama baso avon"
+addressText: "Jalan Naripan, Kebon Pisang, Sumur Bandung, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/1eKsQp6MSZEWUqTh8"

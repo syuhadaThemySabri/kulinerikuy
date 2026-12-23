@@ -11,6 +11,7 @@ proposedArea:
   - "Kopo"
 cityOrRegency: "Kabupaten Bandung"
 locationNoteRaw: "Kopo Permai; rada jauh, tapi kalo ke Kopo, sekalian hunting ke tempat di Kopo juga biar ga bolak-balik"
+addressText: "Jalan Kopo Permai, Cangkuang Kulon, Kabupaten Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/StNqG2Tdgwwhcsp69"

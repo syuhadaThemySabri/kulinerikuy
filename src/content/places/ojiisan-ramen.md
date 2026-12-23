@@ -9,8 +9,10 @@ area:
   - "Antapani"
 proposedArea:
   - "Gelap Nyawang"
+district: "Antapani"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Gelap Nyawang, deket masjid Salman ITB"
+addressText: "Jalan Purwakarta, Antapani Kidul, Antapani, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/HJUgAjxUnUmsDKrx7"

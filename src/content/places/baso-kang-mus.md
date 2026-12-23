@@ -9,8 +9,10 @@ area:
   - "Kosambi & Simpang Lima"
 proposedArea:
   - "Naripan"
+district: "Sumur Bandung"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Naripan"
+addressText: "Jalan Naripan, Kebon Pisang, Sumur Bandung, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/iuSfPLo5MeHDZ6Qx8"

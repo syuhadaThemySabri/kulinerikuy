@@ -10,8 +10,10 @@ area:
   - "Dago"
 proposedArea:
   - "Dipatiukur"
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. H. Wasid, dari DU agak masuk-masuk dikit"
+addressText: "Jalan Ir. H. Djuanda, Dago, Coblong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/FAmJPgvgu31J8ed37"

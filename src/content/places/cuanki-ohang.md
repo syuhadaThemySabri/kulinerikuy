@@ -9,8 +9,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Saninten"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Saninten, depan masjid Al-Lathiif"
+addressText: "Jalan Taman Saninten, Cihapit, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/yUBXJe11uqJZcz456"

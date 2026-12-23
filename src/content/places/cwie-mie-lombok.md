@@ -9,8 +9,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Lombok"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Lombok"
+addressText: "Jalan Ambon, Citarum, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/Bm3NpnDQQ2UWRiiQ9"

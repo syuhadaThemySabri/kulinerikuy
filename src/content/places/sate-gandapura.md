@@ -9,8 +9,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Gandapura"
+district: "Sumur Bandung"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Gandapura"
+addressText: "Jalan Gandapura, Merdeka, Sumur Bandung, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/PV9Vewjsw6r22mPp6"

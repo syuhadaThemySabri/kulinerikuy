@@ -9,8 +9,10 @@ area:
   - "Dago"
 proposedArea:
   - "Dago"
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Bukit Dago Selatan"
+addressText: "Jalan Bukit Dago Selatan - Perumahan Dosen Unpad, Dago, Coblong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/4ADA4fYCtGpa2NrB6"

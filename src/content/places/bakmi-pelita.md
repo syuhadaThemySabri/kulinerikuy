@@ -10,8 +10,10 @@ area:
   - "Pahlawan & Suci"
 proposedArea:
   - "Hasan Mustopa"
+district: "Cibeunying Kidul"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Khp Hasan Mustopa Gg. Pelita II, rada masuk ke gang"
+addressText: "Sukapada, Cibeunying Kidul, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/ccxWHo3iSQmSbjd28"

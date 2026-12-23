@@ -9,8 +9,10 @@ area:
   - "Braga & Alun-Alun"
 proposedArea:
   - "Alkateri"
+district: "Sumur Bandung"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Alkateri"
+addressText: "Jalan Alkateri, Braga, Sumur Bandung, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/F4FzuiU5ccGTpwqd7"

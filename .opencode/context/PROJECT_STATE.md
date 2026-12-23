@@ -30,7 +30,7 @@ Terakhir diperbarui: 2026-12-22
 - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `.github/workflows/deploy.yml`.
 - `src/content.config.ts`: definisi koleksi `places` dan `stories`.
 - `src/data/`: `site.ts`, `categories.ts`, `tags.ts`, `schemas.ts`, `validatePlaces.ts`.
-- `src/content/places/`: 74 file Markdown (`<id>.md`): **68 `published` (`locationStatus: verified`, `mapsLinks` terverifikasi, `area` dalam 16 area populer, `cityOrRegency` terisi)** + **6 `needs_review` (`unverified`, `mapsLinks: []`)**, seluruhnya `visited: true`, 5 tertaut ke `storySlug`, 4 memuat `personalRating` eksplisit.
+- `src/content/places/`: 74 file Markdown (`<id>.md`): **68 `published` (`locationStatus: verified`, `mapsLinks` terverifikasi, `addressText` + `area` dalam 16 area populer + `cityOrRegency` langsung dari titik Google Maps sesuai `D-023`)** + **6 `needs_review` (`unverified`, `mapsLinks: []`)**, seluruhnya `visited: true`, 5 tertaut ke `storySlug`, 4 memuat `personalRating` eksplisit.
 - `src/content/stories/`: 5 artikel cerita panjang (`mie-123.md`, `bakmi-aseu.md`, `tsukamie-noodle-bar.md`, `mie-baso-pangsit-miskam.md`, `mie-baso-bintang-avon.md`) berstatus `published`.
 - `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`.
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.

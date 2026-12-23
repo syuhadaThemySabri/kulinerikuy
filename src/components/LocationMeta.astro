@@ -35,10 +35,6 @@ const {
 
 const verifiedMaps = mapsLinks.filter((item) => item.verified);
 const hasLocationText = Boolean(addressText || locationNoteRaw);
-const showRawAlongsideAddress =
-  !compact &&
-  Boolean(addressText && locationNoteRaw) &&
-  addressText?.trim().toLowerCase() !== locationNoteRaw.trim().toLowerCase();
 
 const statusConfig =
   locationStatus === 'verified'
@@ -88,12 +84,6 @@ const statusConfig =
     </p>
   )}
 
-  {showRawAlongsideAddress && (
-    <p class="location-raw-note">
-      <span class="meta-key">Catatan patokan awal:</span> {locationNoteRaw}
-    </p>
-  )}
-
   {!compact && !showStatusBadge && (
     <p class="location-status-note">
       <span class="meta-key">Status lokasi:</span> {statusConfig.label}
@@ -133,9 +123,15 @@ const statusConfig =
     </div>
   )}
 
-  {!compact && hasMultipleBranches && verifiedMaps.length <= 1 && (
+  {!compact && hasMultipleBranches && verifiedMaps.length === 1 && (
     <p class="branch-caveat">
-      Usaha ini punya lebih dari satu cabang. Daftar titik cabang lainnya bakal ditambahin begitu link Google Maps-nya selesai dicek.
+      Usaha ini punya beberapa cabang. Link Google Maps di atas mengarah ke cabang yang beneran pernah gue datengin langsung.
+    </p>
+  )}
+
+  {!compact && hasMultipleBranches && verifiedMaps.length === 0 && (
+    <p class="branch-caveat">
+      Usaha ini punya lebih dari satu cabang. Titik cabangnya bakal ditambahin begitu link Google Maps-nya selesai dicek.
     </p>
   )}
 

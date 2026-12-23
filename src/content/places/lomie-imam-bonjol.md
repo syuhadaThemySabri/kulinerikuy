@@ -10,8 +10,10 @@ area:
   - "Dipatiukur & Sekeloa"
 proposedArea:
   - "Imam Bonjol"
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Imam Bonjol, di pujasera gitu tempatnya"
+addressText: "Jalan Imam Bonjol, Lebak Gede, Coblong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/yt41Txr9yYLy2xiL9"

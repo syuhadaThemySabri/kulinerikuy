@@ -9,8 +9,10 @@ tags:
 area:
   - "Cihapit & Riau"
 proposedArea: []
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: ""
+addressText: "Jalan Trunojoyo, Citarum, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: true
 mapsLinks:
   - url: "https://maps.app.goo.gl/g1wSSXUCYnoJi1tEA"

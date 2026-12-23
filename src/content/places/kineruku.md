@@ -9,8 +9,10 @@ area:
   - "Gegerkalong & Setiabudi"
 proposedArea:
   - "Hegarmanah"
+district: "Cidadap"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Hegarmanah"
+addressText: "Jalan Hegarmanah, Hegarmanah, Cidadap, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/ft7veVV9Mj9jPBfh9"

@@ -9,8 +9,10 @@ area:
   - "Pahlawan & Suci"
 proposedArea:
   - "Sukaluyu"
+district: "Cibeunying Kaler"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. PHH. Mustofa, deket jalan masuk komplek Sukaluyu"
+addressText: "Jalan Surapati, Cihaurgeulis, Cibeunying Kaler, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/zMWnSBTWuSocXtYT7"

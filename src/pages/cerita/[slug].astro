@@ -93,10 +93,10 @@ const otherStories = allPublishedStories
                   </a>
                 </dd>
               </div>
-              {linkedPlace.data.locationNoteRaw && (
+              {(linkedPlace.data.addressText || linkedPlace.data.locationNoteRaw) && (
                 <div class="sidebar-row">
-                  <dt>Patokan lokasi</dt>
-                  <dd>{linkedPlace.data.locationNoteRaw}</dd>
+                  <dt>{linkedPlace.data.addressText ? 'Alamat (titik Maps)' : 'Patokan lokasi'}</dt>
+                  <dd>{linkedPlace.data.addressText ?? linkedPlace.data.locationNoteRaw}</dd>
                 </div>
               )}
               {story.data.priceRangeNote && (

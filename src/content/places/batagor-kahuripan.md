@@ -10,8 +10,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Riau"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Riau; ada beberapa cabang, cek aja di google"
+addressText: "Jalan Pulolaut, Cihapit, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: true
 mapsLinks:
   - url: "https://maps.app.goo.gl/2kL6vSxQe5qMN8EN6"

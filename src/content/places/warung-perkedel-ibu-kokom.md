@@ -11,6 +11,7 @@ proposedArea:
   - "Sekejolang"
 cityOrRegency: "Kabupaten Bandung"
 locationNoteRaw: "Jl. Sekejolang; Tahura ke atas lagi, malah lebih deket ke Tebing Keraton"
+addressText: "Ciburial, Kabupaten Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/LA9BGc3U3mtHaEXN9"

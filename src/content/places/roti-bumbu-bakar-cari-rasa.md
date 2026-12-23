@@ -9,8 +9,10 @@ area:
   - "Kosambi & Simpang Lima"
 proposedArea:
   - "Kosambi"
+district: "Sumur Bandung"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. A. Yani, deket pasar kosambi"
+addressText: "Jalan Kosambi, Kebon Pisang, Sumur Bandung, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/uMrVL8H9Wkpysr4y5"

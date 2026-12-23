@@ -6,11 +6,15 @@ Jalankan dari root repo:
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from sync_from_excel import dump_place_markdown, parse_markdown_file
 
 ROOT = Path(__file__).resolve().parent.parent
 PLACES_DIR = ROOT / "src" / "content" / "places"
+RESOLVED_JSON = Path(
+    r"C:\Users\USER\.gemini\antigravity-cli\brain\2b6dcc4c-fff7-46d8-ad15-dd22d77c0ca9\scratch\resolved_68_maps.json"
+)
 
 # Pemetaan 68 tempat published berdasarkan koordinat redirect Google Maps + reverse geocode OSM.
 VERIFIED_AREAS: dict[str, tuple[list[str], str]] = {
@@ -101,19 +105,46 @@ VERIFIED_AREAS: dict[str, tuple[list[str], str]] = {
 }
 
 
+def format_address_from_osm(osm: dict, city_fallback: str) -> tuple[str, str | None]:
+    road = osm.get("road") or osm.get("pedestrian") or osm.get("footway") or ""
+    neighbourhood = osm.get("neighbourhood") or ""
+    kel = osm.get("village") or osm.get("suburb") or ""
+    kec = osm.get("district") or osm.get("city_district") or osm.get("municipality") or ""
+
+    parts: list[str] = []
+    for candidate in (road, neighbourhood if not road else "", kel, kec, city_fallback):
+        c = candidate.strip()
+        if c and all(c.lower() != existing.lower() for existing in parts):
+            parts.append(c)
+
+    return ", ".join(parts), (kec.strip() or None)
+
+
 def main() -> None:
     assert len(VERIFIED_AREAS) == 68, f"Harusnya 68 tempat, ada {len(VERIFIED_AREAS)}"
+    resolved_by_id: dict[str, dict] = {}
+    if RESOLVED_JSON.exists():
+        for item in json.loads(RESOLVED_JSON.read_text(encoding="utf-8")):
+            resolved_by_id[item["id"]] = item
+
     updated = 0
     for pid, (areas, city) in VERIFIED_AREAS.items():
         path = PLACES_DIR / f"{pid}.md"
         data, body = parse_markdown_file(path)
         data["area"] = areas
         data["cityOrRegency"] = city
+        if pid in resolved_by_id:
+            osm = resolved_by_id[pid].get("osmAddress", {})
+            addr_text, district = format_address_from_osm(osm, city)
+            if addr_text:
+                data["addressText"] = addr_text
+            if district:
+                data["district"] = district
         path.write_text(dump_place_markdown(data, body), encoding="utf-8")
         updated += 1
 
     unique_areas = sorted({a for areas, _ in VERIFIED_AREAS.values() for a in areas})
-    print(f"OK: {updated} file places diperbarui dengan {len(unique_areas)} area populer & cityOrRegency.")
+    print(f"OK: {updated} file places diperbarui dengan addressText, district, cityOrRegency, dan {len(unique_areas)} area populer.")
 
 
 if __name__ == "__main__":

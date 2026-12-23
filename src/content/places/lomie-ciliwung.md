@@ -9,8 +9,10 @@ area:
   - "Cihapit & Riau"
 proposedArea:
   - "Ciliwung"
+district: "Bandung Wetan"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Ciliwung, deket perempatan yang ada wings o wings dan kimia farma"
+addressText: "Jalan Supratman, Cihapit, Bandung Wetan, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/j886HAEyfjKqJpZm7"

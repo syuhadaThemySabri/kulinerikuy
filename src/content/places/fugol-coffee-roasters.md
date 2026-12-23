@@ -9,8 +9,10 @@ area:
   - "Buah Batu & Turangga"
 proposedArea:
   - "Buah Batu"
+district: "Regol"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Pasir Salam, Buah Batu"
+addressText: "Jalan Pasir Salam II, Ancol, Regol, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/3ALieMiPaZp33Mym7"

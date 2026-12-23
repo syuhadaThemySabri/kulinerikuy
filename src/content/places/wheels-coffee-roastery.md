@@ -9,8 +9,10 @@ area:
   - "Dago"
 proposedArea:
   - "Riau"
+district: "Coblong"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Riau, di The Heritage Riau yang ada Uniqlo, lantai 2"
+addressText: "Jalan Ir. H. Djuanda, Sekeloa, Coblong, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/pR6oopbuqCLr1s7q9"

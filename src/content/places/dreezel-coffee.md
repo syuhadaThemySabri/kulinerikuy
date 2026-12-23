@@ -9,8 +9,10 @@ area:
   - "Paskal & Pajajaran"
 proposedArea:
   - "Arjuna"
+district: "Cicendo"
 cityOrRegency: "Kota Bandung"
 locationNoteRaw: "Jl. Arjuna"
+addressText: "Jalan Pandawa, Arjuna, Cicendo, Kota Bandung"
 hasMultipleBranches: false
 mapsLinks:
   - url: "https://maps.app.goo.gl/fh2ex19z5t5nHfg46"
