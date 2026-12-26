@@ -5,13 +5,17 @@
   "private": true,
   "description": "Direktori kuliner personal Bandung Raya berbasis Astro dan GitHub Pages",
   "scripts": {
+    "predev": "node scripts/sync_place_folders.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/sync_place_folders.mjs",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "verify:inventory": "python scripts/sprint0_verify_inventory.py",
     "verify:migration": "node scripts/sprint2_verify_migration.mjs",
     "sync:excel": "python scripts/sync_from_excel.py",
+    "sync:folders": "node scripts/sync_place_folders.mjs",
+    "watch:folders": "node scripts/watch_place_folders.mjs",
     "verify:places": "node scripts/verify_places.mjs",
     "audit:site": "node scripts/sprint7_audit.mjs"
   },

@@ -148,3 +148,11 @@ Aksi selesai:
 - Merancang dan memverifikasi palet baru **Hero Teal (`#0D7377`) + Pastel Seafoam (`#F4FAF9`, `#E4F2F0`, `#D6EFEA`) + Pastel Peach (`#FDECE4`/`#9A3412`)** untuk Mode Siang serta **Deep Ocean Teal (`#0F1D1E`, `#16292B`, `#1B3133`) + Pastel Aqua (`#5DD3CF`, `#8BE8DC`) + Pastel Peach (`#F9B99F`)** untuk Mode Malam (23/23 pasangan kontras lulus WCAG AA/AAA).
 - Menerapkan palet baru di `src/styles/global.css`, `src/layouts/BaseLayout.astro` (`theme-color`), `public/favicon.svg`, dan memperbarui `docs/DESIGN.md`.
 - Menjalankan `npm run verify:places`, `npm run build`, dan `npm run audit:site`: 91 halaman HTML valid, 0 error, 0 broken link, lalu commit & push ke `origin/main`.
+
+
+## 2026-12-26 (lanjutan 2): Folder dokumentasi per tempat yang responsif (`dokumentasi/<slug>/`)
+Aksi selesai:
+- Membuat `scripts/sync_place_folders.mjs` (`npm run sync:folders`, cross-platform Node.js untuk Windows & GitHub Actions) untuk membuat folder khusus `dokumentasi/<slug>/foto/` dan `dokumentasi/<slug>/review.md` bagi seluruh 71 tempat aktif (termasuk salinan awal 5 cerita yang sudah ada, template untuk 66 tempat lainnya, tanpa menimpa editan pemilik, serta auto-copy foto ke `public/images/places/<slug>/`).
+- Membuat watcher real-time `scripts/watch_place_folders.mjs` (`npm run watch:folders`) yang memantau `src/content/places/` dan `data/kuliner_bandung_maps_crosscheck.xlsx` agar folder baru langsung dibuat sesaat setelah tempat baru ditambahkan.
+- Meningkatkan `scripts/sync_from_excel.py` untuk mendukung penambahan tempat baru (auto-slug) sekaligus otomatis memanggil `sync_place_folders.mjs`, serta mengaitkan `predev` & `prebuild` di `package.json`.
+- Memverifikasi `npm run sync:folders`, `npm run verify:places`, `npm run build`, dan `npm run audit:site` lalu commit & push ke `origin/main`.

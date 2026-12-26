@@ -36,7 +36,8 @@ Terakhir diperbarui: 2026-12-22
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.
 - `src/pages/`: `index.astro`, `direktori.astro`, `cerita/index.astro`, `cerita/[slug].astro` (5 rute statis), `kategori/[id].astro` (9 rute statis), `tempat/[slug].astro` (otomatis terbit untuk listing `published`), `tentang.astro`, `sitemap.xml.ts`, `komponen.astro` (`noindex`), `404.astro`.
 - `public/`: `favicon.svg`, `robots.txt`, `.nojekyll`.
-- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`, `export_maps_workbook.py`, `sprint7_audit.mjs`.
+- `dokumentasi/`: 71 folder khusus per tempat (`dokumentasi/<slug>/foto/` dan `dokumentasi/<slug>/review.md`) yang tersinkron otomatis lewat `scripts/sync_place_folders.mjs` (`predev`, `prebuild`, `sync:excel`, `watch:folders`).
+- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`, `export_maps_workbook.py`, `sync_from_excel.py`, `apply_resolved_areas.py`, `sync_place_folders.mjs`, `watch_place_folders.mjs`, `verify_places.mjs`, `sprint7_audit.mjs`.
 - `docs/`: `PROJECT_PLAN.md`, `DESIGN.md`, `DATA_AUDIT.md`, `OPEN_QUESTIONS.md`.
 
 ## Fakta terverifikasi

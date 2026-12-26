@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -25,6 +26,12 @@ XLSX_PATH = ROOT / "data" / "kuliner_bandung_maps_crosscheck.xlsx"
 PLACES_DIR = ROOT / "src" / "content" / "places"
 
 NS = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+
+
+def slugify(text: str) -> str:
+    s = text.lower().strip()
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return s.strip("-")
 
 
 def col_to_idx(ref: str) -> int:
@@ -281,17 +288,50 @@ def main() -> None:
     published_count = 0
     pending_count = 0
     renamed_count = 0
+    created_count = 0
 
     for row in excel_places:
-        pid = row["id"]
+        pid = row["id"] or slugify(row["name"])
         if not pid:
             continue
         md_path = PLACES_DIR / f"{pid}.md"
-        if not md_path.exists():
-            print(f"SKIP: file tidak ditemukan untuk id '{pid}'")
-            continue
 
-        data, body = parse_markdown_file(md_path)
+        if not md_path.exists():
+            # Hanya buat entri baru otomatis untuk tempat baru (id kosong di Excel)
+            if row["id"]:
+                continue
+            category = row["category"] or "nasi-teman"
+            data = {
+                "id": pid,
+                "name": row["name"],
+                "category": category,
+                "classificationStatus": "owner_confirmed",
+                "foodTypes": row["foodTypes"],
+                "tags": row["tags"],
+                "area": row["area"],
+                "proposedArea": [],
+                "locationNoteRaw": row["addressText"] or "",
+                "hasMultipleBranches": row["hasMultipleBranches"],
+                "mapsLinks": [],
+                "locationStatus": "unverified",
+                "visited": row["visited"],
+                "longReviewStatus": "none",
+                "photos": [],
+                "featured": False,
+                "contentStatus": "needs_review",
+                "sourceTrace": {
+                    "sourceFile": "OWNER_ADDITION",
+                    "sourceSection": "Tambahan pemilik di Excel",
+                    "sourceIndex": 1,
+                    "sourceLine": None,
+                    "rawLine": "",
+                },
+                "sourceNotes": ["Ditambahkan pemilik melalui workbook Excel."],
+            }
+            body = ""
+            created_count += 1
+        else:
+            data, body = parse_markdown_file(md_path)
 
         # Terapkan koreksi nama usaha dari pemilik
         if row["name"] and row["name"] != data.get("name"):
@@ -356,9 +396,11 @@ def main() -> None:
 
         md_path.write_text(dump_place_markdown(data, body), encoding="utf-8")
 
+    subprocess.run(["node", str(ROOT / "scripts" / "sync_place_folders.mjs")], check=True)
     print(
-        f"Sinkronisasi Excel selesai: {published_count} tempat -> published (verified), "
-        f"{pending_count} tempat -> tetap needs_review, {renamed_count} nama tempat dikoreksi."
+        f"Sinkronisasi Excel selesai: {published_count} tempat -> published, "
+        f"{pending_count} tempat -> needs_review, {created_count} tempat baru dibuat, "
+        f"{renamed_count} nama dikoreksi."
     )
 
 
