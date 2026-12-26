@@ -2,7 +2,7 @@
 
 Repositori proyek pribadi untuk situs web direktori kuliner Bandung Raya berisi tempat makan dan minum yang benar-benar pernah dikunjungi serta dicoba langsung oleh pemilik proyek.
 
-> Catatan: repositori GitHub Pages saat ini masih memakai path `/kulinerikuy` (`base: '/kulinerikuy'`). Nama publik resmi situs adalah **Jajanin Bandung** (`src/data/site.ts`).
+> Nama publik resmi situs adalah **Jajanin Bandung** (`src/data/site.ts`), dengan URL GitHub Pages `https://syuhadaThemySabri.github.io/jajaninbandung/` (`base: '/jajaninbandung'`).
 
 ## Ringkasan Proyek
 
@@ -26,7 +26,7 @@ Repositori proyek pribadi untuk situs web direktori kuliner Bandung Raya berisi 
    ```bash
    npm run dev
    ```
-   Buka `http://localhost:4321/kulinerikuy/` di peramban.
+   Buka `http://localhost:4321/jajaninbandung/` di peramban.
 3. Jalankan pemeriksaan tipe dan build produksi:
    ```bash
    npm run build
@@ -56,7 +56,7 @@ Workflow otomatis sudah disiapkan di `.github/workflows/deploy.yml` menggunakan 
 Agar deployment aktif di GitHub:
 1. Buka repositori di GitHub, masuk ke **Settings > Pages**.
 2. Pada bagian **Build and deployment > Source**, pilih **GitHub Actions**.
-3. Setiap push ke branch `main` (atau pemicu manual lewat tab **Actions**) akan membangun situs dan mempublikasikannya ke `https://syuhadaThemySabri.github.io/kulinerikuy/`.
+3. Setiap push ke branch `main` (atau pemicu manual lewat tab **Actions**) akan membangun situs dan mempublikasikannya ke `https://syuhadaThemySabri.github.io/jajaninbandung/`.
 
 Jika suatu saat nama repositori diganti mengikuti nama publik baru, cukup perbarui properti `base` di `astro.config.mjs` dan `siteTitle` di `src/data/site.ts`.
 
@@ -69,7 +69,7 @@ Seluruh dependensi bersifat gratis dan *open-source*:
 
 ## Struktur Proyek
 
-- `astro.config.mjs`: konfigurasi situs statis Astro dan `base: '/kulinerikuy'`.
+- `astro.config.mjs`: konfigurasi situs statis Astro dan `base: '/jajaninbandung'`.
 - `.github/workflows/deploy.yml`: pipeline build dan deploy otomatis ke GitHub Pages.
 - `public/`: aset statis publik (`favicon.svg`, `robots.txt`, `.nojekyll`, folder `images/`).
 - `src/components/`: komponen sistem desain reusable (`SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`).

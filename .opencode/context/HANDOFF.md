@@ -1,7 +1,7 @@
 # HANDOFF
 
 ## 1. Project Context
-Direktori kuliner personal Bandung Raya. Astro 5 + Content Layer + GitHub Pages (`base: '/kulinerikuy'`), statis, gratis, mobile-first, ramah lintas usia. Root `D:\Project\Kuliner`. Rencana di `docs/PROJECT_PLAN.md`, arah desain & suara tulisan di `docs/DESIGN.md`.
+Direktori kuliner personal Bandung Raya (**Jajanin Bandung**). Astro 5 + Content Layer + GitHub Pages (`base: '/jajaninbandung'`), statis, gratis, mobile-first, ramah lintas usia. Root `D:\Project\Kuliner`. Rencana di `docs/PROJECT_PLAN.md`, arah desain & suara tulisan di `docs/DESIGN.md`.
 
 ## 2. Current Status
 **Jajanin Bandung** (`D-025`) dengan palet **Hero Teal + Pastel** (`D-026`, Mode Siang & Mode Malam terverifikasi WCAG AA/AAA) sudah tuntas sampai Sprint 8. Seluruh **71 tempat aktif 100% `published`** (68 dengan titik Google Maps terverifikasi + 3 dengan patokan catatan awal), tersebar di 17 area populer dan 9 kategori, lengkap dengan 5 artikel cerita panjang.

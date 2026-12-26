@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const BASE = '/kulinerikuy';
+const BASE = '/jajaninbandung';
 
 function walkFiles(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -115,7 +115,7 @@ assert(sitemapUrls.length >= 18, `Jumlah URL di sitemap terlalu sedikit: ${sitem
 
 // 7. Validate robots.txt
 const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf-8');
-assert(robots.includes('Sitemap: https://syuhadaThemySabri.github.io/kulinerikuy/sitemap.xml'), 'robots.txt belum merujuk sitemap.xml');
+assert(robots.includes('Sitemap: https://syuhadaThemySabri.github.io/jajaninbandung/sitemap.xml'), 'robots.txt belum merujuk sitemap.xml');
 
 console.log(
   `Audit Sprint 7 OK: ${htmlFiles.length} halaman HTML valid, ${checkedLinks} tautan/aset internal utuh, ${sitemapUrls.length} URL di sitemap.xml, robots.txt & .nojekyll tersedia, 0 em dash, 0 broken link.`
