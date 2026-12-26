@@ -1,20 +1,21 @@
 :root {
-  --bg-canvas: #fbf7f0;
-  --bg-surface: #f3ece0;
-  --bg-card: #fffdf9;
-  --ink-primary: #231c16;
-  --ink-secondary: #56493e;
-  --brand-terracotta: #b83b1d;
-  --brand-terracotta-hover: #962e14;
-  --brand-terracotta-ink: #fffdf9;
-  --brand-kemangi: #1e5b43;
-  --brand-kemangi-bg: #e5f1eb;
-  --accent-kunyit: #7a4300;
-  --accent-kunyit-bg: #fbecc8;
-  --border-interactive: #827263;
-  --border-subtle: #ded3c3;
-  --focus-ring: #b83b1d;
-  --shadow-elevated: 0 6px 18px rgba(35, 28, 22, 0.08);
+  /* Palet Mode Siang (D-026): Hero Teal + Pastel Seafoam & Pastel Peach, terverifikasi WCAG AA/AAA */
+  --bg-canvas: #f4faf9;
+  --bg-surface: #e4f2f0;
+  --bg-card: #ffffff;
+  --ink-primary: #122b2b;
+  --ink-secondary: #3a5454;
+  --brand-terracotta: #0d7377;
+  --brand-terracotta-hover: #09575a;
+  --brand-terracotta-ink: #ffffff;
+  --brand-kemangi: #0b5c5f;
+  --brand-kemangi-bg: #d6efea;
+  --accent-kunyit: #9a3412;
+  --accent-kunyit-bg: #fdece4;
+  --border-interactive: #537373;
+  --border-subtle: #c7dfdc;
+  --focus-ring: #0d7377;
+  --shadow-elevated: 0 6px 18px rgba(18, 43, 43, 0.08);
 
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-body: 'Plus Jakarta Sans Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -37,22 +38,23 @@
 }
 
 html[data-theme='dark'] {
-  --bg-canvas: #191512;
-  --bg-surface: #211b17;
-  --bg-card: #241e1a;
-  --ink-primary: #f5efe6;
-  --ink-secondary: #c9bca9;
-  --brand-terracotta: #f28466;
-  --brand-terracotta-hover: #f59b82;
-  --brand-terracotta-ink: #191512;
-  --brand-kemangi: #7ad3a8;
-  --brand-kemangi-bg: #1e3329;
-  --accent-kunyit: #f5c469;
-  --accent-kunyit-bg: #332610;
-  --border-interactive: #968778;
-  --border-subtle: #382f29;
-  --focus-ring: #f5c469;
-  --shadow-elevated: 0 8px 22px rgba(0, 0, 0, 0.35);
+  /* Palet Mode Malam (D-026): Deep Ocean Teal + Pastel Aqua & Pastel Peach, terverifikasi WCAG AA/AAA */
+  --bg-canvas: #0f1d1e;
+  --bg-surface: #16292b;
+  --bg-card: #1b3133;
+  --ink-primary: #edf7f6;
+  --ink-secondary: #b4cecc;
+  --brand-terracotta: #5dd3cf;
+  --brand-terracotta-hover: #7ce0dc;
+  --brand-terracotta-ink: #0d1e1f;
+  --brand-kemangi: #8be8dc;
+  --brand-kemangi-bg: #163b3a;
+  --accent-kunyit: #f9b99f;
+  --accent-kunyit-bg: #3b241e;
+  --border-interactive: #739a9b;
+  --border-subtle: #284446;
+  --focus-ring: #f9b99f;
+  --shadow-elevated: 0 8px 22px rgba(0, 0, 0, 0.4);
 }
 
 *,

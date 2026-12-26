@@ -1,8 +1,8 @@
-# Direktori Kuliner Personal Bandung Raya
+# Jajanin Bandung
 
-Repositori proyek pribadi untuk membangun situs web direktori kuliner Bandung Raya berisi tempat makan dan minum yang benar-benar pernah dikunjungi serta dicoba langsung oleh pemilik proyek.
+Repositori proyek pribadi untuk situs web direktori kuliner Bandung Raya berisi tempat makan dan minum yang benar-benar pernah dikunjungi serta dicoba langsung oleh pemilik proyek.
 
-> Catatan: `kulinerikuy` hanyalah nama kerja internal dan nama repositori sementara (`base: '/kulinerikuy'`). Nama publik sementara dikonfigurasi terpusat di `src/data/site.ts` sebagai `Bandung Food Guide` hingga nama final diputuskan.
+> Catatan: repositori GitHub Pages saat ini masih memakai path `/kulinerikuy` (`base: '/kulinerikuy'`). Nama publik resmi situs adalah **Jajanin Bandung** (`src/data/site.ts`).
 
 ## Ringkasan Proyek
 

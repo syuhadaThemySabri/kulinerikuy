@@ -140,3 +140,11 @@ Aksi selesai:
 - Menghapus `src/content/places/d-okeh.md`, `reds-dipo-seafood.md`, dan `taiyaki-bungeoppang.md` atas arahan pemilik (sumber mentah `data/source/KULINERIKUY.txt` tetap utuh).
 - Menambahkan field pengecualian `allowPublishWithoutMaps` pada `src/data/schemas.ts` dan `scripts/sync_from_excel.py`, lalu menayangkan `lomie-telkom` (Gasibu), `mie-baso-pangsit-miskam` (Lengkong & Burangrang), dan `baso-tahu-pak-ade` (`Baso Tahu Abah`, Cihapit & Riau) dengan patokan lokasi dari catatan awal serta status jujur `locationStatus: "unverified"`.
 - Memperbarui `scripts/verify_places.mjs` (minimal 71 file aktif), lalu menjalankan `npm run verify:places`, `npm run build`, dan `npm run audit:site`: 71/71 listing `published`, 91 halaman HTML terbangun, 0 error, 0 broken link, lalu commit & push ke `origin/main`.
+
+
+## 2026-12-26 (lanjutan): Identitas resmi "Jajanin Bandung" (D-025) & Palet Hero Teal + Pastel (D-026)
+Aksi selesai:
+- Mengganti nama publik situs dari `Bandung Food Guide` menjadi **Jajanin Bandung** (`isTemporaryTitle: false`) di `src/data/site.ts`, `package.json`, `public/favicon.svg` (inisial `J`), dan `README.md`.
+- Merancang dan memverifikasi palet baru **Hero Teal (`#0D7377`) + Pastel Seafoam (`#F4FAF9`, `#E4F2F0`, `#D6EFEA`) + Pastel Peach (`#FDECE4`/`#9A3412`)** untuk Mode Siang serta **Deep Ocean Teal (`#0F1D1E`, `#16292B`, `#1B3133`) + Pastel Aqua (`#5DD3CF`, `#8BE8DC`) + Pastel Peach (`#F9B99F`)** untuk Mode Malam (23/23 pasangan kontras lulus WCAG AA/AAA).
+- Menerapkan palet baru di `src/styles/global.css`, `src/layouts/BaseLayout.astro` (`theme-color`), `public/favicon.svg`, dan memperbarui `docs/DESIGN.md`.
+- Menjalankan `npm run verify:places`, `npm run build`, dan `npm run audit:site`: 91 halaman HTML valid, 0 error, 0 broken link, lalu commit & push ke `origin/main`.

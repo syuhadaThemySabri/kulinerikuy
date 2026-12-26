@@ -24,38 +24,39 @@ Dial: `ENERGY 2 / RHYTHM 2 / MOTION 1`
 - **RHYTHM 2 (Consistent with deliberate breaks):** daftar kategori dan listing memakai kisi (*grid*) yang konsisten serta mudah dipindai semua umur, diselingi variasi komposisi editorial (blok pengantar asimetris dan pita catatan kurasi) agar halaman tidak terasa seperti cetakan template seragam.
 - **MOTION 1 (Calm, state feedback only):** hanya transisi umpan balik interaksi instan (`:hover`, `:focus-visible`, `:active`) tanpa animasi mengambang, tanpa *scroll-jacking*, dan patuh penuh pada `prefers-reduced-motion: reduce`.
 
-## 3. Sistem Warna (Terverifikasi WCAG AA/AAA)
+## 3. Sistem Warna (Terverifikasi WCAG AA/AAA — Diperbarui `D-026`)
 
-Palet dibatasi pada **2 warna kromatik inti + 1 aksen sorotan** ditambah warna netral hangat (sesuai `R-29`), serta mendukung **tema terang ("Meja Makan Siang")** dan **tema gelap ("Meja Kopi Malam")** dengan tombol pengalih yang berfungsi penuh (`R-21`, `R-34`).
+Palet menggunakan **Hero Teal** dengan pasangan warna **pastel seafoam/mint** dan **pastel peach** (sesuai `R-29` & `D-026`), serta mendukung **tema terang ("Mode Siang")** dan **tema gelap ("Mode Malam")** dengan tombol pengalih yang berfungsi penuh (`R-21`, `R-34`). Seluruh 23 pasangan warna terverifikasi lulus WCAG AA/AAA.
 
-### 3.1 Tema Terang (Default: Meja Makan Siang)
+### 3.1 Tema Terang (Default: Mode Siang — Hero Teal + Pastel)
 
-| Peran Token | Hex | Pasangan Latar/Teks | Rasio Kontras (`contrast-check.py`) | Alasan Satu Baris (`R-31`) |
+| Peran Token | Hex | Pasangan Latar/Teks | Rasio Kontras | Alasan Satu Baris (`R-31`) |
 |---|---|---|---|---|
-| `--bg-canvas` | `#FBF7F0` | Teks `#231C16` | **15.74:1** (AAA) | Kertas hangat bebas silau agar nyaman dibaca lama oleh segala usia di bawah cahaya matahari. |
-| `--bg-surface` | `#F3ECE0` | Teks `#231C16` | **14.32:1** (AAA) | Memisahkan blok pengantar dan kelompok informasi tanpa garis kotak yang ramai. |
-| `--bg-card` | `#FFFDF9` | Teks `#231C16` | **16.55:1** (AAA) | Memberi bidang baca paling bersih untuk kartu tempat makan tanpa foto. |
-| `--ink-primary` | `#231C16` | Di atas `#FBF7F0` | **15.74:1** (AAA) | Tinta kopi sangrai pekat menggantikan hitam murni supaya tegas namun tetap hangat (*homey*). |
-| `--ink-secondary` | `#56493E` | Di atas `#FBF7F0` / `#F3ECE0` | **8.13:1** / **7.40:1** (AAA) | Metadata lokasi dan catatan tetap terbaca jelas oleh mata lansia, bukan abu-abu pudar. |
-| `--brand-terracotta` (Inti 1) | `#B83B1D` | Teks `#FFFDF9` / di atas `#FBF7F0` | **5.61:1** / **5.34:1** (AA) | Merah-bata sambal yang membangkitkan selera makan, dikhususkan untuk aksi utama dan penanda fokus. |
-| `--brand-terracotta-hover` | `#962E14` | Teks `#FFFDF9` | **7.66:1** (AAA) | Mempertegas perubahan kondisi saat tombol disentuh atau diarahkan kursor. |
-| `--brand-kemangi` (Inti 2) | `#1E5B43` | Di atas `#E5F1EB` / `#FBF7F0` | **6.88:1** / **7.47:1** (AA/AAA) | Hijau daun kemangi yang segar dan dapat dipercaya untuk label kategori atau status lokasi terverifikasi. |
-| `--accent-kunyit` (Aksen) | `#7A4300` | Di atas `#FBECC8` / `#FBF7F0` | **6.82:1** / **7.48:1** (AA/AAA) | Sorotan kuning-madu ceria khusus penanda editorial seperti ketersediaan cerita panjang. |
-| `--border-interactive` | `#827263` | Di atas `#FBF7F0` / `#FFFDF9` | **4.33:1** / **4.56:1** (>3:1 UI) | Batas komponen interaktif dan kolom input melampaui standar kontras non-teks WCAG 1.4.11 (3:1). |
-| `--border-subtle` | `#DED3C3` | Pemisah dekoratif non-interaktif | N/A (dekoratif) | Garis bagi tipis antar-elemen non-interaktif agar halaman tetap ringan dan rapi. |
+| `--bg-canvas` | `#F4FAF9` | Teks `#122B2B` | **14.14:1** (AAA) | Pastel seafoam sangat lembut agar segar, terang, dan nyaman dibaca semua umur. |
+| `--bg-surface` | `#E4F2F0` | Teks `#122B2B` | **12.98:1** (AAA) | Pastel mint-teal untuk memisahkan header, panel filter, dan blok status tanpa garis ramai. |
+| `--bg-card` | `#FFFFFF` | Teks `#122B2B` | **14.93:1** (AAA) | Bidang kartu bersih di atas kanvas pastel agar kartu tanpa foto tetap tajam. |
+| `--ink-primary` | `#122B2B` | Di atas `#F4FAF9` | **14.14:1** (AAA) | Tinta deep slate-teal yang menyatu dengan hero teal dan tidak sekaku hitam murni. |
+| `--ink-secondary` | `#3A5454` | Di atas `#F4FAF9` / `#E4F2F0` | **7.72:1** / **7.09:1** (AAA) | Metadata lokasi dan catatan tetap tajam bagi pembaca muda hingga lansia. |
+| `--brand-terracotta` (Hero Teal) | `#0D7377` | Teks `#FFFFFF` / di atas `#F4FAF9` | **5.62:1** / **5.32:1** (AA) | Warna utama Teal sebagai identitas visual Jajanin Bandung untuk tombol utama & fokus. |
+| `--brand-terracotta-hover` | `#09575A` | Teks `#FFFFFF` | **8.32:1** (AAA) | Mempertegas perubahan kondisi saat tombol diarahkan kursor atau disentuh. |
+| `--brand-kemangi` (Pastel Mint) | `#0B5C5F` | Di atas `#D6EFEA` | **6.42:1** (AA) | Lencana kategori dan status lokasi terverifikasi yang serasi dengan Hero Teal. |
+| `--accent-kunyit` (Pastel Peach) | `#9A3412` | Di atas `#FDECE4` | **6.37:1** (AA) | Aksen pastel peach hangat sebagai pelengkap kuliner yang ceria untuk penanda review panjang. |
+| `--border-interactive` | `#537373` | Di atas `#E4F2F0` / `#FFFFFF` | **4.49:1** / **5.16:1** (>3:1 UI) | Batas komponen interaktif dan input melampaui standar kontras WCAG 1.4.11 (3:1). |
+| `--border-subtle` | `#C7DFDC` | Pemisah dekoratif non-interaktif | N/A (dekoratif) | Garis bagi pastel tipis agar halaman tetap ringan dan rapi. |
 
-### 3.2 Tema Gelap (Meja Kopi Malam)
+### 3.2 Tema Gelap (Mode Malam — Deep Ocean Teal + Pastel Lembut)
 
-| Peran Token | Hex | Pasangan Latar/Teks | Rasio Kontras (`contrast-check.py`) | Alasan Satu Baris (`R-31`) |
+| Peran Token | Hex | Pasangan Latar/Teks | Rasio Kontras | Alasan Satu Baris (`R-31`) |
 |---|---|---|---|---|
-| `--bg-canvas` | `#191512` | Teks `#F5EFE6` | **15.87:1** (AAA) | Cokelat espresso pekat untuk pembaca malam hari tanpa kesan dingin ala aplikasi teknologi. |
-| `--bg-card` | `#241E1A` | Teks `#F5EFE6` | **14.40:1** (AAA) | Bidang kartu malam yang terangkat halus di atas kanvas utama tanpa bayangan tebal. |
-| `--ink-primary` | `#F5EFE6` | Di atas `#191512` | **15.87:1** (AAA) | Krem susu hangat yang menjaga keterbacaan tinggi tanpa menyilaukan mata di ruang gelap. |
-| `--ink-secondary` | `#C9BCA9` | Di atas `#191512` / `#241E1A` | **9.72:1** / **8.82:1** (AAA) | Keterangan jalan dan area tetap tajam pada mode malam. |
-| `--brand-terracotta` | `#F28466` | Teks `#191512` / di atas `#191512` | **7.14:1** (AAA) | Terakota hangat yang disesuaikan kecerahannya agar tombol utama tetap kontras di latar gelap. |
-| `--brand-kemangi` | `#7AD3A8` | Di atas `#1E3329` / `#191512` | **7.50:1** / **10.12:1** (AAA) | Hijau kemangi muda di atas latar daun gelap untuk konsistensi penanda kategori/verifikasi. |
-| `--accent-kunyit` | `#F5C469` | Di atas `#332610` / `#191512` | **9.11:1** / **11.22:1** (AAA) | Kuning madu hangat untuk sorotan cerita panjang pada mode malam. |
-| `--border-interactive` | `#968778` | Di atas `#191512` / `#241E1A` | **5.21:1** / **4.73:1** (>3:1 UI) | Menjamin batas tombol, kartu tautan, dan input tetap terlihat tegas di layar redup. |
+| `--bg-canvas` | `#0F1D1E` | Teks `#EDF7F6` | **15.83:1** (AAA) | Deep ocean teal pekat yang tenang di mata untuk pembaca malam hari. |
+| `--bg-surface` | `#16292B` | Teks `#EDF7F6` | **13.88:1** (AAA) | Panel header dan filter yang terangkat halus di atas kanvas malam. |
+| `--bg-card` | `#1B3133` | Teks `#EDF7F6` | **12.54:1** (AAA) | Bidang kartu malam yang jelas tanpa bayangan berlebihan. |
+| `--ink-primary` | `#EDF7F6` | Di atas `#0F1D1E` | **15.83:1** (AAA) | Putih pastel seafoam yang lembut namun tetap tajam. |
+| `--ink-secondary` | `#B4CECC` | Di atas `#0F1D1E` / `#1B3133` | **10.41:1** / **8.24:1** (AAA) | Keterangan alamat dan catatan tetap mudah terbaca di layar redup. |
+| `--brand-terracotta` (Hero Aqua) | `#5DD3CF` | Teks `#0D1E1F` / di atas `#0F1D1E` | **9.56:1** / **9.62:1** (AAA) | Pastel aqua-teal bercahaya lembut untuk tombol utama dan tautan di mode malam. |
+| `--brand-kemangi` (Pastel Mint) | `#8BE8DC` | Di atas `#163B3A` | **8.53:1** (AAA) | Lencana kategori dan verifikasi lokasi yang serasi di latar gelap. |
+| `--accent-kunyit` (Pastel Peach) | `#F9B99F` | Di atas `#3B241E` | **8.56:1** (AAA) | Pastel peach lembut untuk sorotan review panjang dan indikator fokus di mode malam. |
+| `--border-interactive` | `#739A9B` | Di atas `#16292B` / `#1B3133` | **4.92:1** / **4.45:1** (>3:1 UI) | Menjamin batas tombol, kartu, dan input tetap jelas di mode malam. |
 
 ## 4. Tipografi dan Keterbacaan Lintas Usia (`R-06`, `R-31`)
 

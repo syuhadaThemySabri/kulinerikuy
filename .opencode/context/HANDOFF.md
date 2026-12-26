@@ -4,7 +4,7 @@
 Direktori kuliner personal Bandung Raya. Astro 5 + Content Layer + GitHub Pages (`base: '/kulinerikuy'`), statis, gratis, mobile-first, ramah lintas usia. Root `D:\Project\Kuliner`. Rencana di `docs/PROJECT_PLAN.md`, arah desain & suara tulisan di `docs/DESIGN.md`.
 
 ## 2. Current Status
-Seluruh **71 tempat aktif kini 100% `published`**: 68 tempat dengan titik Google Maps terverifikasi (`D-023`) dan 3 tempat (`lomie-telkom`, `mie-baso-pangsit-miskam`, `baso-tahu-pak-ade`) dengan patokan lokasi catatan awal (`D-024`). Tiga entri lain (`d-okeh`, `reds-dipo-seafood`, `taiyaki-bungeoppang`) telah dihapus dari daftar aktif.
+**Jajanin Bandung** (`D-025`) dengan palet **Hero Teal + Pastel** (`D-026`, Mode Siang & Mode Malam terverifikasi WCAG AA/AAA) sudah tuntas sampai Sprint 8. Seluruh **71 tempat aktif 100% `published`** (68 dengan titik Google Maps terverifikasi + 3 dengan patokan catatan awal), tersebar di 17 area populer dan 9 kategori, lengkap dengan 5 artikel cerita panjang.
 
 ## 3. Verified Findings
 - `npm run verify:places` -> OK (71 file valid: 71 published, 0 needs_review, 68 URL Maps unik).
@@ -15,8 +15,7 @@ Seluruh **71 tempat aktif kini 100% `published`**: 68 tempat dengan titik Google
 Tidak ada. Penyelesaian 6 entri tersisa tuntas.
 
 ## 5. Pending Work
-- MEDIUM (Sprint 8 sebelum peluncuran final): keputusan nama publik final (menggantikan sementara `Bandung Food Guide`).
-- LOW (opsional bertahap oleh pemilik): tambah Rating Pribadi & Dateng Lagi (`VerdictStrip`), tempat baru, review panjang baru, atau foto makanan/tempat.
+- LOW (pemeliharaan & update konten bertahap oleh pemilik): tambah Rating Pribadi & Dateng Lagi (`VerdictStrip`), tempat baru, review panjang baru, foto makanan/tempat, atau penggantian nama repo GitHub bila suatu saat ingin mengubah path `/kulinerikuy`.
 
 ## 6. Constraints dan Asumsi
 - Jangan mengarang alamat, koordinat, jam buka, harga, rating, foto, ulasan, wilayah, atau tautan peta.

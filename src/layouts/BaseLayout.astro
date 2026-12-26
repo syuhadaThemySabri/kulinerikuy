@@ -32,8 +32,8 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3ece0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#211b17" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e4f2f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16292b" media="(prefers-color-scheme: dark)" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}

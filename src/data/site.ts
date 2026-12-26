@@ -1,7 +1,7 @@
 export const siteConfig = {
-  // Nama sementara sesuai keputusan D-001; ganti di satu tempat ini saat nama publik ditetapkan.
-  siteTitle: 'Bandung Food Guide',
-  isTemporaryTitle: true,
+  // Nama publik resmi sesuai keputusan D-025.
+  siteTitle: 'Jajanin Bandung',
+  isTemporaryTitle: false,
   tagline: 'Daftar tempat makan dan ngopi di Bandung Raya yang udah beneran gue cobain sendiri.',
   description:
     'Catatan pribadi tempat makan, jajanan, dan kopi di Bandung Raya yang udah pernah gue datengin atau pesen sendiri, lengkap dengan patokan jalan apa adanya.',

@@ -3,7 +3,7 @@
 Terakhir diperbarui: 2026-12-22
 
 ## Identitas
-- Proyek: direktori kuliner personal Bandung Raya (nama publik belum diputuskan, nama sementara `Bandung Food Guide` di `src/data/site.ts`).
+- Proyek: **Jajanin Bandung** — direktori kuliner personal Bandung Raya (`src/data/site.ts`, resmi ditetapkan di `D-025`).
 - Root: `D:\Project\Kuliner`
 - Repo: branch `main`, remote `origin` = https://github.com/syuhadaThemySabri/kulinerikuy.git.
 - Rencana utama: `PROJECT_PLAN_DIREKTORI_KULINER_BANDUNG_RAYA.md` (salinan aktif + addendum di `docs/PROJECT_PLAN.md`).
@@ -24,7 +24,7 @@ Terakhir diperbarui: 2026-12-22
 - Sprint 7: selesai (`22e4b28`).
 - Sprint 8 (Tahap 1 — Sinkronisasi Data): selesai pada 2026-12-23 (`scripts/sync_from_excel.py` & `scripts/verify_places.mjs` dibangun; 68 dari 74 tempat sudah tersinkron dari Excel dengan tautan Google Maps valid ke status `published` & `verified`, 8 nama tempat dikoreksi, 6 tempat tanpa link Maps tetap aman di `needs_review`).
 - Sprint 8 (Tahap 3 — Penyelesaian 6 entri tersisa): selesai pada 2026-12-26 (`D-024`: 3 tempat dihapus dari daftar aktif yaitu `d-okeh`, `reds-dipo-seafood`, dan `taiyaki-bungeoppang`; 3 tempat lainnya yaitu `lomie-telkom`, `mie-baso-pangsit-miskam`, dan `baso-tahu-pak-ade` resmi `published` memakai patokan lokasi catatan awal dengan penanda jujur `unverified`). Total **71 dari 71 tempat aktif kini `published`**.
-- Sprint 8 (Peluncuran Final): tinggal menunggu keputusan nama publik final (menggantikan sementara `Bandung Food Guide`) dan pembaruan konten bertahap sesuai kebutuhan pemilik.
+- Sprint 8 (Peluncuran & Identitas Final): selesai pada 2026-12-26 (`D-025`: nama resmi **Jajanin Bandung** & favicon baru; `D-026`: palet **Hero Teal + Pastel Seafoam & Pastel Peach** untuk Mode Siang serta **Deep Ocean Teal + Pastel Aqua & Pastel Peach** untuk Mode Malam, 23/23 pasangan warna lulus WCAG AA/AAA). Seluruh **71 tempat aktif** tayang di GitHub Pages.
 
 ## Struktur saat ini
 - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `.github/workflows/deploy.yml`.
