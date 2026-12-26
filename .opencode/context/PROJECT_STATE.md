@@ -5,7 +5,7 @@ Terakhir diperbarui: 2026-12-22
 ## Identitas
 - Proyek: **Jajanin Bandung** — direktori kuliner personal Bandung Raya (`src/data/site.ts`, resmi ditetapkan di `D-025`).
 - Root: `D:\Project\Kuliner`
-- Repo: branch `main`, remote `origin` = https://github.com/syuhadaThemySabri/kulinerikuy.git.
+- Repo: branch `main`, remote `origin` = https://github.com/syuhadaThemySabri/jajaninbandung.git.
 - Rencana utama: `PROJECT_PLAN_DIREKTORI_KULINER_BANDUNG_RAYA.md` (salinan aktif + addendum di `docs/PROJECT_PLAN.md`).
 - Arah desain & kalibrasi suara: `docs/DESIGN.md` (disetujui pemilik proyek pada `D-019` dan `D-021`).
 
