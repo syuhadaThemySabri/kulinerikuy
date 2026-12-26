@@ -55,6 +55,7 @@ export const placeSchema = z
     addressText: z.string().trim().min(1).optional(),
     hasMultipleBranches: z.boolean().default(false),
     mapsLinks: z.array(mapsLinkSchema).default([]),
+    allowPublishWithoutMaps: z.boolean().default(false),
     locationStatus: z.enum(['unverified', 'partially_verified', 'verified']),
     visited: z.boolean(),
     personalNote: z.string().trim().min(1).optional(),
@@ -79,12 +80,15 @@ export const placeSchema = z
           message: 'Listing berstatus published wajib sudah pernah dicoba (visited: true).',
         });
       }
-      if (!data.mapsLinks.some((item) => item.verified)) {
+      const hasVerifiedMap = data.mapsLinks.some((item) => item.verified);
+      const hasApprovedFallback =
+        data.allowPublishWithoutMaps && Boolean(data.locationNoteRaw.trim());
+      if (!hasVerifiedMap && !hasApprovedFallback) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ['mapsLinks'],
           message:
-            'Listing berstatus published wajib memiliki minimal satu tautan Google Maps terverifikasi di mapsLinks (D-009).',
+            'Listing berstatus published wajib memiliki minimal satu tautan Google Maps terverifikasi di mapsLinks (D-009), kecuali diberi pengecualian allowPublishWithoutMaps (D-024).',
         });
       }
       if (data.classificationStatus === 'needs_decision') {

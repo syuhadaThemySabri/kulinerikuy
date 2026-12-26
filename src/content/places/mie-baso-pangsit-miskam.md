@@ -6,12 +6,15 @@ classificationStatus: "proposed"
 foodTypes: []
 tags:
   - "ada-cerita"
-area: []
+area:
+  - "Lengkong & Burangrang"
 proposedArea:
   - "Talaga Bodas"
-locationNoteRaw: "Jalan Talaga Bodas, Burangrang"
+cityOrRegency: "Kota Bandung"
+locationNoteRaw: "Jalan Talaga Bodas, Burangrang (seberang kantor Kecamatan Lengkong)"
 hasMultipleBranches: false
 mapsLinks: []
+allowPublishWithoutMaps: true
 locationStatus: "unverified"
 visited: true
 personalRating: 3.8
@@ -19,7 +22,7 @@ longReviewStatus: "published"
 storySlug: "mie-baso-pangsit-miskam"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "OWNER_ADDITION"
   sourceSection: "Tambahan pemilik proyek (2026-12-18)"

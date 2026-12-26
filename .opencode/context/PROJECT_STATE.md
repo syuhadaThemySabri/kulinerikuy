@@ -23,14 +23,14 @@ Terakhir diperbarui: 2026-12-22
 - Sprint 6: selesai dan disetujui (`db77240`).
 - Sprint 7: selesai (`22e4b28`).
 - Sprint 8 (Tahap 1 — Sinkronisasi Data): selesai pada 2026-12-23 (`scripts/sync_from_excel.py` & `scripts/verify_places.mjs` dibangun; 68 dari 74 tempat sudah tersinkron dari Excel dengan tautan Google Maps valid ke status `published` & `verified`, 8 nama tempat dikoreksi, 6 tempat tanpa link Maps tetap aman di `needs_review`).
-- Sprint 8 (Tahap 2 — Penelusuran Area): selesai pada 2026-12-23 (seluruh 68 tautan Google Maps ditelusuri koordinat & alamatnya via redirect + reverse geocode OSM; 68 tempat `published` kini memiliki `area` terverifikasi dalam 16 area populer dan `cityOrRegency` akurat sehingga filter Area di `/direktori/` resmi aktif).
-- Sprint 8 (Peluncuran Final): tinggal menunggu keputusan akhir pemilik (nama publik final, status 6 tempat tersisa, cabang tambahan, serta rating/repeat order bertahap).
+- Sprint 8 (Tahap 3 — Penyelesaian 6 entri tersisa): selesai pada 2026-12-26 (`D-024`: 3 tempat dihapus dari daftar aktif yaitu `d-okeh`, `reds-dipo-seafood`, dan `taiyaki-bungeoppang`; 3 tempat lainnya yaitu `lomie-telkom`, `mie-baso-pangsit-miskam`, dan `baso-tahu-pak-ade` resmi `published` memakai patokan lokasi catatan awal dengan penanda jujur `unverified`). Total **71 dari 71 tempat aktif kini `published`**.
+- Sprint 8 (Peluncuran Final): tinggal menunggu keputusan nama publik final (menggantikan sementara `Bandung Food Guide`) dan pembaruan konten bertahap sesuai kebutuhan pemilik.
 
 ## Struktur saat ini
 - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `.github/workflows/deploy.yml`.
 - `src/content.config.ts`: definisi koleksi `places` dan `stories`.
 - `src/data/`: `site.ts`, `categories.ts`, `tags.ts`, `schemas.ts`, `validatePlaces.ts`.
-- `src/content/places/`: 74 file Markdown (`<id>.md`): **68 `published` (`locationStatus: verified`, `mapsLinks` terverifikasi, `addressText` + `area` dalam 16 area populer + `cityOrRegency` langsung dari titik Google Maps sesuai `D-023`)** + **6 `needs_review` (`unverified`, `mapsLinks: []`)**, seluruhnya `visited: true`, 5 tertaut ke `storySlug`, 4 memuat `personalRating` eksplisit.
+- `src/content/places/`: 71 file Markdown (`<id>.md`): **71 `published`** (**68 `verified`** dengan titik Google Maps + `addressText` sesuai `D-023`, dan **3 `unverified`** dengan pengecualian `allowPublishWithoutMaps: true` sesuai `D-024`), tersebar di **17 area populer**, seluruhnya `visited: true`, 5 tertaut ke `storySlug`, 4 memuat `personalRating` eksplisit.
 - `src/content/stories/`: 5 artikel cerita panjang (`mie-123.md`, `bakmi-aseu.md`, `tsukamie-noodle-bar.md`, `mie-baso-pangsit-miskam.md`, `mie-baso-bintang-avon.md`) berstatus `published`.
 - `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`.
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.
@@ -40,10 +40,9 @@ Terakhir diperbarui: 2026-12-22
 - `docs/`: `PROJECT_PLAN.md`, `DESIGN.md`, `DATA_AUDIT.md`, `OPEN_QUESTIONS.md`.
 
 ## Fakta terverifikasi
-- `npm run sync:excel` -> 68 tempat `published (verified)`, 6 tempat `needs_review`, 8 nama tempat dikoreksi.
-- `npm run verify:places` -> OK (74 file valid, 68 published, 6 needs_review, 68 URL Google Maps unik).
-- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` pada 30 file Astro/TS; membangun **88 halaman HTML** + `/sitemap.xml`.
-- `npm run audit:site` -> `Audit Sprint 7 OK`: **88 halaman HTML valid**, **2.519 tautan/aset internal utuh**, **86 URL di `sitemap.xml`**, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link.
+- `npm run verify:places` -> OK (71 file valid: 71 published, 0 needs_review, 68 URL Google Maps unik).
+- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints`; membangun **91 halaman HTML** + `/sitemap.xml`.
+- `npm run audit:site` -> `Audit Sprint 7 OK`: **91 halaman HTML valid**, 89 URL di `sitemap.xml`, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link.
 
 ## Isu dan pertanyaan terbuka
 - Lihat `docs/OPEN_QUESTIONS.md` bagian Masih terbuka (4 butir, tidak memblokir Sprint 4). Pengisian `mapsLinks` dapat ditahan sementara dan dicicil saat pemilik siap mempublikasikan listing (`D-021`).

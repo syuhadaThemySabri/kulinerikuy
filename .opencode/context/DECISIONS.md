@@ -77,3 +77,9 @@ Keputusan: atas permintaan pemilik proyek (mengacu gaya ringkasan penilaian sepe
 
 ## D-023 (2026-12-23): Titik Google Maps sebagai acuan tunggal lokasi publik (menggantikan catatan awal .txt yang usang)
 Keputusan: untuk seluruh listing `published`, alamat dan area yang tampil ke publik (`addressText`, `area`, `cityOrRegency`) diambil sepenuhnya dari titik Google Maps yang diisi pemilik, **bukan** dari catatan lama di `KULINERIKUY.txt` (karena sebagian cabang di catatan lama sudah tutup atau tidak relevan, mis. Batagor H. Isan di Tubagus Ismail). Untuk usaha multi-cabang, link Google Maps yang tercantum adalah cabang spesifik yang pernah didatangi langsung oleh pemilik. Catatan mentah `locationNoteRaw` tetap disimpan di frontmatter sebagai jejak audit historis, tetapi tidak ditampilkan maupun diindeks pencarian saat `addressText` terverifikasi tersedia. Status: final.
+
+
+## D-024 (2026-12-26): Penghapusan 3 listing dan penayangan 3 listing tersisa memakai patokan lokasi awal
+Keputusan pemilik proyek terhadap 6 entri yang belum memiliki tautan Google Maps:
+1. **Dihapus dari daftar aktif (`src/content/places/`)**: `d-okeh` (cabang terlalu banyak seperti KFC), `reds-dipo-seafood` (sudah tutup permanen), dan `taiyaki-bungeoppang` (sulit dicari di Maps & patokan terlupa). Arsip sumber asli `data/source/KULINERIKUY.txt` tetap utuh tidak diubah.
+2. **Ditayangkan memakai patokan lokasi dari catatan awal** (`allowPublishWithoutMaps: true`, `locationStatus: "unverified"`, `mapsLinks: []`): `lomie-telkom` (Gasibu), `mie-baso-pangsit-miskam` (Lengkong & Burangrang), dan `baso-tahu-pak-ade` (`Baso Tahu Abah`, Cihapit & Riau). Skema `placeSchema` diberi pengecualian eksplisit `allowPublishWithoutMaps` agar pagar `D-009` tetap menjaga entri lain sekaligus menampilkan penanda jujur *"Patokan dari catatan awal (titik peta belum dicek)"* pada ketiga entri tersebut. Total listing aktif menjadi **71 tempat (seluruhnya `published`)**. Status: final.

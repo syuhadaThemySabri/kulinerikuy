@@ -226,6 +226,7 @@ def dump_place_markdown(data: dict, body: str) -> str:
         "addressText",
         "hasMultipleBranches",
         "mapsLinks",
+        "allowPublishWithoutMaps",
         "locationStatus",
         "visited",
         "personalNote",
@@ -342,6 +343,10 @@ def main() -> None:
 
         if has_verified_map and data["visited"] and not is_sumedang and row["contentStatus"] != "draft":
             data["locationStatus"] = "verified"
+            data["contentStatus"] = "published"
+            published_count += 1
+        elif data.get("allowPublishWithoutMaps") and data.get("locationNoteRaw") and data["visited"]:
+            data["locationStatus"] = "unverified"
             data["contentStatus"] = "published"
             published_count += 1
         else:

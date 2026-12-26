@@ -5,18 +5,21 @@ category: "mie-miean"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Gasibu"
 proposedArea:
   - "Gasibu"
-locationNoteRaw: "ini gatau nama benernya apa, cuma dia ada di belakang gedung Telkom Gasibu pokoknya"
+cityOrRegency: "Kota Bandung"
+locationNoteRaw: "Belakang gedung Telkom Gasibu (nama asli tempat belum pasti)"
 hasMultipleBranches: false
 mapsLinks: []
+allowPublishWithoutMaps: true
 locationStatus: "unverified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Soal Mie dan Baso"

@@ -133,3 +133,10 @@ Aksi selesai:
 - Mencatat keputusan `D-023` di `DECISIONS.md`: untuk seluruh listing `published`, alamat publik (`addressText`) diambil langsung dari titik Google Maps pemilik dan tidak lagi menampilkan catatan mentah `.txt` (`locationNoteRaw`) yang sebagian sudah usang/tutup (seperti Batagor H. Isan Tubagus Ismail).
 - Memperbarui `LocationMeta.astro` (menghapus tampilan `Catatan patokan awal` saat `addressText` sudah ada dan memperjelas keterangan multi-cabang bahwa link Maps mengarah ke cabang yang benar-benar didatangi langsung), `PlaceCard.astro` (indeks pencarian menggunakan `addressText ?? locationNoteRaw`), dan `src/pages/cerita/[slug].astro`.
 - Mengisi `addressText` dan `district` pada seluruh 68 file `src/content/places/*.md` melalui `scripts/apply_resolved_areas.py`, memverifikasi `npm run verify:places`, `npm run build`, dan `npm run audit:site`, lalu commit & push ke `origin/main`.
+
+
+## 2026-12-26: Keputusan D-024 — Hapus 3 listing dan tayangkan 3 listing tersisa (71/71 published)
+Aksi selesai:
+- Menghapus `src/content/places/d-okeh.md`, `reds-dipo-seafood.md`, dan `taiyaki-bungeoppang.md` atas arahan pemilik (sumber mentah `data/source/KULINERIKUY.txt` tetap utuh).
+- Menambahkan field pengecualian `allowPublishWithoutMaps` pada `src/data/schemas.ts` dan `scripts/sync_from_excel.py`, lalu menayangkan `lomie-telkom` (Gasibu), `mie-baso-pangsit-miskam` (Lengkong & Burangrang), dan `baso-tahu-pak-ade` (`Baso Tahu Abah`, Cihapit & Riau) dengan patokan lokasi dari catatan awal serta status jujur `locationStatus: "unverified"`.
+- Memperbarui `scripts/verify_places.mjs` (minimal 71 file aktif), lalu menjalankan `npm run verify:places`, `npm run build`, dan `npm run audit:site`: 71/71 listing `published`, 91 halaman HTML terbangun, 0 error, 0 broken link, lalu commit & push ke `origin/main`.

@@ -86,7 +86,7 @@ function parseFrontmatter(markdown) {
 }
 
 const files = fs.readdirSync(PLACES_DIR).filter((f) => f.endsWith('.md')).sort();
-assert(files.length >= 74, `Minimal 74 file places, ditemukan ${files.length}`);
+assert(files.length >= 71, `Minimal 71 file places aktif, ditemukan ${files.length}`);
 
 const seenIds = new Set();
 const seenUrls = new Set();

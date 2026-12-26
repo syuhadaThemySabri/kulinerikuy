@@ -5,18 +5,21 @@ category: "bakso-baso-tahu"
 classificationStatus: "proposed"
 foodTypes: []
 tags: []
-area: []
+area:
+  - "Cihapit & Riau"
 proposedArea:
   - "Saparua"
-locationNoteRaw: "Jl. Ternate, deket saparua"
+cityOrRegency: "Kota Bandung"
+locationNoteRaw: "Jl. Ternate, deket Saparua"
 hasMultipleBranches: false
 mapsLinks: []
+allowPublishWithoutMaps: true
 locationStatus: "unverified"
 visited: true
 longReviewStatus: "none"
 photos: []
 featured: false
-contentStatus: "needs_review"
+contentStatus: "published"
 sourceTrace:
   sourceFile: "KULINERIKUY.txt"
   sourceSection: "Baso tahu dan Batagor"
